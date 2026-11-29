@@ -1,0 +1,40 @@
+# RESUMEN DE EJECUCIÓN
+Se han llevado a cabo las ejecuciones del plan de pruebas funcionales del archivo "pruebas_funcionales.md" en a carpeta data/ del proyecto. Tras la corrección de las incidencias detectadas en la primera ronda, se ha alcanzado el 100% de los casos de prueba correctos.
+
+Casos de prueba ejecutados: 37
+
+Casos correctos (Éxito): 37
+
+Casos fallidos: 3
+
+## ERRORES ENCONTRADOS
+
+### Caso 1: CP-IMPORTAR-08
+
+Descripción del error encontrado: El mensaje de error al cargar un archivo vacío (vacio.csv) mostraba un texto genérico fijo en lugar de reflejar el detalle exacto proporcionado por el importador (str(e)).
+
+Tarea de corrección en Taiga:#154
+
+Solución: Se actualizó el bloque de captura de errores en la interfaz para que lea y transmita directamente el mensaje exacto de la excepción del importador (por ejemplo, indicando que el archivo CSV está vacío) acompañado de su solución orientativa correspondiente.
+
+Estado: Corregido
+
+### Caso 2: CP-SEPARAR-05
+
+Descripción del error encontrado: Al introducir un valor inválido o negativo en el campo Semilla de la separación, la interfaz mostraba erróneamente un mensaje relativo al porcentaje de test en lugar del error de la semilla.
+
+Tarea de corrección en Taiga:#155
+
+Solución: Se modificó la validación lógica en "separacion_datos.py" para comprobar específicamente si la semilla es nula, vacía o negativa, y se actualizó el manejador de errores en la interfaz para diferenciar los mensajes, mostrando la solución precisa para la semilla en lugar de confundirla con el porcentaje.
+
+Estado: Corregido
+
+### Caso 3: CP-IMPORTAR-05
+
+Descripción del error encontrado: Al intentar importar un archivo en formato Excel antiguo (.xls), la ejecución fallaba con una excepción interna por falta de la dependencia opcional de lectura (xlrd).
+
+Tarea de corrección en Taiga:#153
+
+Solución: Se añadió la dependencia necesaria en la configuración del proyecto (xlrd).
+
+Estado: Corregido
