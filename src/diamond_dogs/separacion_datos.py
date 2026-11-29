@@ -33,6 +33,9 @@ def separar_datos(df,entrada_s, salida , porcentaje_test, semilla=42):
         raise ValueError("El porcentaje de test debe ser un número entre 1 y 99.")
 
     # Semilla: número entero → la parte decimal tiene que ser 0.
+    if semilla is None or (isinstance(semilla, str) and semilla.strip() == ""):
+        raise ValueError("El campo de la semilla no puede estar vacío.")
+
     if not isinstance(semilla, (int, float)) or semilla % 1 != 0 or semilla < 0:
         raise ValueError("La semilla debe ser un número entero mayor o igual que 0.")
 

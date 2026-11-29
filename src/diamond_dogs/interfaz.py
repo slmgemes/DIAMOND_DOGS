@@ -670,11 +670,20 @@ class Gui:
                 importador = ImportadorDatos(ruta_absoluta)
                 df_nuevo, ext_nuevo = await run.io_bound(importador.importar)
                 datos_tabla = await run.io_bound(preparar_tabla, df_nuevo)
-            except Exception:
-                self.mostrar_error(
-                    "El archivo seleccionado no tiene un formato válido o está vacío.",
-                    "Comprueba que sea un archivo CSV, Excel (.xlsx/.xls) o una base de datos SQLite con datos correctos."
-                )
+            except (ValueError, FileNotFoundError) as e:
+                mensaje = str(e)
+                if "no existe" in mensaje.lower():
+                    solucion = "Comprueba que la ruta y el nombre del archivo seleccionado sean correctos."
+                elif "extensión no soportada" in mensaje.lower():
+                    solucion = "Selecciona un archivo con formato compatible (.csv, .xlsx, .xls, .sqlite o .db)."
+                elif "vacío" in mensaje.lower() or "no contiene datos" in mensaje.lower():
+                    solucion = "El archivo seleccionado no tiene registros o celdas con datos. Utiliza otro archivo válido."
+                elif "tabla" in mensaje.lower():
+                    solucion = "Comprueba que la base de datos SQLite contenga exactamente una tabla con los datos."
+                else:
+                    solucion = "El archivo seleccionado está corrupto, dañado o no tiene un formato válido. Utiliza otro archivo válido"
+
+                self.mostrar_error(mensaje, solucion)
                 return
 
             if not self._confirmar_reemplazo_con_cambios(
@@ -903,10 +912,13 @@ class Gui:
             self.x_train_base = None       
             self.resultado_separacion.set_visibility(False)
             self.contenedor_preprocesado.set_visibility(False)  
-            self.mostrar_error(
-                "El porcentaje de test introducido no es válido.",
-                "Introduce un número entre 1 y 99 para que quede espacio suficiente en el conjunto de entrenamiento."
-                )
+            mensaje = str(e)
+            if "semilla" in mensaje.lower():
+                solucion = "Introduce un número entero mayor o igual que 0 en el campo de la semilla."
+            elif "porcentaje" in mensaje.lower():
+                solucion = "Introduce un número entre 1 y 99 para que quede espacio suficiente en el conjunto de entrenamiento."
+            
+            self.mostrar_error(mensaje, solucion)
             self.ocultar_modelo()
             return
 
@@ -1035,10 +1047,19 @@ class Gui:
             self.bloque_opciones_nulos.set_visibility(True)
             self.actualizar_estado()
 
-        except (ValueError,TypeError) as e:
+        except ValueError as e:
+            soluciones = {
+                "eliminar": "Elige otra estrategia (rellenar con la media, la mediana o un valor constante) para no perder todas las filas.",
+                "constante": "Escribe un número en el campo «Valor constante».",
+            }
+            self.mostrar_error(
+                str(e),
+                soluciones.get(estrategia, "Revisa la estrategia elegida e inténtalo de nuevo.")
+            )
+        except TypeError:
             self.mostrar_error(
                 "Se ha producido un error al tratar los valores inexistentes.",
-                "Revisa que el valor constante introducido sea del tipo adecuado (numérico) para las columnas seleccionadas."
+                "Revisa que las columnas seleccionadas sean numéricas e inténtalo de nuevo."
             )
 
     def crear_modelo(self):
@@ -1372,7 +1393,12 @@ class Gui:
             resultado = prediccion(self.datos_modelo, valores_usuario)
         except ValueError as e:
             self.resultado_prediccion.set_content("")
-            self.mostrar_error(str(e))
+            mensaje = str(e)
+            if "faltan valores" in mensaje.lower():
+                solucion = "Rellena todos los campos de entrada obligatorios antes de pulsar «Realizar predicción»."
+            elif "valor no numérico" in mensaje.lower():
+                solucion = "Introduce únicamente números válidos en los campos marcados (se permite usar tanto punto como coma decimal)."
+            self.mostrar_error(mensaje, solucion)
             return
 
         salida = self.datos_modelo["columna_salida"]

@@ -135,7 +135,7 @@ class ImportadorDatos:
         except pd.errors.EmptyDataError as e:
             raise ValueError("El archivo CSV no contiene datos (está vacío).") from e
         except Exception as e:
-            raise ValueError(f"El archivo CSV está dañado o no se puede leer: {e}")
+            raise ValueError(f"El archivo CSV está dañado o no se puede leer")
 
 
     def leer_excel(self) -> pd.DataFrame:
@@ -154,7 +154,7 @@ class ImportadorDatos:
         try:
             return pd.read_excel(self.ruta)
         except Exception as e:
-            raise ValueError(f"El archivo Excel está dañado o no se puede leer: {e}")
+            raise ValueError(f"El archivo Excel está dañado o no se puede leer")
 
 
     def leer_sqlite(self) -> pd.DataFrame:
@@ -191,7 +191,7 @@ class ImportadorDatos:
         except Exception as e:
             if isinstance(e, ValueError):
                 raise e
-            raise ValueError(f"El archivo SQLite está dañado o no se puede leer: {e}")
+            raise ValueError(f"El archivo SQLite está dañado o no se puede leer")
 
 
 
