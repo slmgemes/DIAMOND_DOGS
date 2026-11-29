@@ -915,13 +915,17 @@ class Gui:
             mensaje = str(e)
             if "semilla" in mensaje.lower():
                 solucion = "Introduce un número entero mayor o igual que 0 en el campo de la semilla."
-            elif "porcentaje" in mensaje.lower():
-                solucion = "Introduce un número entre 1 y 99 para que quede espacio suficiente en el conjunto de entrenamiento."
-            
+            elif "porcentaje de test debe ser un número entre 1 y 99" in mensaje.lower():
+                solucion = "Introduce un valor numérico válido entre 1 y 99 en el campo de porcentaje de test."
+            elif "no es adecuado" in mensaje.lower() or "conjunto" in mensaje.lower():
+                solucion = "El porcentaje elegido deja un conjunto sin datos debido al tamaño del dataset. Prueba con otro porcentaje más equilibrado."
+            elif "filas" in mensaje.lower() or "necesitan al menos 5" in mensaje.lower():
+                solucion = "El dataset es demasiado pequeño. Utiliza un archivo que contenga al menos 5 filas."
+
             self.mostrar_error(mensaje, solucion)
             self.ocultar_modelo()
             return
-
+        
         self.etiqueta_confirmacion.set_content("División realizada correctamente.")
         self.etiqueta_filas.set_content(
             f"Entrenamiento: {len(self.x_train)} filas<br>"
