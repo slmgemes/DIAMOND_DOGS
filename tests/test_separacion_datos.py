@@ -94,8 +94,15 @@ def test_semilla_no_entera():
     """Una semilla con decimales da error."""
     df = pd.DataFrame({"edad": range(10), "precio": range(10)})
 
-    with pytest.raises(ValueError, match="semilla"):
+    with pytest.raises(ValueError, match="semilla debe ser un"):
         separar_datos(df, ["edad"], "precio", 20, semilla=9.5)
+
+def test_semilla_no_introducida():
+    """Una semilla con decimales da error."""
+    df = pd.DataFrame({"edad": range(10), "precio": range(10)})
+
+    with pytest.raises(ValueError, match="semilla no puede estar"):
+        separar_datos(df, ["edad"], "precio", 20, semilla=None)
 
 
 def test_menos_de_5_filas():
