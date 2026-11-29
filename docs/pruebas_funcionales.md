@@ -167,7 +167,7 @@ En el selector "Columna de salida", elegir la misma columna median_income.
 
 Pulsar el botón "Confirmar selección".
 
-Resultado esperado: Al marcar como columna de salida una columna que ya se eligió como entrada, el programa simplemente borra esa selección de las columnas elegidas como entrada. En este caso, al confirmar la selección, quedará la columa total_rooms de entrada y median_income de salida.
+Resultado esperado: Al marcar como columna de salida una columna que ya se eligió como entrada, el programa simplemente borra esa selección de las columnas elegidas como entrada. En este caso, al confirmar la selección, quedará la columna total_rooms de entrada y median_income de salida.
 
 ### CP-SEL-06. Intento de confirmación con campos vacíos (Escenario de error)
 Historia: #11
@@ -313,7 +313,7 @@ Objetivo: Verificar que los coeficientes negativos se muestran correctamente res
 
 Precondiciones: La aplicación está abierta y no hay ningún dataset cargado.
 
-Datos de prueba: Archivo housing.xlsx (ver sección "Datos de prueba"), situado en la carpeta data/; variables seleccionadas que produzcan un coeficiente negativo (por ejemplo, "housing_median_age" frente a otra variable según los datos).
+Datos de prueba: Archivo housing.xlsx (ver sección "Datos de prueba"), situado en la carpeta data/; variables seleccionadas que produzcan un coeficiente negativo (por ejemplo, "total_rooms" y "median_income" de entrada y "median_house_value" de salida).
 
 Pasos:
 
@@ -321,7 +321,7 @@ Pulsar el botón "Seleccionar archivo".   
 
 En el explorador de archivos, ir a la carpeta data/ del proyecto y seleccionar housing.xlsx.
 
-Seleccionar columna de entrada "housing_median_age" y columna de salida válida(por ejemplo, "median_house_value") y confirmar la selección.
+Seleccionar columna de entrada "total_rooms" y "median_income" y columna de salida válida(por ejemplo, "median_house_value") y confirmar la selección.
 
 Realizar la separación en conjuntos de entrenamiento y test (con un porcentaje válido entre 1 y 99).
 
@@ -379,7 +379,7 @@ Datos de prueba: Archivo housing.csv (ver sección "Datos de prueba"), situado e
 
 Pasos:
 
-Observar la sección de predicción en la interfaz antes de entrenar un modelo.
+Observar si la sección de predicción está habilitada en la interfaz antes de entrenar un modelo.
 
 Pulsar el botón "Seleccionar archivo".
 
@@ -551,7 +551,7 @@ Intentar introducir un valor no numérico (ej. abc) en uno de los campos de entr
 
 Pulsar el botón "Realizar predicción".
 
-Resultado esperado: La interfaz no permite escribir valores no númericos en el campo para realizar predicciones. La aplicación sigue operativa permitiendo corregir el dato y reintentar la acción.
+Resultado esperado: La interfaz avisa de la presencia de valores no númericos en el campo para realizar predicciones. La aplicación sigue operativa permitiendo corregir el dato y reintentar la acción.
 
 ## CP-FLUJO
 
