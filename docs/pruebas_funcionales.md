@@ -27,6 +27,16 @@ Columnas utilizadas en las pruebas: Mismas especificaciones y nombres de columna
 
 Columnas con valores inexistentes o no numéricos: Coincide con la distribución de celdas vacías en total_bedrooms y la columna de texto ocean_proximity.
 
+### Dataset Excel (housing.xls):
+
+Formato: Libro de Microsoft Excel antiguo (.xls).
+
+Número de filas y columnas: 20.640 filas y 10 columnas.
+
+Columnas utilizadas en las pruebas: Mismas especificaciones y nombres de columnas que el archivo CSV (median_income, housing_median_age, total_rooms como entradas y median_house_value como salida).
+
+Columnas con valores inexistentes o no numéricos: Coincide con la distribución de celdas vacías en total_bedrooms y la columna de texto ocean_proximity.
+
 ### Dataset SQLite (housing.db)
 
 Formato: Base de datos SQLite (.sqlite / .db).
@@ -51,6 +61,16 @@ Estructura de datos y métricas del modelo entrenado:
     - Conjunto de entrenamiento: 16.338 filas (ECM: 2.4417, $R^2$: 0.3147).
     - Conjunto de test: 4.095 filas (ECM: 2.6257, $R^2$: 0.3060).
     - Fórmula matemática: median_income = -0.0064 * total_bedrooms + 0.0013 * total_rooms + 3.8453.
+
+### Dataset Reducido de Prueba (housing_pequeno.xlsx):
+
+Formato: Libro de Microsoft Excel (.xlsx).
+
+Número de filas y columnas: 3 filas de datos (más la fila de cabecera) y 10 columnas.
+
+Columnas utilizadas en las pruebas: Mismas especificaciones, tipos y nombres de columnas que el archivo original (housing.xlsx).
+
+Objetivo y comportamiento en pruebas: Diseñado específicamente para validar los casos límite de validación en la interfaz y en el módulo de separación de datos (por ejemplo, comprobar que la aplicación detecta correctamente que el dataset tiene menos de 5 filas y muestra el mensaje de error y su solución correspondiente, impidiendo continuar con el flujo).
 
 ## 2. Archivos para escenarios de error y casos límite
 
