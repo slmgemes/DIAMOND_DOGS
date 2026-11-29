@@ -5,7 +5,7 @@ Casos de prueba ejecutados: 37
 
 Casos correctos (Éxito): 37
 
-Casos fallidos: 3
+Casos fallidos: 4
 
 ## ERRORES ENCONTRADOS
 
@@ -38,3 +38,14 @@ Tarea de corrección en Taiga:#153
 Solución: Se añadió la dependencia necesaria en la configuración del proyecto (xlrd).
 
 Estado: Corregido
+
+### Caso 4: CP-SEPARAR-07
+
+Descripción del error encontrado: Al intentar separar un dataset con menos de 5 filas de datos (por ejemplo, 4 filas), la aplicación intentaba realizar la división sin mostrar ningún mensaje de error ni control en la interfaz.
+
+Tarea de corrección en Taiga:#156
+
+Solución: Se añadió la validación estricta del tamaño mínimo de filas (al menos 5) en la lógica de separación y se configuró su correspondiente bloque de captura en la interfaz para mostrar de forma limpia y clara al usuario que el dataset es demasiado pequeño y su solución asociada.
+
+Estado: Corregido
+
