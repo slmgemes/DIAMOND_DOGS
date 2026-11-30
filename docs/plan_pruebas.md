@@ -1,114 +1,102 @@
 # Datos de prueba
 Los archivos de datos válidos utilizados en la ejecución de este plan de pruebas no se encuentran almacenados en el repositorio del proyecto. Para la correcta ejecución, quien realice las pruebas debe colocarlos previamente en la carpeta local data/ del proyecto. Los escenarios de error que requieran archivos vacíos o con formatos no válidos no necesitan ficheros previos, ya que los propios pasos de cada caso detallan cómo crearlos de forma local.
 
-## 1. Archivos con datos válidos:
+## 1. Archivos con datos válidos
 
 ### Dataset CSV (housing.csv)
 
-Formato: CSV delimitado por comas (.csv).
+**Formato:** CSV delimitado por comas (`.csv`).
 
-Número de filas y columnas: 20.640 filas y 10 columnas.
+**Número de filas y columnas:** 20.640 filas y 10 columnas.
 
-Columnas utilizadas en las pruebas:
+**Columnas utilizadas en las pruebas:** longitude, latitude, housing_median_age, total_rooms, total_bedrooms, population, households, median_income, median_house_value, ocean_proximity.
 
-Entradas (features): median_income, housing_median_age, total_rooms, households, total_bedrooms.
-
-Salida (target): median_house_value, population.
-
-Columnas con valores inexistentes o no numéricos: Contiene valores nulos (NaN) en ciertas celdas de la columna total_bedrooms para probar los casos de preprocesado, y la columna categórica de texto ocean_proximity para verificar las validaciones de tipo no numérico.
+**Columnas con valores inexistentes o no numéricos:** Contiene valores nulos (NaN) en ciertas celdas de la columna `total_bedrooms` para probar los casos de preprocesado, y la columna categórica de texto `ocean_proximity` para verificar las validaciones de tipo no numérico.
 
 ### Dataset Excel (housing.xlsx)
 
-Formato: Libro de Microsoft Excel (.xlsx).
+**Formato:** Libro de Microsoft Excel (`.xlsx`).
 
-Número de filas y columnas: 20.640 filas y 10 columnas.
+**Número de filas y columnas:** 20.640 filas y 10 columnas.
 
-Columnas utilizadas en las pruebas:
+**Columnas utilizadas en las pruebas:** longitude, latitude, housing_median_age, total_rooms, total_bedrooms, population, households, median_income, median_house_value, ocean_proximity.
 
-Entradas (features): median_income, housing_median_age, total_rooms, households, total_bedrooms.
+**Columnas con valores inexistentes o no numéricos:** Coincide con la distribución de celdas vacías en `total_bedrooms` y la columna de texto `ocean_proximity`.
 
-Salida (target): median_house_value, population.
+### Dataset Excel (housing.xls)
 
-Columnas con valores inexistentes o no numéricos: Coincide con la distribución de celdas vacías en total_bedrooms y la columna de texto ocean_proximity.
+**Formato:** Libro de Microsoft Excel antiguo (`.xls`).
 
-### Dataset Excel (housing.xls):
+**Número de filas y columnas:** 20.640 filas y 10 columnas.
 
-Formato: Libro de Microsoft Excel antiguo (.xls).
+**Columnas utilizadas en las pruebas:** longitude, latitude, housing_median_age, total_rooms, total_bedrooms, population, households, median_income, median_house_value, ocean_proximity.
 
-Número de filas y columnas: 20.640 filas y 10 columnas.
-
-Columnas utilizadas en las pruebas:
-
-Entradas (features): median_income, housing_median_age, total_rooms, households, total_bedrooms.
-
-Salida (target): median_house_value, population.
-
-Columnas con valores inexistentes o no numéricos: Coincide con la distribución de celdas vacías en total_bedrooms y la columna de texto ocean_proximity.
+**Columnas con valores inexistentes o no numéricos:** Coincide con la distribución de celdas vacías en `total_bedrooms` y la columna de texto `ocean_proximity`.
 
 ### Dataset SQLite (housing.db)
 
-Formato: Base de datos SQLite (.sqlite / .db).
+**Formato:** Base de datos SQLite (`.sqlite` / `.db`).
 
-Número de filas y columnas: Tabla única con 20.640 filas y 10 columnas.
+**Número de filas y columnas:** Tabla única con 20.640 filas y 10 columnas.
 
-Columnas utilizadas en las pruebas: Mismas variables e idénticos nombres de columna que en los formatos anteriores.
+**Columnas utilizadas en las pruebas:** longitude, latitude, housing_median_age, total_rooms, total_bedrooms, population, households, median_income, median_house_value, ocean_proximity.
 
-Columnas con valores inexistentes o no numéricos: Presencia de valores nulos equivalentes en la columna total_bedrooms y texto en ocean_proximity.
+**Columnas con valores inexistentes o no numéricos:** Presencia de valores nulos equivalentes en la columna `total_bedrooms` y texto en `ocean_proximity`.
 
 ### Archivo de Modelo Guardado (modelo.model.json)
 
-Formato: Archivo estructurado en formato JSON (".model.json").
+**Formato:** Archivo estructurado en formato JSON (`.model.json`).
 
-Descripción almacenada: ""hola"".
+**Descripción almacenada:** `"hola"`.
 
-Variables del modelo: 
-    - Columnas de entrada (features): "total_bedrooms", "total_rooms".
-    - Columna de salida (target): "median_income".
+**Variables del modelo:**
+- Columnas de entrada (features): `"total_bedrooms"`, `"total_rooms"`.
+- Columna de salida (target): `"median_income"`.
 
-Estructura de datos y métricas del modelo entrenado:
-    - Conjunto de entrenamiento: 16.338 filas (ECM: 2.4417, $R^2$: 0.3147).
-    - Conjunto de test: 4.095 filas (ECM: 2.6257, $R^2$: 0.3060).
-    - Fórmula matemática: median_income = -0.0064 * total_bedrooms + 0.0013 * total_rooms + 3.8453.
+**Estructura de datos y métricas del modelo entrenado:**
+- Conjunto de entrenamiento: 16.338 filas (ECM: 2.4417, $R^2$: 0.3147).
+- Conjunto de test: 4.095 filas (ECM: 2.6257, $R^2$: 0.3060).
+- Fórmula matemática: `median_income = -0.0064 * total_bedrooms + 0.0013 * total_rooms + 3.8453`.
 
-### Dataset Reducido de Prueba (housing_pequeno.xlsx):
+### Dataset Reducido de Prueba (housing_pequeno.xls)
 
-Formato: Libro de Microsoft Excel (.xlsx).
+**Formato:** Libro de Microsoft Excel antiguo (`.xls`).
 
-Número de filas y columnas: 3 filas de datos (más la fila de cabecera) y 10 columnas.
+**Número de filas y columnas:** 3 filas de datos (más la fila de cabecera) y 10 columnas.
 
-Columnas utilizadas en las pruebas: Mismas especificaciones, tipos y nombres de columnas que el archivo original (housing.xlsx).
+**Columnas utilizadas en las pruebas:** longitude, latitude, housing_median_age, total_rooms, total_bedrooms, population, households, median_income, median_house_value, ocean_proximity.
 
-Objetivo y comportamiento en pruebas: Diseñado específicamente para validar los casos límite de validación en la interfaz y en el módulo de separación de datos (por ejemplo, comprobar que la aplicación detecta correctamente que el dataset tiene menos de 5 filas y muestra el mensaje de error y su solución correspondiente, impidiendo continuar con el flujo).
+**Objetivo y comportamiento en pruebas:** Diseñado específicamente para validar los casos límite de validación en la interfaz y en el módulo de separación de datos (por ejemplo, comprobar que la aplicación detecta correctamente que el dataset tiene menos de 5 filas y muestra el mensaje de error y su solución correspondiente, impidiendo continuar con el flujo).
 
 ## 2. Archivos para escenarios de error y casos límite
 
 ### Dataset temporal con valores nulos (todo_nulos.csv)
 
-Formato: CSV delimitado por comas (".csv"), creado localmente en la carpeta "data/" antes de ejecutar la prueba correspondiente (no se almacena en el repositorio).
+**Formato:** CSV delimitado por comas (`.csv`), creado localmente en la carpeta `data/` antes de ejecutar la prueba correspondiente (no se almacena en el repositorio).
 
-Número de filas y columnas: 5 filas y 2 columnas.
+**Número de filas y columnas:** 5 filas y 2 columnas.
 
-Columnas utilizadas en las pruebas:
-    - Entrada (feature): "x".
-    - Salida (target): "y".
+**Columnas utilizadas en las pruebas:**
+- Entrada (feature): `"x"`.
+- Salida (target): `"y"`.
 
-Columnas con valores inexistentes o no numéricos: La columna "x" contiene el 100 % de sus celdas vacías ("NaN") en las 5 filas, mientras que la columna "y" contiene valores numéricos enteros del "1" al "5". Se utiliza específicamente en el caso "CP-PREP-09" para comprobar que el sistema impide eliminar filas cuando dicha acción dejaría vacío el conjunto de entrenamiento o el de test.
+**Columnas con valores inexistentes o no numéricos:** La columna `"x"` contiene el 100 % de sus celdas vacías (`"NaN"`) en las 5 filas, mientras que la columna `"y"` contiene valores numéricos enteros del `"1"` al `"5"`. Se utiliza específicamente en el caso `CP-PREPROCESAR-09` para comprobar que el sistema impide eliminar filas cuando dicha acción dejaría vacío el conjunto de entrenamiento o el de test.
 
-### Dataset vacío (vacio.xlsx):
+### Dataset vacío (vacio.xlsx)
 
-Formato: Libro de Microsoft Excel (.xlsx), generado localmente o colocado en la carpeta data/ del proyecto para escenarios de error.
+**Formato:** Libro de Microsoft Excel (`.xlsx`), generado localmente o colocado en la carpeta `data/` del proyecto para escenarios de error.
 
-Estructura y contenido: Archivo estructurado como libro de Excel que contiene una hoja (Hoja1) pero se encuentra completamente vacío o corrupto (sin registros ni datos válidos en sus celdas).
+**Estructura y contenido:** Archivo estructurado como libro de Excel que contiene una hoja (Hoja1) pero se encuentra completamente vacío o corrupto (sin registros ni datos válidos en sus celdas).
 
-Propósito en las pruebas: Se utiliza en los casos de prueba de manejo de errores de carga (por ejemplo, al intentar importar un archivo vacío o con formato de datos incorrecto/inexistente) para comprobar que la aplicación detecta la anomalía, muestra un mensaje claro y evita que el sistema falle inesperadamente.  
+**Propósito en las pruebas:** Se utiliza en los casos de prueba de manejo de errores de carga (por ejemplo, al intentar importar un archivo vacío o con formato de datos incorrecto/inexistente) para comprobar que la aplicación detecta la anomalía, muestra un mensaje claro y evita que el sistema falle inesperadamente.
 
 ### Dataset de base de datos dañado o corrupto (corrupto.db)
 
-Formato: Base de datos (`.db`), colocado localmente en la carpeta `data/` del proyecto para escenarios de error (no se almacena en el repositorio).
+**Formato:** Base de datos (`.db`), colocado localmente en la carpeta `data/` del proyecto para escenarios de error (no se almacena en el repositorio).
 
-Estructura y contenido: Archivo con formato de base de datos que se encuentra dañado, corrupto o con una estructura ilegible que no cumple con el esquema de tablas esperado.
+**Estructura y contenido:** Archivo con formato de base de datos que se encuentra dañado, corrupto o con una estructura ilegible que no cumple con el esquema de tablas esperado.
 
-Propósito en las pruebas: Se utiliza en los casos de prueba de manejo de errores de carga (por ejemplo, al intentar importar un archivo de base de datos corrupto) para comprobar que la aplicación detecta la anomalía, muestra un mensaje claro y evita fallos inesperados en el sistema.
+**Propósito en las pruebas:** Se utiliza en los casos de prueba de manejo de errores de carga (por ejemplo, al intentar importar un archivo de base de datos corrupto) para comprobar que la aplicación detecta la anomalía, muestra un mensaje claro y evita fallos inesperados en el sistema.
 
 # Pruebas
 
@@ -462,163 +450,160 @@ Propósito en las pruebas: Se utiliza en los casos de prueba de manejo de errore
 
 ## CP-SEL
 
-### CP-SEL-01. Visualización y disponibilidad de los selectores de columnas
-Historia: #11
+## CP-SELECCIONAR
 
-Objetivo: Comprobar que tras cargar los datos correctamente, los selectores de entrada y salida aparecen y se muestran listos para su uso.
+### CP-SELECCIONAR-01. Visualización y disponibilidad de los selectores de columnas
 
-Precondiciones: La aplicación está abierta y no hay ningún dataset cargado.
+**Historia:** #11
 
-Datos de prueba: Archivo housing.csv (ver sección "Datos de prueba"), situado en la carpeta data/ del proyecto.
+**Objetivo:** Comprobar que tras cargar los datos correctamente, los selectores de entrada y salida aparecen y se muestran listos para su uso.
 
-Pasos:
+**Precondiciones:** La aplicación está abierta y no hay ningún dataset cargado.
 
-Pulsar el botón "Seleccionar archivo".    
+**Datos de prueba:** Archivo `housing.csv` (ver sección "Datos de prueba"), situado en la carpeta `data/` del proyecto.
 
-En el explorador de archivos, ir a la carpeta data/ del proyecto y seleccionar housing.csv.    
+**Pasos:**
 
-Localizar el selector etiquetado como "Columnas de entrada" y comprobar que permita selección única y múltiple.
+1. Pulsar el botón "Seleccionar archivo".
+2. En el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `housing.csv`.
+3. Localizar el selector etiquetado como "Columnas de entrada" y comprobar que permita selección única y múltiple.
+4. Localizar el selector etiquetado como "Columna de salida" y comprobar que es de selección única.
 
-Localizar el selector etiquetado como "Columna de salida" y comprobar que es de selección única.
+**Resultado esperado:**
 
-Resultado esperado: Ambos selectores muestran de manera automática todas las columnas disponibles en housing.csv. El selector de entrada permite marcar uno o varios elementos y el de salida solo permite uno.
+- Ambos selectores muestran de manera automática todas las columnas disponibles en `housing.csv`.
+- El selector de entrada permite marcar uno o varios elementos y el de salida solo permite uno.
 
-### CP-SEL-02. Actualización de los selectores al cargar un nuevo dataset
-Historia: #11
+### CP-SELECCIONAR-02. Actualización de los selectores al cargar un nuevo dataset
 
-Objetivo: Verificar que al importar un nuevo archivo, los selectores se limpian y se actualizan con las columnas del nuevo conjunto.
+**Historia:** #11
 
-Precondiciones: La aplicación está abierta y no hay ningún dataset cargado.
+**Objetivo:** Verificar que al importar un nuevo archivo, los selectores se limpian y se actualizan con las columnas del nuevo conjunto.
 
-Datos de prueba: Archivo housing.xlsx (ver sección "Datos de prueba"), situados en la carpeta data/ del proyecto. Archivo
-housing.db (ver sección "Datos de prueba"), situados en la carpeta data/ del proyecto.
+**Precondiciones:** La aplicación está abierta y no hay ningún dataset cargado.
 
-Pasos:
+**Datos de prueba:** Archivo `housing.xlsx` y archivo `housing.db` (ver sección "Datos de prueba"), situados en la carpeta `data/` del proyecto.
 
-Pulsar el botón "Seleccionar archivo".    
+**Pasos:**
 
-En el explorador de archivos, ir a la carpeta data/ del proyecto y seleccionar housing.xlsx.
+1. Pulsar el botón "Seleccionar archivo".
+2. En el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `housing.xlsx`.
+3. Seleccionar "Columnas de entrada" y "Columna de salida" y darle al botón "Confirmar selección".
+4. Pulsar el botón "Seleccionar archivo" de nuevo.
+5. En el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `housing.db`.
+6. Observar los selectores "Columnas de entrada" y "Columna de salida" y comprobar que las selecciones anteriores ya no están.
 
-Seleccionar "Columnas de entrada" y "Columna de salida" y darle al botón "Confirmar selección".
+**Resultado esperado:**
 
-Pulsar el botón "Seleccionar archivo" de nuevo.
+- Las selecciones anteriores quedan completamente borradas y los selectores muestran exclusivamente las columnas correspondientes al nuevo archivo `housing.db`.
 
-En el explorador de archivos, ir a la carpeta data/ del proyecto y seleccionar housing.db.
+### CP-SELECCIONAR-03. Selección válida de múltiples entradas y una salida
 
-Observar los selectores "Columnas de entrada" y "Columna de salida" y comprobar que las selecciones anteriores ya no están.
+**Historia:** #11
 
-Resultado esperado: Las selecciones anteriores quedan completamente borradas y los selectores muestran exclusivamente las columnas correspondientes al nuevo archivo housing.db.
+**Objetivo:** Comprobar que el usuario puede seleccionar varias variables independientes y una dependiente, confirmando con éxito la selección.
 
-### CP-SEL-03. Selección válida de múltiples entradas y una salida
-Historia: #11
+**Precondiciones:** La aplicación está abierta y no hay ningún dataset cargado.
 
-Objetivo: Comprobar que el usuario puede seleccionar varias variables independientes y una dependiente, confirmando con éxito la selección.
+**Datos de prueba:** Archivo `housing.db` (ver sección "Datos de prueba"), situado en la carpeta `data/` del proyecto; columnas de entrada: `median_income` y `housing_median_age`; columna de salida: `median_house_value`.
 
-Precondiciones: La aplicación está abierta y no hay ningún dataset cargado.
+**Pasos:**
 
-Datos de prueba: Archivo housing.db (ver sección "Datos de prueba"), situado en la carpeta data/ del proyecto; columnas de entrada: median_income y housing_media_age; columna de salida: median_house_value.
+1. Pulsar el botón "Seleccionar archivo".
+2. En el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `housing.db`.
+3. En el selector "Columnas de entrada", marcar las casillas correspondientes a `median_income` y `housing_median_age`.
+4. En el selector "Columna de salida", elegir la opción `median_house_value`.
+5. Pulsar el botón "Confirmar selección".
 
-Pasos:
+**Resultado esperado:**
 
-Pulsar el botón "Seleccionar archivo".    
+- Aparece un mensaje de éxito en la interfaz indicando las columnas seleccionadas correctamente, y se habilitan los controles del siguiente paso (separación de datos).
 
-En el explorador de archivos, ir a la carpeta data/ del proyecto y seleccionar housing.db.
+### CP-SELECCIONAR-04. Modificación libre de la selección previa antes de confirmar
 
-En el selector "Columnas de entrada", marcar las casillas correspondientes a median_income y housing_media_age.
+**Historia:** #11
 
-En el selector "Columna de salida", elegir la opción median_house_value.
+**Objetivo:** Verificar que el usuario puede cambiar de opinión y modificar las columnas marcadas las veces que desee antes de pulsar el botón de confirmación.
 
-Pulsar el botón "Confirmar selección".
+**Precondiciones:** La aplicación está abierta y no hay ningún dataset cargado.
 
-Resultado esperado: Aparece un mensaje de éxito en la interfaz indicando las columnas seleccionadas correctamente, y se habilitan los controles del siguiente paso (separación de datos).
+**Datos de prueba:** Archivo `housing.csv` (ver sección "Datos de prueba"), situado en la carpeta `data/`.
 
-### CP-SEL-04. Modificación libre de la selección previa antes de confirmar
-Historia: #11
+**Pasos:**
 
-Objetivo: Verificar que el usuario puede cambiar de opinión y modificar las columnas marcadas las veces que desee antes de pulsar el botón de confirmación.
+1. Pulsar el botón "Seleccionar archivo".
+2. En el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `housing.csv`.
+3. En el selector "Columnas de entrada", marcar temporalmente una columna incorrecta (por ejemplo, `total_rooms`).
+4. Desmarcar `total_rooms` y marcar la columna correcta `median_income`.
+5. Pulsar el botón "Confirmar selección".
 
-Precondiciones: La aplicación está abierta y no hay ningún dataset cargado.
+**Resultado esperado:**
 
-Datos de prueba: Archivo housing.csv (ver sección "Datos de prueba"), situado en la carpeta data/.
+- La aplicación registra únicamente las opciones definitivas (`median_income`), sin guardar rastro de la selección descartada previa.
 
-Pasos:
+### CP-SELECCIONAR-05. Conflicto por seleccionar la misma columna como entrada y salida
 
-Pulsar el botón "Seleccionar archivo".    
+**Historia:** #11
 
-En el explorador de archivos, ir a la carpeta data/ del proyecto y seleccionar housing.csv.
+**Objetivo:** Comprobar que la aplicación impide utilizar una misma columna simultáneamente como variable predictora y objetivo.
 
-En el selector "Columnas de entrada", marcar temporalmente una columna incorrecta (por ejemplo, total_rooms).
+**Precondiciones:** La aplicación está abierta y no hay ningún dataset cargado.
 
-Desmarcar total_rooms y marcar la columna correcta median_income.
+**Datos de prueba:** Archivo `housing.xlsx` (ver sección "Datos de prueba"), situado en la carpeta `data/`; columna seleccionada en ambos campos: `median_income`.
 
-Pulsar el botón "Confirmar selección".
+**Pasos:**
 
-Resultado esperado: La aplicación registra únicamente las opciones definitivas (median_income), sin guardar rastro de la selección descartada previa.
+1. Pulsar el botón "Seleccionar archivo".
+2. En el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `housing.xlsx`.
+3. En el selector "Columnas de entrada", marcar `median_income` y otra más (por ejemplo, `total_rooms`).
+4. En el selector "Columna de salida", elegir la misma columna `median_income`.
+5. Pulsar el botón "Confirmar selección".
 
-### CP-SEL-05. Conflicto por seleccionar la misma columna como entrada y salida
-Historia: #11
+**Resultado esperado:**
 
-Objetivo: Comprobar que la aplicación impide utilizar una misma columna simultáneamente como variable predictora y objetivo.
+- Al marcar como columna de salida una columna que ya se eligió como entrada, el programa simplemente borra esa selección de las columnas elegidas como entrada. En este caso, al confirmar la selección, quedará la columna `total_rooms` de entrada y `median_income` de salida.
 
-Precondiciones: La aplicación está abierta y no hay ningún dataset cargado.
+### CP-SELECCIONAR-06. Intento de confirmación con campos vacíos (Escenario de error)
 
-Datos de prueba: Archivo housing.xlsx (ver sección "Datos de prueba"), situado en la carpeta data/; columna seleccionada en ambos campos: median_income.
+**Historia:** #11
 
-Pasos:
+**Objetivo:** Verificar que la interfaz rechaza la confirmación si no se ha escogido al menos una columna de entrada y una de salida.
 
-Pulsar el botón "Seleccionar archivo".    
+**Precondiciones:** La aplicación está abierta y no hay ningún dataset cargado.
 
-En el explorador de archivos, ir a la carpeta data/ del proyecto y seleccionar housing.xlsx.
+**Datos de prueba:** Archivo `housing.db` (ver sección "Datos de prueba"), situado en la carpeta `data/`; ninguna columna seleccionada.
 
-En el selector "Columnas de entrada", marcar median_income y otra más (por ejemplo, total_rooms).
+**Pasos:**
 
-En el selector "Columna de salida", elegir la misma columna median_income.
+1. Pulsar el botón "Seleccionar archivo".
+2. En el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `housing.db`.
+3. Dejar vacíos los selectores "Columnas de entrada" y "Columna de salida".
+4. Pulsar directamente el botón "Confirmar selección".
 
-Pulsar el botón "Confirmar selección".
+**Resultado esperado:**
 
-Resultado esperado: Al marcar como columna de salida una columna que ya se eligió como entrada, el programa simplemente borra esa selección de las columnas elegidas como entrada. En este caso, al confirmar la selección, quedará la columna total_rooms de entrada y median_income de salida.
+- La aplicación muestra un mensaje de error advirtiendo que falta por seleccionar las columnas obligatorias de entrada o salida, manteniendo bloqueados los pasos posteriores.
 
-### CP-SEL-06. Intento de confirmación con campos vacíos (Escenario de error)
-Historia: #11
+### CP-SELECCIONAR-07. Selección de una columna no numérica como entrada o salida (Escenario de error)
 
-Objetivo: Verificar que la interfaz rechaza la confirmación si no se ha escogido al menos una columna de entrada y una de salida.
+**Historia:** #11
 
-Precondiciones: La aplicación está abierta y no hay ningún dataset cargado.
+**Objetivo:** Comprobar que la aplicación detecta e impide el uso de variables con formato de texto/categórico para el entrenamiento del modelo lineal.
 
-Datos de prueba: Archivo housing.db (ver sección "Datos de prueba"), situado en la carpeta data/; ninguna columna seleccionada.
+**Precondiciones:** La aplicación está abierta y no hay ningún dataset cargado.
 
-Pasos:
+**Datos de prueba:** Archivo `housing.csv` (ver sección "Datos de prueba"), situado en la carpeta `data/`; columna no numérica elegida: `ocean_proximity`.
 
-Pulsar el botón "Seleccionar archivo".    
+**Pasos:**
 
-En el explorador de archivos, ir a la carpeta data/ del proyecto y seleccionar housing.db.
+1. Pulsar el botón "Seleccionar archivo".
+2. En el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `housing.csv`.
+3. En el selector "Columnas de entrada" o "Columna de salida", marcar la columna de texto `ocean_proximity`.
+4. Pulsar el botón "Confirmar selección".
 
-Dejar vacíos los selectores "Columnas de entrada" y "Columna de salida".
+**Resultado esperado:**
 
-Pulsar directamente el botón "Confirmar selección".
-
-Resultado esperado: La aplicación muestra un mensaje de error advirtiendo que falta por seleccionar las columnas obligatorias de entrada o salida, manteniendo bloqueados los pasos posteriores.
-
-### CP-SEL-07. Selección de una columna no numérica como entrada o salida (Escenario de error)
-Historia: #11
-
-Objetivo: Comprobar que la aplicación detecta e impide el uso de variables con formato de texto/categórico para el entrenamiento del modelo lineal.
-
-Precondiciones: La aplicación está abierta y no hay ningún dataset cargado.
-
-Datos de prueba: Archivo housing.csv (ver sección "Datos de prueba"), situado en la carpeta data/; columna no numérica elegida: ocean_proximity.
-
-Pasos:
-
-Pulsar el botón "Seleccionar archivo".    
-
-En el explorador de archivos, ir a la carpeta data/ del proyecto y seleccionar housing.csv.
-
-En el selector "Columnas de entrada" o "Columna de salida", marcar la columna de texto ocean_proximity.
-
-Pulsar el botón "Confirmar selección".
-
-Resultado esperado: La interfaz muestra un mensaje de error específico indicando que la columna seleccionada no es numérica y por tanto no se puede emplear en el modelo de regresión lineal.
+- La interfaz muestra un mensaje de error específico indicando que la columna seleccionada no es numérica y por tanto no se puede emplear en el modelo de regresión lineal.
 
 ## CP-SEPARAR
 
@@ -934,417 +919,368 @@ Resultado esperado: La interfaz muestra un mensaje de error específico indicand
 - En la sección "4. Preprocesar: valores inexistentes" aparece el mensaje "No se han detectado valores inexistentes en el conjunto de entrenamiento ni de test. Puede continuar sin preprocesar."
 - El botón "Crear modelo" está disponible.
 
-## CP-PREP
+## CP-PREPROCESAR
 
-### CP-PREP-01. Detección automática cuando existen valores nulos en las columnas seleccionadas
-Historia: #26
+### CP-PREPROCESAR-01. Detección automática cuando existen valores nulos en las columnas seleccionadas
 
-Objetivo: Comprobar que tras separar los datos, el sistema detecta y muestra el recuento de valores inexistentes por columna de forma independiente para entrenamiento y test.
+**Historia:** #26
 
-Precondiciones: La aplicación está abierta y no hay ningún dataset cargado.
+**Objetivo:** Comprobar que tras separar los datos, el sistema detecta y muestra el recuento de valores inexistentes por columna de forma independiente para entrenamiento y test.
 
-Datos de prueba: Archivo housing.csv (ver sección "Datos de prueba"), situado en la carpeta data/ del proyecto; entrada: total_bedrooms (columna con nulos); salida: median_house_value.
+**Precondiciones:** La aplicación está abierta y no hay ningún dataset cargado.
 
-Pasos:
+**Datos de prueba:** Archivo `housing.csv` (ver sección "Datos de prueba"), situado en la carpeta `data/` del proyecto; entrada: `total_bedrooms` (columna con nulos); salida: `median_house_value`.
 
-Pulsar el botón "Seleccionar archivo".
+**Pasos:**
 
-En el explorador de archivos, ir a la carpeta data/ del proyecto y seleccionar housing.csv.
+1. Pulsar el botón "Seleccionar archivo".
+2. En el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `housing.csv`.
+3. En el selector "Columnas de entrada", marcar `total_bedrooms`.
+4. En el selector "Columna de salida", elegir `median_house_value`.
+5. Pulsar el botón "Confirmar selección".
+6. En el campo "Porcentaje de test", introducir 20 y pulsar el botón "Separar datos".
+7. Observar la sección de preprocesado de valores inexistentes y el estado del botón "Crear modelo".
 
-En el selector "Columnas de entrada", marcar total_bedrooms.
+**Resultado esperado:**
 
-En el selector "Columna de salida", elegir median_house_value.
+- La interfaz informa del número exacto de valores inexistentes detectados en `total_bedrooms` desglosado por conjunto (entrenamiento y test). El botón "Crear modelo" permanece deshabilitado mientras no se traten los nulos.
 
-Pulsar el botón "Confirmar selección".
+### CP-PREPROCESAR-02. Detección automática cuando no existen valores inexistentes
 
-En el campo "Porcentaje de test", introducir 20 y pulsar el botón "Separar datos".
+**Historia:** #26
 
-Observar la sección de preprocesado de valores inexistentes y el estado del botón "Crear modelo".
+**Objetivo:** Verificar que si las columnas elegidas no tienen valores nulos, la aplicación lo indica y permite continuar directamente a crear el modelo sin preprocesar.
 
-Resultado esperado: La interfaz informa del número exacto de valores inexistentes detectados en total_bedrooms desglosado por conjunto (entrenamiento y test). El botón "Crear modelo" permanece deshabilitado mientras no se traten los nulos.
+**Precondiciones:** La aplicación está abierta y no hay ningún dataset cargado.
 
-### CP-PREP-02. Detección automática cuando no existen valores inexistentes
-Historia: #26
+**Datos de prueba:** Archivo `housing.xlsx` (ver sección "Datos de prueba"), situado en la carpeta `data/` del proyecto; la columna con nulos es `total_bedrooms`, elegir cualquier otra, por ejemplo: entrada: `median_income` (sin nulos); salida: `median_house_value` (sin nulos).
 
-Objetivo: Verificar que si las columnas elegidas no tienen valores nulos, la aplicación lo indica y permite continuar directamente a crear el modelo sin preprocesar.
+**Pasos:**
 
-Precondiciones: La aplicación está abierta y no hay ningún dataset cargado.
+1. Pulsar el botón "Seleccionar archivo".
+2. En el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `housing.xlsx`.
+3. En el selector "Columnas de entrada", marcar `median_income`.
+4. En el selector "Columna de salida", elegir `median_house_value`.
+5. Pulsar el botón "Confirmar selección".
+6. En el campo "Porcentaje de test", introducir 20 y pulsar el botón "Separar datos".
+7. Observar la sección de preprocesado y el botón "Crear modelo".
 
-Datos de prueba: Archivo housing.xlsx (ver sección "Datos de prueba"), situado en la carpeta data/ del proyecto; La columna con nulos es "total_bedrooms", elegir cualquier otra, por ejemplo: entrada: median_income (sin nulos); salida: median_house_value (sin nulos).
+**Resultado esperado:**
 
-Pasos:
+- La interfaz muestra un mensaje indicando que no existen valores inexistentes en las columnas seleccionadas y el botón "Crear modelo" se habilita directamente sin exigir preprocesado.
 
-Pulsar el botón "Seleccionar archivo".
+### CP-PREPROCESAR-03. Tratamiento de valores inexistentes mediante eliminación de filas
 
-En el explorador de archivos, ir a la carpeta data/ del proyecto y seleccionar housing.xlsx.
+**Historia:** #26
 
-En el selector "Columnas de entrada", marcar median_income.
+**Objetivo:** Comprobar que la estrategia de eliminación suprime las filas afectadas en ambos conjuntos, actualiza los contadores y habilita la creación del modelo sin alterar el archivo en disco.
 
-En el selector "Columna de salida", elegir median_house_value.
+**Precondiciones:** La aplicación está abierta y no hay ningún dataset cargado.
 
-Pulsar el botón "Confirmar selección".
+**Datos de prueba:** Archivo `housing.db` (ver sección "Datos de prueba"), situado en la carpeta `data/` del proyecto; entrada: `total_bedrooms`; salida: `median_house_value`.
 
-En el campo "Porcentaje de test", introducir 20 y pulsar el botón "Separar datos".
+**Pasos:**
 
-Observar la sección de preprocesado y el botón "Crear modelo".
+1. Pulsar el botón "Seleccionar archivo".
+2. En el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `housing.db`.
+3. Seleccionar `total_bedrooms` como entrada y `median_house_value` como salida, y pulsar "Confirmar selección".
+4. Introducir 20 en "Porcentaje de test" y pulsar "Separar datos".
+5. En las opciones de preprocesado, seleccionar la estrategia "Eliminar filas".
+6. Pulsar el botón "Aplicar preprocesado".
 
-Resultado esperado: La interfaz muestra un mensaje indicando que no existen valores inexistentes en las columnas seleccionadas y el botón "Crear modelo" se habilita directamente sin exigir preprocesado.
+**Resultado esperado:**
 
-### CP-PREP-03. Tratamiento de valores inexistentes mediante eliminación de filas
-Historia: #26
+- Se muestra un mensaje de éxito indicando el número de filas eliminadas en el conjunto de entrenamiento y en el de test. Los valores inexistentes pasan a 0, el botón "Crear modelo" se habilita y el archivo original `housing.db` en `data/` conserva intactas sus 20.640 filas.
 
-Objetivo: Comprobar que la estrategia de eliminación suprime las filas afectadas en ambos conjuntos, actualiza los contadores y habilita la creación del modelo sin alterar el archivo en disco.
+### CP-PREPROCESAR-04. Tratamiento de valores inexistentes rellenando con la media
 
-Precondiciones: La aplicación está abierta y no hay ningún dataset cargado.
+**Historia:** #26
 
-Datos de prueba: Archivo housing.db (ver sección "Datos de prueba"), situado en la carpeta data/ del proyecto; entrada: total_bedrooms; salida: median_house_value.
+**Objetivo:** Verificar que la imputación por media rellena todos los valores nulos de entrenamiento y test, informando de los valores sustituidos y habilitando el modelado.
 
-Pasos:
+**Precondiciones:** La aplicación está abierta y no hay ningún dataset cargado.
 
-Pulsar el botón "Seleccionar archivo".
+**Datos de prueba:** Archivo `housing.csv` (ver sección "Datos de prueba"), situado en la carpeta `data/` del proyecto; entrada: `total_bedrooms`; salida: `median_house_value`.
 
-En el explorador de archivos, ir a la carpeta data/ del proyecto y seleccionar housing.db.
+**Pasos:**
 
-Seleccionar total_bedrooms como entrada y median_house_value como salida, y pulsar "Confirmar selección".
+1. Pulsar el botón "Seleccionar archivo".
+2. En el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `housing.csv`.
+3. Seleccionar `total_bedrooms` como entrada y `median_house_value` como salida, y pulsar "Confirmar selección".
+4. Introducir 20 en "Porcentaje de test" y pulsar "Separar datos".
+5. Seleccionar la estrategia "Rellenar con la media".
+6. Comprobar que el campo de valor constante permanece deshabilitado y pulsar "Aplicar preprocesado".
 
-Introducir 20 en "Porcentaje de test" y pulsar "Separar datos".
+**Resultado esperado:**
 
-En las opciones de preprocesado, seleccionar la estrategia "Eliminar filas".
+- Aparece un mensaje de éxito detallando cuántos valores fueron rellenados en entrenamiento y cuántos en test. El contador de nulos pasa a 0 en ambos conjuntos y el botón "Crear modelo" queda habilitado.
 
-Pulsar el botón "Aplicar preprocesado".
+### CP-PREPROCESAR-05. Tratamiento de valores inexistentes rellenando con la mediana
 
-Resultado esperado: Se muestra un mensaje de éxito indicando el número de filas eliminadas en el conjunto de entrenamiento y en el de test. Los valores inexistentes pasan a 0, el botón "Crear modelo" se habilita y el archivo original housing.db en data/ conserva intactas sus 20.640 filas.
+**Historia:** #26
 
-### CP-PREP-04. Tratamiento de valores inexistentes rellenando con la media
-Historia: #26
+**Objetivo:** Comprobar que la imputación por mediana rellena correctamente los valores nulos en ambos conjuntos y habilita el siguiente paso del flujo.
 
-Objetivo: Verificar que la imputación por media rellena todos los valores nulos de entrenamiento y test, informando de los valores sustituidos y habilitando el modelado.
+**Precondiciones:** La aplicación está abierta y no hay ningún dataset cargado.
 
-Precondiciones: La aplicación está abierta y no hay ningún dataset cargado.
+**Datos de prueba:** Archivo `housing.xlsx` (ver sección "Datos de prueba"), situado en la carpeta `data/` del proyecto; entrada: `total_bedrooms`; salida: `median_house_value`.
 
-Datos de prueba: Archivo housing.csv (ver sección "Datos de prueba"), situado en la carpeta data/ del proyecto; entrada: total_bedrooms; salida: median_house_value.
+**Pasos:**
 
-Pasos:
+1. Pulsar el botón "Seleccionar archivo".
+2. En el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `housing.xlsx`.
+3. Seleccionar `total_bedrooms` como entrada y `median_house_value` como salida, y pulsar "Confirmar selección".
+4. Introducir 20 en "Porcentaje de test" y pulsar "Separar datos".
+5. Seleccionar la estrategia "Rellenar con la mediana".
+6. Pulsar el botón "Aplicar preprocesado".
 
-Pulsar el botón "Seleccionar archivo".
+**Resultado esperado:**
 
-En el explorador de archivos, ir a la carpeta data/ del proyecto y seleccionar housing.csv.
+- La interfaz muestra un mensaje de éxito indicando el total de valores rellenados en entrenamiento y en test, sin modificar el número total de filas de ninguno de los conjuntos, y habilita el botón "Crear modelo".
 
-Seleccionar total_bedrooms como entrada y median_house_value como salida, y pulsar "Confirmar selección".
+### CP-PREPROCESAR-06. Tratamiento de valores inexistentes rellenando con un valor constante
 
-Introducir 20 en "Porcentaje de test" y pulsar "Separar datos".
+**Historia:** #26
 
-Seleccionar la estrategia "Rellenar con la media".
+**Objetivo:** Verificar que el campo de valor constante solo se habilita al marcar dicha opción y sustituye los nulos por el número indicado.
 
-Comprobar que el campo de valor constante permanece deshabilitado y pulsar "Aplicar preprocesado".
+**Precondiciones:** La aplicación está abierta y no hay ningún dataset cargado.
 
-Resultado esperado: Aparece un mensaje de éxito detallando cuántos valores fueron rellenados en entrenamiento y cuántos en test. El contador de nulos pasa a 0 en ambos conjuntos y el botón "Crear modelo" queda habilitado.
+**Datos de prueba:** Archivo `housing.db` (ver sección "Datos de prueba"), situado en la carpeta `data/` del proyecto; entrada: `total_bedrooms`; salida: `median_house_value`; valor constante: 0.
 
-### CP-PREP-05. Tratamiento de valores inexistentes rellenando con la mediana
-Historia: #26
+**Pasos:**
 
-Objetivo: Comprobar que la imputación por mediana rellena correctamente los valores nulos en ambos conjuntos y habilita el siguiente paso del flujo.
+1. Pulsar el botón "Seleccionar archivo".
+2. En el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `housing.db`.
+3. Seleccionar `total_bedrooms` como entrada y `median_house_value` como salida, y pulsar "Confirmar selección".
+4. Introducir 20 en "Porcentaje de test" y pulsar "Separar datos".
+5. Comprobar que el campo de texto para valor constante está deshabilitado antes de elegir la opción.
+6. Seleccionar la estrategia "Rellenar con un valor constante".
+7. Escribir 0 en el campo de valor constante habilitado y pulsar "Aplicar preprocesado".
 
-Precondiciones: La aplicación está abierta y no hay ningún dataset cargado.
+**Resultado esperado:**
 
-Datos de prueba: Archivo housing.xlsx (ver sección "Datos de prueba"), situado en la carpeta data/ del proyecto; entrada: total_bedrooms; salida: median_house_value.
+- El campo de valor constante se habilita únicamente al seleccionar su opción. Tras aplicar, se muestra un mensaje de éxito indicando los valores rellenados en ambos conjuntos y se habilita "Crear modelo".
 
-Pasos:
+### CP-PREPROCESAR-07. Reinicio del preprocesado al repetir la separación o cambiar columnas
 
-Pulsar el botón "Seleccionar archivo".
+**Historia:** #26
 
-En el explorador de archivos, ir a la carpeta data/ del proyecto y seleccionar housing.xlsx.
+**Objetivo:** Comprobar que si se vuelve a ejecutar la separación de datos o se cambian las columnas tras haber preprocesado, el sistema exige volver a aplicar el preprocesado.
 
-Seleccionar total_bedrooms como entrada y median_house_value como salida, y pulsar "Confirmar selección".
+**Precondiciones:** La aplicación está abierta y no hay ningún dataset cargado.
 
-Introducir 20 en "Porcentaje de test" y pulsar "Separar datos".
+**Datos de prueba:** Archivo `housing.csv` (ver sección "Datos de prueba"), situado en la carpeta `data/` del proyecto; entrada: `total_bedrooms`; salida: `median_house_value`.
 
-Seleccionar la estrategia "Rellenar con la mediana".
+**Pasos:**
 
-Pulsar el botón "Aplicar preprocesado".
+1. Pulsar el botón "Seleccionar archivo", ir a `data/` y seleccionar `housing.csv`.
+2. Seleccionar `total_bedrooms` como entrada y `median_house_value` como salida, y pulsar "Confirmar selección".
+3. Introducir 20 en "Porcentaje de test" y pulsar "Separar datos".
+4. Seleccionar "Rellenar con la media" y pulsar "Aplicar preprocesado" (verificando que se habilita "Crear modelo").
+5. Cambiar el "Porcentaje de test" a 25 y pulsar de nuevo "Separar datos".
+6. Observar la sección de preprocesado y el botón "Crear modelo".
 
-Resultado esperado: La interfaz muestra un mensaje de éxito indicando el total de valores rellenados en entrenamiento y en test, sin modificar el número total de filas de ninguno de los conjuntos, y habilita el botón "Crear modelo".
+**Resultado esperado:**
 
-### CP-PREP-06. Tratamiento de valores inexistentes rellenando con un valor constante
-Historia: #26
+- Al repetir la separación, se vuelven a detectar los valores inexistentes de la nueva partición y el botón "Crear modelo" vuelve a deshabilitarse hasta que se aplique nuevamente el preprocesado.
 
-Objetivo: Verificar que el campo de valor constante solo se habilita al marcar dicha opción y sustituye los nulos por el número indicado.
+### CP-PREPROCESAR-08. Valor constante no numérico o vacío (Escenario de error)
 
-Precondiciones: La aplicación está abierta y no hay ningún dataset cargado.
+**Historia:** #26
 
-Datos de prueba: Archivo housing.db (ver sección "Datos de prueba"), situado en la carpeta data/ del proyecto; entrada: total_bedrooms; salida: median_house_value; valor constante: 0.
+**Objetivo:** Verificar que la aplicación rechaza un valor constante no numérico o vacío, muestra un error y permite corregir el dato.
 
-Pasos:
+**Precondiciones:** La aplicación está abierta y no hay ningún dataset cargado.
 
-Pulsar el botón "Seleccionar archivo".
+**Datos de prueba:** Archivo `housing.xlsx` (ver sección "Datos de prueba"), situado en la carpeta `data/` del proyecto; entrada: `total_bedrooms`; salida: `median_house_value`; valor constante no válido: `abc`.
 
-En el explorador de archivos, ir a la carpeta data/ del proyecto y seleccionar housing.db.
+**Pasos:**
 
-Seleccionar total_bedrooms como entrada y median_house_value como salida, y pulsar "Confirmar selección".
+1. Pulsar el botón "Seleccionar archivo", ir a `data/` y seleccionar `housing.xlsx`.
+2. Seleccionar `total_bedrooms` como entrada y `median_house_value` como salida, y pulsar "Confirmar selección".
+3. Introducir 20 en "Porcentaje de test" y pulsar "Separar datos".
+4. Seleccionar la estrategia "Rellenar con un valor constante".
+5. Dejar el campo vacío y pulsar "Aplicar preprocesado".
+6. Intentar escribir `abc` en el campo de valor constante y pulsar "Aplicar preprocesado".
+7. Escribir 100 y pulsar "Aplicar preprocesado".
 
-Introducir 20 en "Porcentaje de test" y pulsar "Separar datos".
+**Resultado esperado:**
 
-Comprobar que el campo de texto para valor constante está deshabilitado antes de elegir la opción.
+- En el paso de dejar vacío el campo de valor constante se muestra un mensaje de error indicando que el valor constante debe ser numérico, sin aplicar cambios y manteniendo "Crear modelo" deshabilitado. Al intentar escribir un valor no válido (en este caso `abc`), el campo no lo permite. Luego, tras corregir el valor a 100, el preprocesado se aplica con éxito.
 
-Seleccionar la estrategia "Rellenar con un valor constante".
+### CP-PREPROCESAR-09. Eliminación de filas que dejaría vacío un conjunto (Escenario de error)
 
-Escribir 0 en el campo de valor constante habilitado y pulsar "Aplicar preprocesado".
+**Historia:** #26
 
-Resultado esperado: El campo de valor constante se habilita únicamente al seleccionar su opción. Tras aplicar, se muestra un mensaje de éxito indicando los valores rellenados en ambos conjuntos y se habilita "Crear modelo".
+**Objetivo:** Comprobar que el sistema impide aplicar la eliminación de filas si dicha operación deja vacío el conjunto de entrenamiento o el de test.
 
-### CP-PREP-07. Reinicio del preprocesado al repetir la separación o cambiar columnas
-Historia: #26
+**Precondiciones:** La aplicación está abierta y no hay ningún dataset cargado.
 
-Objetivo: Comprobar que si se vuelve a ejecutar la separación de datos o se cambian las columnas tras haber preprocesado, el sistema exige volver a aplicar el preprocesado.
+**Datos de prueba:** Archivo temporal `todo_nulos.csv` (ver sección "Datos de prueba"), situado en la carpeta `data/` del proyecto; entrada: `"x"`, salida: `"y"`.
 
-Precondiciones: La aplicación está abierta y no hay ningún dataset cargado.
+**Pasos:**
 
-Datos de prueba: Archivo housing.csv (ver sección "Datos de prueba"), situado en la carpeta data/ del proyecto; entrada: total_bedrooms; salida: median_house_value.
+1. Crear el archivo `data/todo_nulos.csv` con columnas `x,y`, donde todas las celdas de `x` estén vacías y `y` contenga números del 1 al 5.
+2. Pulsar el botón "Seleccionar archivo", ir a `data/` y seleccionar `todo_nulos.csv`.
+3. Seleccionar `x` como entrada y `y` como salida, y pulsar "Confirmar selección".
+4. Introducir 20 en "Porcentaje de test" y pulsar "Separar datos".
+5. Seleccionar la estrategia "Eliminar filas" y pulsar "Aplicar preprocesado".
 
-Pasos:
+**Resultado esperado:**
 
-Pulsar el botón "Seleccionar archivo", ir a data/ y seleccionar housing.csv.
+- La interfaz muestra un mensaje de advertencia/error indicando que eliminar las filas dejaría vacío el conjunto de entrenamiento o de test. No se aplica el cambio, la aplicación sigue operativa y permite elegir otra estrategia (como rellenar con un valor constante).
 
-Seleccionar total_bedrooms como entrada y median_house_value como salida, y pulsar "Confirmar selección".
+### CP-PREPROCESAR-10. Cambio de estrategia de preprocesado tras haber aplicado una previamente
 
-Introducir 20 en "Porcentaje de test" y pulsar "Separar datos".
+**Historia:** #26
 
-Seleccionar "Rellenar con la media" y pulsar "Aplicar preprocesado" (verificando que se habilita "Crear modelo").
+**Objetivo:** Comprobar que el usuario puede modificar la estrategia de preprocesado y volver a aplicarla sobre los datos separados originales después de haber ejecutado otra estrategia previa.
 
-Cambiar el "Porcentaje de test" a 25 y pulsar de nuevo "Separar datos".
+**Precondiciones:** La aplicación está abierta y no hay ningún dataset cargado.
 
-Observar la sección de preprocesado y el botón "Crear modelo".
+**Datos de prueba:** Archivo `housing.csv` (ver sección "Datos de prueba"), situado en la carpeta `data/` del proyecto; entrada: `total_bedrooms`; salida: `median_house_value`.
 
-Resultado esperado: Al repetir la separación, se vuelven a detectar los valores inexistentes de la nueva partición y el botón "Crear modelo" vuelve a deshabilitarse hasta que se aplique nuevamente el preprocesado.
+**Pasos:**
 
-### CP-PREP-08. Valor constante no numérico o vacío (Escenario de error)
-Historia: #26
+1. Pulsar el botón "Seleccionar archivo", ir a `data/` y seleccionar `housing.csv`.
+2. Seleccionar `total_bedrooms` como entrada y `median_house_value` como salida, y pulsar "Confirmar selección".
+3. Introducir 20 en "Porcentaje de test" y pulsar "Separar datos".
+4. Seleccionar la estrategia "Eliminar filas" y pulsar "Aplicar preprocesado".
+5. Comprobar el mensaje de éxito con el recuento de filas eliminadas.
+6. Cambiar la selección a la estrategia "Rellenar con la media" y pulsar nuevamente "Aplicar preprocesado".
 
-Objetivo: Verificar que la aplicación rechaza un valor constante no numérico o vacío, muestra un error y permite corregir el dato.
+**Resultado esperado:**
 
-Precondiciones: La aplicación está abierta y no hay ningún dataset cargado.
+- El sistema aplica la nueva estrategia sobre el conjunto separado original (recuperando las filas que habían sido descartadas en el paso 4), muestra el nuevo mensaje de éxito indicando los valores rellenados con la media y mantiene habilitado el botón "Crear modelo".
 
-Datos de prueba: Archivo housing.xlsx (ver sección "Datos de prueba"), situado en la carpeta data/ del proyecto; entrada: total_bedrooms; salida: median_house_value; valor constante no válido: abc.
+## CP-MODELO
 
-Pasos:
+### CP-MODELO-01. Habilitación correcta del botón "Crear modelo"
 
-Pulsar el botón "Seleccionar archivo", ir a data/ y seleccionar housing.xlsx.
+**Historia:** #16
 
-Seleccionar total_bedrooms como entrada y median_house_value como salida, y pulsar "Confirmar selección".
+**Objetivo:** Comprobar que el botón "Crear modelo" permanece deshabilitado hasta que se cumplen todas las precondiciones y se habilita correctamente al completarlas.
 
-Introducir 20 en "Porcentaje de test" y pulsar "Separar datos".
+**Precondiciones:** La aplicación está abierta y no hay ningún dataset cargado.
 
-Seleccionar la estrategia "Rellenar con un valor constante".
+**Datos de prueba:** Archivo `housing.xlsx` (ver sección "Datos de prueba"), situado en la carpeta `data/`.
 
-Dejar el campo vacío y pulsar "Aplicar preprocesado".
+**Pasos:**
 
-Intentar escribir abc en el campo de valor constante y pulsar "Aplicar preprocesado".
+1. Pulsar el botón "Seleccionar archivo".
+2. En el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `housing.xlsx`.
+3. Seleccionar columnas de entrada y salida válidas y confirmar la selección.
+4. Realizar la separación en conjuntos de entrenamiento y test (con un porcentaje válido entre 1 y 99).
+5. Asegurarse de que no quedan valores inexistentes (aplicando el preprocesado si fuera necesario).
+6. Observar el estado del botón "Crear modelo".
 
-Escribir 100 y pulsar "Aplicar preprocesado".
+**Resultado esperado:**
 
-Resultado esperado: En el paso de dejar vacío el campo de valor constante se muestra un mensaje de error indicando que el valor constante debe ser numérico, sin aplicar cambios y manteniendo "Crear modelo" deshabilitado. Al intentar escribir un valor no válido (en este caso abc), el campo no lo permite. Luego, tras corregir el valor a 100, el preprocesado se aplica con éxito.
+- El botón "Crear modelo" aparece inicialmente deshabilitado. Se habilita únicamente cuando las columnas están confirmadas, los datos separados y el preprocesado de nulos completado.
 
-### CP-PREP-09. Eliminación de filas que dejaría vacío un conjunto (Escenario de error)
-Historia: #26
+### CP-MODELO-02. Creación exitosa de un modelo de regresión múltiple y visualización de resultados
 
-Objetivo: Comprobar que el sistema impide aplicar la eliminación de filas si dicha operación deja vacío el conjunto de entrenamiento o el de test.
+**Historia:** #16
 
-Precondiciones: La aplicación está abierta y no hay ningún dataset cargado.
+**Objetivo:** Verificar la creación correcta de un modelo de regresión lineal con varias variables y la visualización de su gráfico de valores reales frente a predichos, fórmula y métricas.
 
-Datos de prueba: Archivo temporal todo_nulos.csv (ver sección "Datos de prueba"), situado en la carpeta data/ del proyecto; entrada: "x", salida: "y".
+**Precondiciones:** La aplicación está abierta y no hay ningún dataset cargado.
 
-Pasos:
+**Datos de prueba:** Archivo `housing.db` (ver sección "Datos de prueba"), situado en la carpeta `data/`; entradas: `"median_income"`, `"housing_median_age"`; salida: `"median_house_value"`.
 
-Crear el archivo data/todo_nulos.csv con columnas x,y, donde todas las celdas de x estén vacías y y contenga números del 1 al 5.
+**Pasos:**
 
-Pulsar el botón "Seleccionar archivo", ir a data/ y seleccionar todo_nulos.csv.
+1. Pulsar el botón "Seleccionar archivo".
+2. En el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `housing.db`.
+3. Seleccionar columnas de entrada `"median_income"` y `"housing_median_age"` y columna de salida `"median_house_value"` y confirmar la selección.
+4. Realizar la separación en conjuntos de entrenamiento y test (con un porcentaje válido entre 1 y 99).
+5. Asegurarse de que no quedan valores inexistentes (aplicando el preprocesado si fuera necesario).
+6. Pulsar el botón "Crear modelo".
+7. Comprobar el mensaje de éxito en la interfaz.
+8. Revisar el gráfico de valores reales frente a predichos (verificando la presencia de puntos de entrenamiento y de test diferenciados por color/leyenda y la recta de identidad).
+9. Consultar el bloque de la fórmula del modelo y el panel de métricas ($R^2$ y ECM) para entrenamiento y test.
 
-Seleccionar x como entrada y y como salida, y pulsar "Confirmar selección".
+**Resultado esperado:**
 
-Introducir 20 en "Porcentaje de test" y pulsar "Separar datos".
+- Se muestra un mensaje de éxito indicando que el modelo se ha creado. El gráfico muestra los conjuntos diferenciados con su leyenda y ejes etiquetados como "Valor real" y "Valor predicho". La fórmula se muestra en el formato correcto con los nombres de las columnas y coeficientes redondeados, y se despliegan claramente las métricas $R^2$ y ECM diferenciadas por conjunto.
 
-Seleccionar la estrategia "Eliminar filas" y pulsar "Aplicar preprocesado".
+### CP-MODELO-03. Actualización de resultados al crear un nuevo modelo
 
-Resultado esperado: La interfaz muestra un mensaje de advertencia/error indicando que eliminar las filas dejaría vacío el conjunto de entrenamiento o de test. No se aplica el cambio, la aplicación sigue operativa y permite elegir otra estrategia (como rellenar con un valor constante).
+**Historia:** #16
 
-### CP-PREP-10. Cambio de estrategia de preprocesado tras haber aplicado una previamente
-Historia: #26
+**Objetivo:** Comprobar que al entrenar un nuevo modelo, este sustituye por completo al anterior actualizando el gráfico, la fórmula y las métricas en la interfaz.
 
-Objetivo: Comprobar que el usuario puede modificar la estrategia de preprocesado y volver a aplicarla sobre los datos separados originales después de haber ejecutado otra estrategia previa.
+**Precondiciones:** La aplicación está abierta y no hay ningún dataset cargado.
 
-Precondiciones: La aplicación está abierta y no hay ningún dataset cargado.
+**Datos de prueba:** Archivo `housing.csv` (ver sección "Datos de prueba"), situado en la carpeta `data/`; entradas seleccionadas: `"median_income"`, `"housing_median_age"` y salida: `"median_house_value"`; nueva entrada seleccionada: `"total_rooms"`.
 
-Datos de prueba: Archivo housing.csv (ver sección "Datos de prueba"), situado en la carpeta data/ del proyecto; entrada: total_bedrooms; salida: median_house_value.
+**Pasos:**
 
-Pasos:
+1. Pulsar el botón "Seleccionar archivo".
+2. En el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `housing.csv`.
+3. Seleccionar columnas de entrada `"median_income"` y `"housing_median_age"` y columna de salida `"median_house_value"` y confirmar la selección.
+4. Realizar la separación en conjuntos de entrenamiento y test (con un porcentaje válido entre 1 y 99).
+5. Asegurarse de que no quedan valores inexistentes (aplicando el preprocesado si fuera necesario).
+6. Pulsar el botón "Crear modelo".
+7. Revisar el gráfico de valores reales frente a predichos y la fórmula y métricas.
+8. Modificar las columnas de entrada seleccionadas (por ejemplo, cambiar a `"total_rooms"`).
+9. Confirmar selección, separar datos de nuevo y re-preprocesar si es necesario.
+10. Pulsar de nuevo el botón "Crear modelo".
 
-Pulsar el botón "Seleccionar archivo", ir a data/ y seleccionar housing.csv.
+**Resultado esperado:**
 
-Seleccionar total_bedrooms como entrada y median_house_value como salida, y pulsar "Confirmar selección".
+- La interfaz actualiza de forma inmediata el gráfico de ajuste, la fórmula matemática y las métricas ($R^2$ y ECM), reflejando los resultados del nuevo modelo generado y descartando el anterior.
 
-Introducir 20 en "Porcentaje de test" y pulsar "Separar datos".
+### CP-MODELO-04. Formato correcto de la fórmula con coeficientes negativos
 
-Seleccionar la estrategia "Eliminar filas" y pulsar "Aplicar preprocesado".
+**Historia:** #16
 
-Comprobar el mensaje de éxito con el recuento de filas eliminadas.
+**Objetivo:** Verificar que los coeficientes negativos se muestran correctamente restando, sin generar expresiones erróneas del tipo `"+ -"`.
 
-Cambiar la selección a la estrategia "Rellenar con la media" y pulsar nuevamente "Aplicar preprocesado".
+**Precondiciones:** La aplicación está abierta y no hay ningún dataset cargado.
 
-Resultado esperado: El sistema aplica la nueva estrategia sobre el conjunto separado original (recuperando las filas que habían sido descartadas en el paso 4), muestra el nuevo mensaje de éxito indicando los valores rellenados con la media y mantiene habilitado el botón "Crear modelo".
+**Datos de prueba:** Archivo `housing.xlsx` (ver sección "Datos de prueba"), situado en la carpeta `data/`; variables seleccionadas que produzcan un coeficiente negativo (por ejemplo, `"total_rooms"` y `"median_income"` de entrada y `"median_house_value"` de salida).
 
-## CP-MOD
+**Pasos:**
 
-### CP-MOD-01. Habilitación correcta del botón "Crear modelo"
+1. Pulsar el botón "Seleccionar archivo".
+2. En el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `housing.xlsx`.
+3. Seleccionar columna de entrada `"total_rooms"` y `"median_income"` y columna de salida válida (por ejemplo, `"median_house_value"`) y confirmar la selección.
+4. Realizar la separación en conjuntos de entrenamiento y test (con un porcentaje válido entre 1 y 99).
+5. Asegurarse de que no quedan valores inexistentes (aplicando el preprocesado si fuera necesario).
+6. Pulsar el botón "Crear modelo".
+7. Examinar el texto de la fórmula generada en la pantalla.
 
-Historia: #16
+**Resultado esperado:**
 
-Objetivo: Comprobar que el botón "Crear modelo" permanece deshabilitado hasta que se cumplen todas las precondiciones y se habilita correctamente al completarlas.
+- La fórmula muestra los coeficientes negativos precedidos directamente del signo menos (ej. `"- <coef_n> * <entrada_n>"`), evitando por completo dobles signos como `"+ -"`.
 
-Precondiciones: La aplicación está abierta y no hay ningún dataset cargado.
+### CP-MODELO-05. Creación exitosa de un modelo de regresión simple y visualización de resultados
 
-Datos de prueba: Archivo housing.xlsx (ver sección "Datos de prueba"), situado en la carpeta data/.
+**Historia:** #16
 
-Pasos:
+**Objetivo:** Verificar la creación correcta de un modelo de regresión lineal simple (una sola variable) y la visualización de su gráfico de ajuste, fórmula y métricas.
 
-Pulsar el botón "Seleccionar archivo".    
+**Precondiciones:** La aplicación está abierta y no hay ningún dataset cargado.
 
-En el explorador de archivos, ir a la carpeta data/ del proyecto y seleccionar housing.xlsx.
+**Datos de prueba:** Archivo `housing.db` (ver sección "Datos de prueba"), situado en la carpeta `data/`; entrada: `"median_income"`; salida: `"median_house_value"`.
 
-Seleccionar columnas de entrada y salida válidas y confirmar la selección.
+**Pasos:**
 
-Realizar la separación en conjuntos de entrenamiento y test (con un porcentaje válido entre 1 y 99).
+1. Pulsar el botón "Seleccionar archivo".
+2. En el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `housing.db`.
+3. Seleccionar columna de entrada `"median_income"` y columna de salida válida (por ejemplo, `"median_house_value"`) y confirmar la selección.
+4. Realizar la separación en conjuntos de entrenamiento y test (con un porcentaje válido entre 1 y 99).
+5. Asegurarse de que no quedan valores inexistentes (aplicando el preprocesado si fuera necesario).
+6. Pulsar el botón "Crear modelo".
+7. Comprobar el mensaje de éxito en la interfaz.
+8. Revisar el gráfico integrado en la ventana (verificando que muestra los puntos del conjunto de entrenamiento, los nombres correctos en los ejes, los puntos del conjunto de test diferenciados por color/leyenda y la recta de ajuste del modelo).
+9. Consultar el bloque de la fórmula del modelo (formato: `"<salida> = <coef_1> * <entrada_1> + <término_independiente>"`) y el panel de métricas ($R^2$ y ECM) para entrenamiento y test.
 
-Asegurarse de que no quedan valores inexistentes (aplicando el preprocesado si fuera necesario).
+**Resultado esperado:**
 
-Observar el estado del botón "Crear modelo".
-
-Resultado esperado: El botón "Crear modelo" aparece inicialmente deshabilitado. Se habilita únicamente cuando las columnas están confirmadas, los datos separados y el preprocesado de nulos completado.
-
-### CP-MOD-02. Creación exitosa de un modelo de regresión múltiple y visualización de resultados
-
-Historia: #16
-
-Objetivo: Verificar la creación correcta de un modelo de regresión lineal con varias variables y la visualización de su gráfico de valores reales frente a predichos, fórmula y métricas.
-
-Precondiciones: La aplicación está abierta y no hay ningún dataset cargado.
-
-Datos de prueba: Archivo housing.db (ver sección "Datos de prueba"), situado en la carpeta data/; entradas: "median_income", "housing_median_age"; salida: "median_house_value".
-
-Pasos:
-
-Pulsar el botón "Seleccionar archivo".    
-
-En el explorador de archivos, ir a la carpeta data/ del proyecto y seleccionar housing.db.
-
-Seleccionar columnas de entrada "median_income" y "housing_median_age" y columna de salida "median_house_value" y confirmar la selección.
-
-Realizar la separación en conjuntos de entrenamiento y test (con un porcentaje válido entre 1 y 99).
-
-Asegurarse de que no quedan valores inexistentes (aplicando el preprocesado si fuera necesario).
-
-Pulsar el botón "Crear modelo".
-
-Comprobar el mensaje de éxito en la interfaz.
-
-Revisar el gráfico de valores reales frente a predichos (verificando la presencia de puntos de entrenamiento y de test diferenciados por color/leyenda y la recta de identidad).
-
-Consultar el bloque de la fórmula del modelo y el panel de métricas ($R^2$ y ECM) para entrenamiento y test.
-
-Resultado esperado: Se muestra un mensaje de éxito indicando que el modelo se ha creado. El gráfico muestra los conjuntos diferenciados con su leyenda y ejes etiquetados como "Valor real" y "Valor predicho". La fórmula se muestra en el formato correcto con los nombres de las columnas y coeficientes redondeados, y se despliegan claramente las métricas $R^2$ y ECM diferenciadas por conjunto.
-
-### CP-MOD-03. Actualización de resultados al crear un nuevo modelo
-
-Historia: #16
-
-Objetivo: Comprobar que al entrenar un nuevo modelo, este sustituye por completo al anterior actualizando el gráfico, la fórmula y las métricas en la interfaz.
-
-Precondiciones: La aplicación está abierta y no hay ningún dataset cargado.
-
-Datos de prueba: Archivo housing.csv (ver sección "Datos de prueba"), situado en la carpeta data/; entradas seleccionadas: "median_income","housing_median_age" y salida: "median_house_value"; nueva entrada seleccionada: "total_rooms".
-
-Pasos:
-
-Pulsar el botón "Seleccionar archivo".    
-
-En el explorador de archivos, ir a la carpeta data/ del proyecto y seleccionar housing.csv.
-
-Seleccionar columnas de entrada "median_income" y "housing_median_age" y columna de salida "median_house_value" y confirmar la selección.
-
-Realizar la separación en conjuntos de entrenamiento y test (con un porcentaje válido entre 1 y 99).
-
-Asegurarse de que no quedan valores inexistentes (aplicando el preprocesado si fuera necesario).
-
-Pulsar el botón "Crear modelo".
-
-Revisar el gráfico de valores reales frente a predichos y la fórmula y métricas.
-
-Modificar las columnas de entrada seleccionadas (por ejemplo, cambiar a "total_rooms").
-
-Confirmar selección, separar datos de nuevo y re-preprocesar si es necesario.
-
-Pulsar de nuevo el botón "Crear modelo".
-
-Resultado esperado: La interfaz actualiza de forma inmediata el gráfico de ajuste, la fórmula matemática y las métricas ($R^2$ y ECM), reflejando los resultados del nuevo modelo generado y descartando el anterior.
-
-### CP-MOD-04. Formato correcto de la fórmula con coeficientes negativos
-
-Historia: #16
-
-Objetivo: Verificar que los coeficientes negativos se muestran correctamente restando, sin generar expresiones erróneas del tipo "+ -".
-
-Precondiciones: La aplicación está abierta y no hay ningún dataset cargado.
-
-Datos de prueba: Archivo housing.xlsx (ver sección "Datos de prueba"), situado en la carpeta data/; variables seleccionadas que produzcan un coeficiente negativo (por ejemplo, "total_rooms" y "median_income" de entrada y "median_house_value" de salida).
-
-Pasos:
-
-Pulsar el botón "Seleccionar archivo".    
-
-En el explorador de archivos, ir a la carpeta data/ del proyecto y seleccionar housing.xlsx.
-
-Seleccionar columna de entrada "total_rooms" y "median_income" y columna de salida válida(por ejemplo, "median_house_value") y confirmar la selección.
-
-Realizar la separación en conjuntos de entrenamiento y test (con un porcentaje válido entre 1 y 99).
-
-Asegurarse de que no quedan valores inexistentes (aplicando el preprocesado si fuera necesario).
-
-Pulsar el botón "Crear modelo".
-
-Examinar el texto de la fórmula generada en la pantalla.
-
-Resultado esperado: La fórmula muestra los coeficientes negativos precedidos directamente del signo menos (ej. "- <coef_n> * <entrada_n>"), evitando por completo dobles signos como "+ -".
-
-### CP-MOD-05. Creación exitosa de un modelo de regresión simple y visualización de resultados
-
-Historia: #16
-
-Objetivo: Verificar la creación correcta de un modelo de regresión lineal simple (una sola variable) y la visualización de su gráfico de ajuste, fórmula y métricas.
-
-Precondiciones: La aplicación está abierta y no hay ningún dataset cargado.
-
-Datos de prueba: Archivo housing.db (ver sección "Datos de prueba"), situado en la carpeta data/; entrada: "median_income"; salida: "median_house_value".
-
-Pasos:
-
-Pulsar el botón "Seleccionar archivo".    
-
-En el explorador de archivos, ir a la carpeta data/ del proyecto y seleccionar housing.db.
-
-Seleccionar columna de entrada "median_income" y columna de salida válida(por ejemplo, "median_house_value") y confirmar la selección.
-
-Realizar la separación en conjuntos de entrenamiento y test (con un porcentaje válido entre 1 y 99).
-
-Asegurarse de que no quedan valores inexistentes (aplicando el preprocesado si fuera necesario).
-
-Pulsar el botón "Crear modelo".
-
-Comprobar el mensaje de éxito en la interfaz.
-
-Revisar el gráfico integrado en la ventana (verificando que muestra los puntos del conjunto de entrenamiento, los nombres correctos en los ejes, los puntos del conjunto de test diferenciados por color/leyenda y la recta de ajuste del modelo).
-
-Consultar el bloque de la fórmula del modelo (formato: "<salida> = <coef_1> * <entrada_1> + <término_independiente>") y el panel de métricas ($R^2$ y ECM) para entrenamiento y test.
-
-Resultado esperado: Se muestra un mensaje de éxito indicando que el modelo se ha creado. El gráfico muestra la recta de ajuste junto con los puntos reales de entrenamiento y test diferenciados. La fórmula y las métricas se muestran correctamente diferenciadas por conjunto.
+- Se muestra un mensaje de éxito indicando que el modelo se ha creado. El gráfico muestra la recta de ajuste junto con los puntos reales de entrenamiento y test diferenciados. La fórmula y las métricas se muestran correctamente diferenciadas por conjunto.
 
 ## CP-GUARDAR
 
@@ -1531,431 +1467,372 @@ Resultado esperado: Se muestra un mensaje de éxito indicando que el modelo se h
 - La fórmula, las columnas de entrada y salida y las métricas de entrenamiento y test siguen siendo idénticas a las anotadas en el paso 3.
 - La sección "6. Predecir" continúa disponible con un campo por cada columna de entrada del modelo.
 
-## CP-PRED
+## CP-PREDECIR
 
-### CP-PRED-01. Habilitación automática de la sección de predicción al crear un modelo
+### CP-PREDECIR-01. Habilitación automática de la sección de predicción al crear un modelo
 
-Historia: #22
+**Historia:** #22
 
-Objetivo: Comprobar que la sección de predicción se habilita de forma automática al crear un modelo y permanece deshabilitada u oculta si no lo hay.
+**Objetivo:** Comprobar que la sección de predicción se habilita de forma automática al crear un modelo y permanece deshabilitada u oculta si no lo hay.
 
-Precondiciones: La aplicación está abierta y no hay ningún dataset cargado.
+**Precondiciones:** La aplicación está abierta y no hay ningún dataset cargado.
 
-Datos de prueba: Archivo housing.csv (ver sección "Datos de prueba"), situado en la carpeta data/.
+**Datos de prueba:** Archivo `housing.csv` (ver sección "Datos de prueba"), situado en la carpeta `data/`.
 
-Pasos:
+**Pasos:**
 
-Observar si la sección de predicción está habilitada en la interfaz antes de entrenar un modelo.
+1. Observar si la sección de predicción está habilitada en la interfaz antes de entrenar un modelo.
+2. Pulsar el botón "Seleccionar archivo".
+3. En el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `housing.csv`.
+4. Seleccionar columnas de entrada y de salida válidas y confirmar la selección.
+5. Realizar la separación en conjuntos de entrenamiento y test (con un porcentaje válido entre 1 y 99).
+6. Asegurarse de que no quedan valores inexistentes (aplicando el preprocesado si fuera necesario).
+7. Pulsar el botón "Crear modelo".
+8. Observar nuevamente el estado de la sección de predicción.
 
-Pulsar el botón "Seleccionar archivo".
+**Resultado esperado:**
 
-En el explorador de archivos, ir a la carpeta data/ del proyecto y seleccionar housing.csv.
+- La sección de predicción aparece inicialmente deshabilitada u oculta. Tan pronto como se crea un modelo, la sección se habilita automáticamente.
 
-Seleccionar columnas de entrada y de salida válidas y confirmar la selección.
+### CP-PREDECIR-02. Habilitación automática de la sección de predicción al cargar un modelo
 
-Realizar la separación en conjuntos de entrenamiento y test (con un porcentaje válido entre 1 y 99).
+**Historia:** #22
 
-Asegurarse de que no quedan valores inexistentes (aplicando el preprocesado si fuera necesario).
+**Objetivo:** Comprobar que la sección de predicción se habilita de forma automática al cargar un modelo y permanece deshabilitada u oculta si no lo hay.
 
-Pulsar el botón "Crear modelo".
+**Precondiciones:** La aplicación está abierta y no hay ningún dataset cargado.
 
-Observar nuevamente el estado de la sección de predicción.
+**Datos de prueba:** Archivo `modelo.model.json` (ver sección "Datos de prueba"), situado en la carpeta `data/`.
 
-Resultado esperado: La sección de predicción aparece inicialmente deshabilitada u oculta. Tan pronto como se crea un modelo, la sección se habilita automáticamente.
+**Pasos:**
 
-### CP-PRED-02. Habilitación automática de la sección de predicción al cargar un modelo
+1. Observar la sección de predicción en la interfaz antes de cargar un modelo.
+2. Pulsar el botón "Cargar modelo".
+3. En el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `modelo.model.json`.
+4. Observar nuevamente el estado de la sección de predicción.
 
-Historia: #22
+**Resultado esperado:**
 
-Objetivo: Comprobar que la sección de predicción se habilita de forma automática al cargar un modelo y permanece deshabilitada u oculta si no lo hay.
+- La sección de predicción aparece inicialmente deshabilitada u oculta. Tan pronto como se carga un modelo, la sección se habilita automáticamente.
 
-Precondiciones: La aplicación está abierta y no hay ningún dataset cargado.
+### CP-PREDECIR-03. Generación dinámica de campos según las variables del modelo
 
-Datos de prueba: Archivo modelo.model.json (ver sección "Datos de prueba"), situado en la carpeta data/
+**Historia:** #22
 
-Pasos:
+**Objetivo:** Verificar que la interfaz genera automáticamente un campo de entrada por cada variable de entrada del modelo y los actualiza si se cambia de modelo.
 
-Observar la sección de predicción en la interfaz antes de cargar un modelo.
+**Precondiciones:** La aplicación está abierta y no hay ningún dataset cargado.
 
-Pulsar el botón "Cargar modelo".
+**Datos de prueba:** Archivo `housing.xlsx` (ver sección "Datos de prueba"), situado en la carpeta `data/`; entradas: `"median_income"` y `"housing_median_age"`; salida: `"median_house_value"`. Archivo `modelo.model.json` (ver sección "Datos de prueba"), situado en la carpeta `data/`.
 
-En el explorador de archivos, ir a la carpeta data/ del proyecto y seleccionar modelo.model.json.
+**Pasos:**
 
-Observar nuevamente el estado de la sección de predicción.
+1. Observar la sección de predicción en la interfaz antes de entrenar un modelo.
+2. Pulsar el botón "Seleccionar archivo".
+3. En el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `housing.xlsx`.
+4. Seleccionar columnas de entrada `"median_income"` y `"housing_median_age"` y de salida `"median_house_value"` y confirmar la selección.
+5. Realizar la separación en conjuntos de entrenamiento y test (con un porcentaje válido entre 1 y 99).
+6. Asegurarse de que no quedan valores inexistentes (aplicando el preprocesado si fuera necesario).
+7. Pulsar el botón "Crear modelo".
+8. Observar los campos de entrada de la sección de predicción y el estado de resultados anteriores.
+9. Pulsar el botón "Cargar modelo".
+10. En el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `modelo.model.json`.
+11. Observar nuevamente el estado de la sección de predicción.
 
-Resultado esperado: La sección de predicción aparece inicialmente deshabilitada u oculta. Tan pronto como se carga un modelo, la sección se habilita automáticamente.
+**Resultado esperado:**
 
-### CP-PRED-03. Generación dinámica de campos según las variables del modelo
+- Se generan tantos campos como variables de entrada tenga el modelo activo, etiquetados claramente con el nombre de cada columna. Al cambiar de modelo, los campos se regeneran adaptándose a las nuevas variables y se borra cualquier resultado de predicción previo.
 
-Historia: #22
+### CP-PREDECIR-04. Realización exitosa de una predicción con soporte de punto y coma decimal
 
-Objetivo: Verificar que la interfaz genera automáticamente un campo de entrada por cada variable de entrada del modelo y los actualiza si se cambia de modelo.
+**Historia:** #22
 
-Precondiciones: La aplicación está abierta y no hay ningún dataset cargado.
+**Objetivo:** Comprobar que el sistema calcula correctamente la predicción aceptando números decimales tanto con punto como con coma, mostrando el resultado formateado.
 
-Datos de prueba: Archivo housing.xlsx (ver sección "Datos de prueba"), situado en la carpeta data/; entradas: "median_income" y "housing_median_age"; salida: "median_house_value". Archivo modelo.model.json (ver sección "Datos de prueba"), situado en la carpeta data/.
+**Precondiciones:** La aplicación está abierta y no hay ningún dataset cargado.
 
-Pasos:
+**Datos de prueba:** Archivo `housing.db` (ver sección "Datos de prueba"), situado en la carpeta `data/`; entrada: `"median_income"`; valores de entrada introducidos: 3.5 (con punto) o 3,5 (con coma).
 
-Observar la sección de predicción en la interfaz antes de entrenar un modelo.
+**Pasos:**
 
-Pulsar el botón "Seleccionar archivo".
+1. Observar la sección de predicción en la interfaz antes de entrenar un modelo.
+2. Pulsar el botón "Seleccionar archivo".
+3. En el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `housing.db`.
+4. Seleccionar columna de entrada `"median_income"` y columna de salida válida y confirmar la selección.
+5. Realizar la separación en conjuntos de entrenamiento y test (con un porcentaje válido entre 1 y 99).
+6. Asegurarse de que no quedan valores inexistentes (aplicando el preprocesado si fuera necesario).
+7. Pulsar el botón "Crear modelo".
+8. En el campo de entrada correspondiente a `median_income`, introducir 3.5.
+9. Pulsar el botón "Realizar predicción".
+10. Borrar el valor, introducir 3,5 y pulsar de nuevo "Realizar predicción".
 
-En el explorador de archivos, ir a la carpeta data/ del proyecto y seleccionar housing.xlsx.
+**Resultado esperado:**
 
-Seleccionar columnas de entrada "median_income" y "housing_median_age" y de salida "median_house_value" y confirmar la selección.
+- La aplicación calcula el resultado con éxito en ambos casos (punto y coma), mostrando la salida en el formato `<salida> = <valor_predicho>`, redondeada con el mismo número de decimales que la fórmula del modelo.
 
-Realizar la separación en conjuntos de entrenamiento y test (con un porcentaje válido entre 1 y 99).
+### CP-PREDECIR-05. Manejo de errores por campos vacíos (Escenario de error)
 
-Asegurarse de que no quedan valores inexistentes (aplicando el preprocesado si fuera necesario).
+**Historia:** #22
 
-Pulsar el botón "Crear modelo".
+**Objetivo:** Verificar que la interfaz detecta e informa si el usuario intenta realizar una predicción dejando algún campo de entrada sin rellenar.
 
-Observar los campos de entrada de la sección de predicción y el estado de resultados anteriores.
+**Precondiciones:** La aplicación está abierta y no hay ningún dataset cargado.
 
-Pulsar el botón "Cargar modelo".
+**Datos de prueba:** Archivo `housing.csv` (ver sección "Datos de prueba"), situado en la carpeta `data/`.
 
-En el explorador de archivos, ir a la carpeta data/ del proyecto y seleccionar modelo.model.json.
+**Pasos:**
 
-Observar nuevamente el estado de la sección de predicción.
+1. Observar la sección de predicción en la interfaz antes de entrenar un modelo.
+2. Pulsar el botón "Seleccionar archivo".
+3. En el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `housing.csv`.
+4. Seleccionar columnas de entrada y de salida válidas y confirmar la selección.
+5. Realizar la separación en conjuntos de entrenamiento y test (con un porcentaje válido entre 1 y 99).
+6. Asegurarse de que no quedan valores inexistentes (aplicando el preprocesado si fuera necesario).
+7. Pulsar el botón "Crear modelo".
+8. Dejar uno o varios campos de entrada de la predicción completamente vacíos.
+9. Pulsar el botón "Realizar predicción".
 
-Resultado esperado: Se generan tantos campos como variables de entrada tenga el modelo activo, etiquetados claramente con el nombre de cada columna. Al cambiar de modelo, los campos se regeneran adaptándose a las nuevas variables y se borra cualquier resultado de predicción previo.
+**Resultado esperado:**
 
-### CP-PRED-04. Realización exitosa de una predicción con soporte de punto y coma decimal
+- La interfaz muestra un mensaje de error indicando claramente qué variables o campos faltan por rellenar, sin bloquear la aplicación.
 
-Historia: #22
+### CP-PREDECIR-06. Manejo de errores por valores no numéricos (Escenario de error)
 
-Objetivo: Comprobar que el sistema calcula correctamente la predicción aceptando números decimales tanto con punto como con coma, mostrando el resultado formateado.
+**Historia:** #22
 
-Precondiciones: La aplicación está abierta y no hay ningún dataset cargado.
+**Objetivo:** Comprobar que la aplicación rechaza la introducción de caracteres no numéricos en los campos de predicción y muestra una advertencia.
 
-Datos de prueba: Archivo housing.db (ver sección "Datos de prueba"), situado en la carpeta data/; entrada: "median_income"; valores de entrada introducidos: 3.5 (con punto) o 3,5 (con coma).
+**Precondiciones:** La aplicación está abierta y no hay ningún dataset cargado.
 
-Pasos:
+**Datos de prueba:** Archivo `housing.xlsx` (ver sección "Datos de prueba"), situado en la carpeta `data/`; valor de entrada no válido: texto como `abc` o símbolos erróneos.
 
-Observar la sección de predicción en la interfaz antes de entrenar un modelo.
+**Pasos:**
 
-Pulsar el botón "Seleccionar archivo".
+1. Observar la sección de predicción en la interfaz antes de entrenar un modelo.
+2. Pulsar el botón "Seleccionar archivo".
+3. En el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `housing.xlsx`.
+4. Seleccionar columnas de entrada y de salida válidas y confirmar la selección.
+5. Realizar la separación en conjuntos de entrenamiento y test (con un porcentaje válido entre 1 y 99).
+6. Asegurarse de que no quedan valores inexistentes (aplicando el preprocesado si fuera necesario).
+7. Pulsar el botón "Crear modelo".
+8. Introducir un valor no numérico (ej. `abc`) en uno de los campos de entrada de la predicción.
+9. Pulsar el botón "Realizar predicción".
 
-En el explorador de archivos, ir a la carpeta data/ del proyecto y seleccionar housing.db.
+**Resultado esperado:**
 
-Seleccionar columna de entrada "median_income" y columna de salida válida y confirmar la selección.
-
-Realizar la separación en conjuntos de entrenamiento y test (con un porcentaje válido entre 1 y 99).
-
-Asegurarse de que no quedan valores inexistentes (aplicando el preprocesado si fuera necesario).
-
-Pulsar el botón "Crear modelo".
-
-En el campo de entrada correspondiente a median_income, introducir 3.5.
-
-Pulsar el botón "Realizar predicción".
-
-Borrar el valor, introducir 3,5 y pulsar de nuevo "Realizar predicción".
-
-Resultado esperado: La aplicación calcula el resultado con éxito en ambos casos (punto y coma), mostrando la salida en el formato <salida> = <valor_predicho>, redondeada con el mismo número de decimales que la fórmula del modelo.
-
-### CP-PRED-05. Manejo de errores por campos vacíos (Escenario de error)
-
-Historia: #22
-
-Objetivo: Verificar que la interfaz detecta e informa si el usuario intenta realizar una predicción dejando algún campo de entrada sin rellenar.
-
-Precondiciones: La aplicación está abierta y no hay ningún dataset cargado.
-
-Datos de prueba: Archivo housing.csv (ver sección "Datos de prueba"), situado en la carpeta data/.
-
-Pasos:
-
-Observar la sección de predicción en la interfaz antes de entrenar un modelo.
-
-Pulsar el botón "Seleccionar archivo".
-
-En el explorador de archivos, ir a la carpeta data/ del proyecto y seleccionar housing.csv.
-
-Seleccionar columnas de entrada y de salida válidas y confirmar la selección.
-
-Realizar la separación en conjuntos de entrenamiento y test (con un porcentaje válido entre 1 y 99).
-
-Asegurarse de que no quedan valores inexistentes (aplicando el preprocesado si fuera necesario).
-
-Pulsar el botón "Crear modelo".
-
-Dejar uno o varios campos de entrada de la predicción completamente vacíos.
-
-Pulsar el botón "Realizar predicción".
-
-Resultado esperado: La interfaz muestra un mensaje de error indicando claramente qué variables o campos faltan por rellenar, sin bloquear la aplicación.
-
-### CP-PRED-06. Manejo de errores por valores no numéricos (Escenario de error)
-
-Historia: #22
-
-Objetivo: Comprobar que la aplicación rechaza la introducción de caracteres no numéricos en los campos de predicción y muestra una advertencia.
-
-Precondiciones: La aplicación está abierta y no hay ningún dataset cargado.
-
-Datos de prueba: Archivo housing.xlsx (ver sección "Datos de prueba"), situado en la carpeta data/; valor de entrada no válido: texto como abc o símbolos erróneos.
-
-Pasos:
-
-Observar la sección de predicción en la interfaz antes de entrenar un modelo.
-
-Pulsar el botón "Seleccionar archivo".
-
-En el explorador de archivos, ir a la carpeta data/ del proyecto y seleccionar housing.xlsx.
-
-Seleccionar columnas de entrada y de salida válidas y confirmar la selección.
-
-Realizar la separación en conjuntos de entrenamiento y test (con un porcentaje válido entre 1 y 99).
-
-Asegurarse de que no quedan valores inexistentes (aplicando el preprocesado si fuera necesario).
-
-Pulsar el botón "Crear modelo".
-
-Introducir un valor no numérico (ej. abc) en uno de los campos de entrada de la predicción.
-
-Pulsar el botón "Realizar predicción".
-
-Resultado esperado: La interfaz avisa de la presencia de valores no númericos en el campo para realizar predicciones. La aplicación sigue operativa permitiendo corregir el dato y reintentar la acción.
+- La interfaz avisa de la presencia de valores no numéricos en el campo para realizar predicciones. La aplicación sigue operativa permitiendo corregir el dato y reintentar la acción.
 
 ## CP-INTERFAZ
 
 ### CP-INTERFAZ-01. Indicación inicial de arranque y barra de estado del sistema
-Historia: #37
 
-Objetivo: Comprobar que al iniciar la aplicación se muestra una indicación clara de cómo empezar y que la barra de estado refleja en todo momento el archivo cargado, el estado del modelo y los cambios sin guardar.
+**Historia:** #37
 
-Precondiciones: La aplicación está abierta y no hay ningún dataset cargado.
+**Objetivo:** Comprobar que al iniciar la aplicación se muestra una indicación clara de cómo empezar y que la barra de estado refleja en todo momento el archivo cargado, el estado del modelo y los cambios sin guardar.
 
-Datos de prueba: Archivo housing.csv (ver sección "Datos de prueba"), situado en la carpeta data/.
+**Precondiciones:** La aplicación está abierta y no hay ningún dataset cargado.
 
-Pasos:
+**Datos de prueba:** Archivo `housing.csv` (ver sección "Datos de prueba"), situado en la carpeta `data/`.
 
-Abrir la aplicación y observar la pantalla principal.
+**Pasos:**
 
-Localizar la zona de mensajes o instrucciones iniciales de bienvenida.
+1. Abrir la aplicación y observar la pantalla principal.
+2. Localizar la zona de mensajes o instrucciones iniciales de bienvenida.
+3. Comprobar la barra de estado de la aplicación.
+4. Cargar un dataset (ej. `housing.csv`) y observar la barra de estado.
+5. Crear un modelo y modificar algún parámetro o descripción sin guardar, observando la barra de estado.
 
-Comprobar la barra de estado de la aplicación.
+**Resultado esperado:**
 
-Cargar un dataset (ej. housing.csv) y observar la barra de estado.
-
-Crear un modelo y modificar algún parámetro o descripción sin guardar, observando la barra de estado.
-
-Resultado esperado: Al iniciar, se muestra una indicación clara de cómo empezar (cargar un dataset o un modelo guardado). La barra de estado refleja dinámicamente el archivo cargado, la existencia del modelo y la advertencia de cambios sin guardar.
+- Al iniciar, se muestra una indicación clara de cómo empezar (cargar un dataset o un modelo guardado). La barra de estado refleja dinámicamente el archivo cargado, la existencia del modelo y la advertencia de cambios sin guardar.
 
 ### CP-INTERFAZ-02. Consistencia y claridad de los mensajes de error y ausencia de trazas técnicas
-Historia: #37
 
-Objetivo: Verificar que los mensajes de error e información se muestran de forma coherente en toda la aplicación y explican el fallo de manera comprensible sin mostrar trazas de Python.
+**Historia:** #37
 
-Precondiciones: La aplicación está abierta y no hay ningún dataset cargado.
+**Objetivo:** Verificar que los mensajes de error e información se muestran de forma coherente en toda la aplicación y explican el fallo de manera comprensible sin mostrar trazas de Python.
 
-Datos de prueba: Archivo housing.xlsx (ver sección “Datos de prueba”), situado en la carpeta data/ del proyecto. Archivo vacio.xlsx (ver sección “Datos de prueba”), situado en la carpeta data/ del proyecto. Archivo corrupto.db (ver sección “Datos de prueba”), situado en la carpeta data/ del proyecto.
+**Precondiciones:** La aplicación está abierta y no hay ningún dataset cargado.
 
-Pasos:
+**Datos de prueba:** Archivo `housing.xlsx` (ver sección "Datos de prueba"), situado en la carpeta `data/` del proyecto. Archivo `vacio.xlsx` (ver sección "Datos de prueba"), situado en la carpeta `data/` del proyecto. Archivo `corrupto.db` (ver sección "Datos de prueba"), situado en la carpeta `data/` del proyecto.
 
-Forzar intencionadamente varios errores controlados de importación:
+**Pasos:**
 
-    - Pulsar el botón "Seleccionar archivo", en el explorador de archivos, ir a la carpeta data/ del proyecto y seleccionar vacio.xlsx y observar el error.
+1. Forzar intencionadamente varios errores controlados de importación:
+- Pulsar el botón "Seleccionar archivo", en el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `vacio.xlsx` y observar el error.
+- Pulsar el botón "Seleccionar archivo", en el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `corrupto.db`.
+2. Forzar intencionadamente varios errores controlados del trabajo con los datos:
+- Pulsar el botón "Seleccionar archivo", en el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `housing.xlsx`.
+- Elegir la columna `ocean_proximity` como entrada o salida, darle a "Confirmar selección" y observar el error.
+- Elegir columnas de entrada y salida válidas.
+- Al separar introduce un número menor a 1 o mayor a 99 y observa el error.
+3. Observar la ubicación, formato y redacción del mensaje emergente o de la zona fija de error para todos ellos.
 
-    - Pulsar el botón "Seleccionar archivo", en el explorador de archivos, ir a la carpeta data/ del proyecto y seleccionar corrupto.db.
+**Resultado esperado:**
 
-Forzar intencionadamente varios errores controlados del trabajo con los datos:
-
-    - Pulsar el botón "Seleccionar archivo", en el explorador de archivos, ir a la carpeta data/ del proyecto y seleccionar housing.xlsx.
-
-    - Elegir la columna "ocean_proximity" como entrada o salida, darle a "Confirmar selección" y observar el error.
-
-    - Elegir columnas de entrada y salida válidas.
-
-    - Al separar introduce un número menor a 1 o mayor a 99 y observa el error.
-
-Observar la ubicación, formato y redacción del mensaje emergente o de la zona fija de error para todos ellos.
-
-Resultado esperado: El mensaje de error aparece en la misma ubicación y con el mismo formato visual que otros avisos de la app. El texto indica claramente qué ha fallado y cómo solucionarlo, sin mostrar código, trazas de excepciones de Python ni jerga técnica de librerías.
+- El mensaje de error aparece en la misma ubicación y con el mismo formato visual que otros avisos de la app. El texto indica claramente qué ha fallado y cómo solucionarlo, sin mostrar código, trazas de excepciones de Python ni jerga técnica de librerías.
 
 ### CP-INTERFAZ-03. Indicador de progreso y respuesta de la ventana durante operaciones largas
-Historia: #37
 
-Objetivo: Comprobar que durante la carga de un archivo grande, la interfaz muestra un indicador de curso, la ventana sigue respondiendo y se bloquean los botones incompatibles.
+**Historia:** #37
 
-Precondiciones: La aplicación está abierta y no hay ningún dataset cargado.
+**Objetivo:** Comprobar que durante la carga de un archivo grande, la interfaz muestra un indicador de curso, la ventana sigue respondiendo y se bloquean los botones incompatibles.
 
-Datos de prueba: Archivo housing.csv (ver sección "Datos de prueba"), situado en la carpeta data/.
+**Precondiciones:** La aplicación está abierta y no hay ningún dataset cargado.
 
-Pasos:
+**Datos de prueba:** Archivo `housing.csv` (ver sección "Datos de prueba"), situado en la carpeta `data/`.
 
-Observar la sección de predicción en la interfaz antes de entrenar un modelo.
+**Pasos:**
 
-Pulsar el botón "Seleccionar archivo".
+1. Observar la sección de predicción en la interfaz antes de entrenar un modelo.
+2. Pulsar el botón "Seleccionar archivo".
+3. En el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `housing.csv`.
+4. Durante el proceso de carga, intentar mover la ventana del sistema operativo y comprobar el cursor o indicador visual.
+5. Intentar pulsar otros botones de acción principal en la interfaz mientras se ejecuta la carga.
 
-En el explorador de archivos, ir a la carpeta data/ del proyecto y seleccionar housing.csv.
+**Resultado esperado:**
 
-Durante el proceso de carga, intentar mover la ventana del sistema operativo y comprobar el cursor o indicador visual.
-
-Intentar pulsar otros botones de acción principal en la interfaz mientras se ejecuta la carga.
-
-Resultado esperado: Aparece un indicador visual claro de que la operación está en curso. La ventana no se bloquea ni muestra el estado de "no responde" en el sistema operativo, permitiendo moverla, y los botones que podrían iniciar operaciones incompatibles permanecen deshabilitados hasta que finaliza la carga.
+- Aparece un indicador visual claro de que la operación está en curso. La ventana no se bloquea ni muestra el estado de "no responde" en el sistema operativo, permitiendo moverla, y los botones que podrían iniciar operaciones incompatibles permanecen deshabilitados hasta que finaliza la carga.
 
 ### CP-INTERFAZ-04. Visualización fluida y navegación en tablas grandes (más de 20.000 filas)
-Historia: #37
 
-Objetivo: Verificar que la tabla de datos muestra con fluidez un dataset de más de 20.000 filas sin bloqueos y permite acceder a cualquier fila.
+**Historia:** #37
 
-Precondiciones: La aplicación está abierta y no hay ningún dataset cargado.
+**Objetivo:** Verificar que la tabla de datos muestra con fluidez un dataset de más de 20.000 filas sin bloqueos y permite acceder a cualquier fila.
 
-Datos de prueba: Archivo housing.db (ver sección "Datos de prueba"), situado en la carpeta data/.
+**Precondiciones:** La aplicación está abierta y no hay ningún dataset cargado.
 
-Pasos:
+**Datos de prueba:** Archivo `housing.db` (ver sección "Datos de prueba"), situado en la carpeta `data/`.
 
-Observar la sección de predicción en la interfaz antes de entrenar un modelo.
+**Pasos:**
 
-Pulsar el botón "Seleccionar archivo".
+1. Observar la sección de predicción en la interfaz antes de entrenar un modelo.
+2. Pulsar el botón "Seleccionar archivo".
+3. En el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `housing.db`.
+4. Visualizar la tabla de datos resultante en la interfaz.
+5. Utilizar la barra de desplazamiento (scroll) o los controles de paginación/carga progresiva para recorrer rápidamente el contenido desde la primera hasta la última fila.
 
-En el explorador de archivos, ir a la carpeta data/ del proyecto y seleccionar housing.db.
+**Resultado esperado:**
 
-Visualizar la tabla de datos resultante en la interfaz.
-
-Utilizar la barra de desplazamiento (scroll) o los controles de paginación/carga progresiva para recorrer rápidamente el contenido desde la primera hasta la última fila.
-
-Resultado esperado: La tabla se muestra correctamente. El desplazamiento es fluido, no se producen bloqueos ("congelamientos") en la interfaz y el usuario puede acceder y visualizar de forma completa todas las filas del dataset de 20.640 registros aplicando la técnica documentada en el proyecto.
+- La tabla se muestra correctamente. El desplazamiento es fluido, no se producen bloqueos ("congelamientos") en la interfaz y el usuario puede acceder y visualizar de forma completa todas las filas del dataset de 20.640 registros aplicando la técnica documentada en el proyecto.
 
 ### CP-INTERFAZ-05. Adaptabilidad de la distribución de la ventana y compatibilidad con resolución 1366x768
-Historia: #37
 
-Objetivo: Comprobar que la ventana es redimensionable y que todos sus elementos se reorganizan correctamente sin cortes ni superposiciones en una pantalla de 1366 x 768 píxeles.
+**Historia:** #37
 
-Precondiciones: La aplicación está abierta y configurada con una resolución de pantalla de 1366 x 768 píxeles (o ventana ajustada a dichas dimensiones).
+**Objetivo:** Comprobar que la ventana es redimensionable y que todos sus elementos se reorganizan correctamente sin cortes ni superposiciones en una pantalla de 1366 x 768 píxeles.
 
-Datos de prueba: Archivo housing.csv (ver sección “Datos de prueba”), situado en la carpeta data/ del proyecto.
+**Precondiciones:** La aplicación está abierta y configurada con una resolución de pantalla de 1366 x 768 píxeles (o ventana ajustada a dichas dimensiones).
 
-Pasos:
+**Datos de prueba:** Archivo `housing.csv` (ver sección "Datos de prueba"), situado en la carpeta `data/` del proyecto.
 
-Ajustar la ventana de la aplicación a una resolución exacta de 1366 x 768 píxeles.
+**Pasos:**
 
-Navegar por las diferentes secciones de la interfaz (carga, selección, separación, preprocesado, modelado y predicción).
+1. Ajustar la ventana de la aplicación a una resolución exacta de 1366 x 768 píxeles.
+2. Navegar por las diferentes secciones de la interfaz (carga, selección, separación, preprocesado, modelado y predicción).
+3. Redimensionar la ventana a diferentes tamaños intermedios y volver a ampliarla.
 
-Redimensionar la ventana a diferentes tamaños intermedios y volver a ampliarla.
+**Resultado esperado:**
 
-Resultado esperado: Todos los elementos de la interfaz son completamente visibles y utilizables en la resolución de 1366x768 píxeles, sin que queden textos cortados, campos inaccesibles o botones superpuestos. Al redimensionar, los componentes se reorganizan de manera fluida.
+- Todos los elementos de la interfaz son completamente visibles y utilizables en la resolución de 1366x768 píxeles, sin que queden textos cortados, campos inaccesibles o botones superpuestos. Al redimensionar, los componentes se reorganizan de manera fluida.
 
 ## CP-FLUJO
 
 ### CP-FLUJO-01. Funcionamiento del flujo completo secuencial y habilitación progresiva
 
-Historia: #37 (Mejora de la interfaz gráfica y experiencia de usuario)
+**Historia:** #37 (Mejora de la interfaz gráfica y experiencia de usuario)
 
-Objetivo: Comprobar que la barra de flujo superior guía al usuario de forma progresiva habilitando cada fase únicamente al completar la anterior.
+**Objetivo:** Comprobar que la barra de flujo superior guía al usuario de forma progresiva habilitando cada fase únicamente al completar la anterior.
 
-Precondiciones: La aplicación está abierta y se acaba de iniciar con un dataset nuevo cargado.
+**Precondiciones:** La aplicación está abierta y se acaba de iniciar con un dataset nuevo cargado.
 
-Datos de prueba: Archivo housing.db (ver sección “Datos de prueba”), situado en la carpeta data/.
+**Datos de prueba:** Archivo `housing.db` (ver sección "Datos de prueba"), situado en la carpeta `data/`.
 
-Pasos:
+**Pasos:**
 
-Pulsar el botón "Seleccionar archivo".
+1. Pulsar el botón "Seleccionar archivo".
+2. En el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `housing.db`.
+3. Seleccionar columnas de entrada y de salida válidas y confirmar la selección.
+4. Realizar la separación en conjuntos de entrenamiento y test (con un porcentaje válido entre 1 y 99).
+5. Asegurarse de que no quedan valores inexistentes (aplicando el preprocesado si fuera necesario).
+6. Pulsar el botón "Crear modelo".
+7. Ir a la sección final de predicción.
 
-En el explorador de archivos, ir a la carpeta data/ del proyecto y seleccionar housing.db.
+**Resultado esperado:**
 
-Seleccionar columnas de entrada y de salida válidas y confirmar la selección.
-
-Realizar la separación en conjuntos de entrenamiento y test (con un porcentaje válido entre 1 y 99).
-
-Asegurarse de que no quedan valores inexistentes (aplicando el preprocesado si fuera necesario).
-
-Pulsar el botón "Crear modelo".
-
-Ir a la sección final de predicción.
-
-Resultado esperado: La barra de flujo superior marca visualmente como completado o activo cada paso a medida que se avanza. Ningún paso posterior está interactivo ni accesible hasta que se concluye y valida el paso inmediatamente anterior.
+- La barra de flujo superior marca visualmente como completado o activo cada paso a medida que se avanza. Ningún paso posterior está interactivo ni accesible hasta que se concluye y valida el paso inmediatamente anterior.
 
 ### CP-FLUJO-02. Navegación hacia atrás y revalidación de pasos dependientes
 
-Historia: #37
+**Historia:** #37
 
-Objetivo: Verificar que al retroceder en el flujo para modificar una decisión anterior, la interfaz invalida coherentemente los pasos dependientes posteriores.
+**Objetivo:** Verificar que al retroceder en el flujo para modificar una decisión anterior, la interfaz invalida coherentemente los pasos dependientes posteriores.
 
-Precondiciones: La aplicación está abierta y no hay ningún dataset cargado.
+**Precondiciones:** La aplicación está abierta y no hay ningún dataset cargado.
 
-Datos de prueba: Archivo housing.csv (ver sección “Datos de prueba”), situado en la carpeta data/.
+**Datos de prueba:** Archivo `housing.csv` (ver sección "Datos de prueba"), situado en la carpeta `data/`.
 
-Pasos:
+**Pasos:**
 
-Pulsar el botón "Seleccionar archivo".
+1. Pulsar el botón "Seleccionar archivo".
+2. En el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `housing.csv`.
+3. Seleccionar columnas de entrada y de salida válidas y confirmar la selección.
+4. Realizar la separación en conjuntos de entrenamiento y test (con un porcentaje válido entre 1 y 99).
+5. Asegurarse de que no quedan valores inexistentes (aplicando el preprocesado si fuera necesario).
+6. Pulsar el botón "Crear modelo".
+7. Ir a la sección final de predicción.
+8. Modificar una de las columnas de entrada seleccionadas y pulsar de nuevo "Confirmar selección".
+9. Observar el estado de los bloques de separación, modelado y predicción en la barra de flujo y en la interfaz principal.
 
-En el explorador de archivos, ir a la carpeta data/ del proyecto y seleccionar housing.csv.
+**Resultado esperado:**
 
-Seleccionar columnas de entrada y de salida válidas y confirmar la selección.
-
-Realizar la separación en conjuntos de entrenamiento y test (con un porcentaje válido entre 1 y 99).
-
-Asegurarse de que no quedan valores inexistentes (aplicando el preprocesado si fuera necesario).
-
-Pulsar el botón "Crear modelo".
-
-Ir a la sección final de predicción.
-
-Modificar una de las columnas de entrada seleccionadas y pulsar de nuevo "Confirmar selección".
-
-Observar el estado de los bloques de separación, modelado y predicción en la barra de flujo y en la interfaz principal.
-
-Resultado esperado: Al cambiar la selección, los bloques dependientes (separación, modelo entrenado y predicciones anteriores) se reinician o se desactivan visualmente en la barra de flujo, exigiendo volver a realizar la separación y el preprocesado para garantizar la coherencia de los datos.
+- Al cambiar la selección, los bloques dependientes (separación, modelo entrenado y predicciones anteriores) se reinician o se desactivan visualmente en la barra de flujo, exigiendo volver a realizar la separación y el preprocesado para garantizar la coherencia de los datos.
 
 ### CP-FLUJO-03. Carga directa de un modelo existente omitiendo pasos intermedios
 
-Historia: #24 y #37
+**Historia:** #24 y #37
 
-Objetivo: Comprobar que la barra de flujo y la interfaz permiten cargar un modelo guardado previamente desde disco sin necesidad de repetir las operaciones de carga, selección, preprocesado o entrenamiento.
+**Objetivo:** Comprobar que la barra de flujo y la interfaz permiten cargar un modelo guardado previamente desde disco sin necesidad de repetir las operaciones de carga, selección, preprocesado o entrenamiento.
 
-Precondiciones: La aplicación está abierta y no hay ningún dataset cargado.
+**Precondiciones:** La aplicación está abierta y no hay ningún dataset cargado.
 
-Datos de prueba: Archivo modelo.model.json (ver sección "Datos de prueba"), situado en la carpeta data/
+**Datos de prueba:** Archivo `modelo.model.json` (ver sección "Datos de prueba"), situado en la carpeta `data/`.
 
-Pasos:
+**Pasos:**
 
-Observar los indicadores de la barra de flujo superior antes de cargar un modelo.
+1. Observar los indicadores de la barra de flujo superior antes de cargar un modelo.
+2. Pulsar el botón "Cargar modelo".
+3. En el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `modelo.model.json`.
+4. Observar los indicadores de la barra de flujo superior y el estado de la sección de predicción.
 
-Pulsar el botón "Cargar modelo".
+**Resultado esperado:**
 
-En el explorador de archivos, ir a la carpeta data/ del proyecto y seleccionar modelo.model.json.
-
-Observar los indicadores de la barra de flujo superior y el estado de la sección de predicción.
-
-Resultado esperado: La barra de flujo superior marca automáticamente como disponible la fase de predicción (y visualización del modelo), saltándose los pasos intermedios de entrenamiento o preprocesado, y habilitando de inmediato los campos de entrada para predecir.
+- La barra de flujo superior marca automáticamente como disponible la fase de predicción (y visualización del modelo), saltándose los pasos intermedios de entrenamiento o preprocesado, y habilitando de inmediato los campos de entrada para predecir.
 
 ### CP-FLUJO-04. Sobrescritura de estado al cargar un modelo cuando ya existe un modelo creado
 
-Historia: #22, #24 y #37
+**Historia:** #22, #24 y #37
 
-Objetivo: Verificar que si la aplicación ya tiene un modelo activo (creado en la sesión) y el usuario decide cargar un modelo diferente desde disco, la barra de flujo y los campos de entrada se actualizan por completo con la nueva estructura.
+**Objetivo:** Verificar que si la aplicación ya tiene un modelo activo (creado en la sesión) y el usuario decide cargar un modelo diferente desde disco, la barra de flujo y los campos de entrada se actualizan por completo con la nueva estructura.
 
-Precondiciones: La aplicación está abierta y no hay ningún dataset cargado.
+**Precondiciones:** La aplicación está abierta y no hay ningún dataset cargado.
 
-Datos de prueba: Archivo housing.xlsx (ver sección "Datos de prueba"), situado en la carpeta data/. Archivo modelo.model.json (ver sección "Datos de prueba"), situado en la carpeta data/.
+**Datos de prueba:** Archivo `housing.xlsx` (ver sección "Datos de prueba"), situado en la carpeta `data/`. Archivo `modelo.model.json` (ver sección "Datos de prueba"), situado en la carpeta `data/`.
 
-Pasos:
+**Pasos:**
 
-Observar los indicadores de la barra de flujo superior antes de entrenar un modelo.
+1. Observar los indicadores de la barra de flujo superior antes de entrenar un modelo.
+2. Pulsar el botón "Seleccionar archivo".
+3. En el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `housing.xlsx`.
+4. Seleccionar columnas de entrada y de salida válidas y confirmar la selección.
+5. Realizar la separación en conjuntos de entrenamiento y test (con un porcentaje válido entre 1 y 99).
+6. Asegurarse de que no quedan valores inexistentes (aplicando el preprocesado si fuera necesario).
+7. Pulsar el botón "Crear modelo".
+8. Observar el estado de los bloques de separación, modelado y predicción en la barra de flujo y en la interfaz principal.
+9. Pulsar el botón "Cargar modelo".
+10. En el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `modelo.model.json`.
+11. Observar el estado de los bloques de separación, modelado y predicción en la barra de flujo y en la interfaz principal.
 
-Pulsar el botón "Seleccionar archivo".
+**Resultado esperado:**
 
-En el explorador de archivos, ir a la carpeta data/ del proyecto y seleccionar housing.xlsx.
-
-Seleccionar columnas de entrada y de salida válidas y confirmar la selección.
-
-Realizar la separación en conjuntos de entrenamiento y test (con un porcentaje válido entre 1 y 99).
-
-Asegurarse de que no quedan valores inexistentes (aplicando el preprocesado si fuera necesario).
-
-Pulsar el botón "Crear modelo".
-
-Observar el estado de los bloques de separación, modelado y predicción en la barra de flujo y en la interfaz principal.
-
-Pulsar el botón "Cargar modelo".
-
-En el explorador de archivos, ir a la carpeta data/ del proyecto y seleccionar modelo.model.json.
-
-Observar el estado de los bloques de separación, modelado y predicción en la barra de flujo y en la interfaz principal.
-
-Resultado esperado: El modelo anterior queda completamente descartado. La barra de flujo se actualiza reflejando el nuevo modelo cargado, y los campos de entrada de la predicción se regeneran de forma dinámica adaptándose a las variables del archivo recién importado.
+- El modelo anterior queda completamente descartado. La barra de flujo se actualiza reflejando el nuevo modelo cargado, y los campos de entrada de la predicción se regeneran de forma dinámica adaptándose a las variables del archivo recién importado.
