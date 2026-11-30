@@ -1498,38 +1498,96 @@ Resultado esperado: Se muestra un mensaje de éxito indicando que el modelo se h
 - Después del paso 16, aparece "Modelo cargado correctamente." con la fórmula `population = 0.4486 * total_rooms + 241.2803` y la descripción `Original` (la modificación no guardada se ha descartado). La tabla de datos ya no se muestra, y la barra de estado muestra "Archivo: ninguno", "Modelo: cargado (modelo_cambios.model.json)" y "Todo guardado".
 - En el paso 17, no aparece la ventana "Cambios sin guardar", porque el modelo no tiene cambios pendientes. `housing.xlsx` se carga directamente: la barra de estado muestra "Archivo: housing.xlsx (20.640 filas)" y "Modelo: ninguno".
 
-### CP-GUARDAR-05. Modificar y guardar la descripción de un modelo cargado
+## CP-CARGAR-MODELO
 
-**Historia:** #33 y #24
+### CP-CARGAR-MODELO-01. Aviso de cambios sin guardar al cargar otro dataset o modelo
 
-**Objetivo:** comprobar que se puede recuperar un modelo desde disco, modificar su descripción y guardar el cambio sin alterar la fórmula ni las métricas.
+**Historia:** #21 y #24
 
-**Precondiciones:** la aplicación está abierta y no hay ningún dataset ni modelo cargado. Existe `data/modelo.model.json`, según la sección "Datos de prueba".
+**Objetivo:** Comprobar que, si el modelo actual tiene cambios sin guardar, la aplicación avisa antes de cargar otro dataset u otro modelo; que con "No" se mantiene todo como estaba, con "Sí" se carga lo nuevo, y que sin cambios pendientes no aparece el aviso.
 
-**Datos de prueba:** archivo `modelo.model.json` (ver sección "Datos de prueba"); nueva descripción: `Modelo recuperado y actualizado para la prueba funcional`.
+**Precondiciones:** La aplicación está abierta y no hay ningún dataset cargado. En la carpeta `data/` del proyecto no existe ningún archivo `modelo_cambios.model.json`.
+
+**Datos de prueba:** Archivos `housing.csv` y `housing.xlsx` (ver sección "Datos de prueba"), situados en la carpeta `data/` del proyecto; columna de entrada `total_rooms`; columna de salida `population`; porcentaje de test `20`; semilla `42`; descripciones `Original` y `Modificada`; nombre del archivo `modelo_cambios`.
 
 **Pasos:**
 
-1. Pulsar el botón "Cargar modelo".
-2. En el explorador de archivos, ir a la carpeta `data/` del proyecto, seleccionar `modelo.model.json` y pulsar "Abrir".
-3. Anotar la fórmula, las columnas, las métricas de entrenamiento y test, y la descripción que aparecen.
-4. En el campo "Descripción (opcional)", seleccionar el texto existente y escribir `Modelo recuperado y actualizado para la prueba funcional`.
-5. Comprobar que la barra de estado indica que hay cambios sin guardar.
-6. Pulsar el botón "Guardar modelo".
-7. En la ventana "Guardar modelo", mantener la carpeta y el nombre `modelo.model.json` y pulsar "Guardar".
-8. En la ventana "Sobrescribir archivo", pulsar "Sí".
-9. Comprobar el mensaje de guardado y que la barra de estado indica "Todo guardado".
-10. Pulsar el botón "Cargar modelo", seleccionar de nuevo `data/modelo.model.json` y pulsar "Abrir".
-11. Comparar la descripción, la fórmula, las columnas y las métricas con lo anotado en el paso 3.
+1. Pulsar el botón "Seleccionar archivo".
+2. En el explorador de archivos, ir a la carpeta `data/` del proyecto, seleccionar `housing.csv` y pulsar "Abrir".
+3. En el selector "Columnas de entrada", marcar `total_rooms`.
+4. En el selector "Columna de salida", elegir `population`.
+5. Pulsar el botón "Confirmar selección".
+6. Comprobar que el campo "Test (%)" tiene el valor `20` y el campo "Semilla" tiene el valor `42`, y pulsar el botón "Separar datos".
+7. Pulsar el botón "Crear modelo".
+8. En el campo "Descripción (opcional)", escribir `Original`.
+9. Pulsar el botón "Guardar modelo", ir a la carpeta `data/` del proyecto, escribir el nombre `modelo_cambios` y pulsar "Guardar".
+10. En el campo "Descripción (opcional)", borrar el texto y escribir `Modificada`.
+11. Pulsar el botón "Seleccionar archivo", seleccionar `housing.xlsx` en la carpeta `data/` y pulsar "Abrir".
+12. En la ventana "Cambios sin guardar", pulsar "No".
+13. Pulsar el botón "Cargar modelo", seleccionar `modelo_cambios.model.json` en la carpeta `data/` y pulsar "Abrir".
+14. En la ventana "Cambios sin guardar", pulsar "No".
+15. Pulsar el botón "Cargar modelo", seleccionar `modelo_cambios.model.json` en la carpeta `data/` y pulsar "Abrir".
+16. En la ventana "Cambios sin guardar", pulsar "Sí".
+17. Pulsar el botón "Seleccionar archivo", seleccionar `housing.xlsx` en la carpeta `data/` y pulsar "Abrir".
 
 **Resultado esperado:**
 
-- Tras el paso 2, aparece "Modelo cargado correctamente." y se muestran sus columnas, fórmula, métricas y descripción; no aparecen los pasos de carga de datos, selección, separación o preprocesado.
-- Tras el paso 4, la descripción nueva aparece íntegra y la barra de estado indica "Cambios sin guardar".
-- Tras el paso 8, el archivo se sobrescribe y la aplicación confirma que se ha guardado; la barra de estado indica "Todo guardado".
-- Tras el paso 10, vuelve a aparecer "Modelo cargado correctamente." y la descripción es `Modelo recuperado y actualizado para la prueba funcional`.
-- La fórmula, las columnas de entrada y salida y las métricas de entrenamiento y test siguen siendo idénticas a las anotadas en el paso 3.
-- La sección "6. Predecir" continúa disponible con un campo por cada columna de entrada del modelo.
+- Después del paso 9, la barra de estado muestra "Todo guardado", y después del paso 10 muestra "Cambios sin guardar".
+- En el paso 11, aparece una ventana con el título "Cambios sin guardar", el texto "Se descartarán los cambios sin guardar del modelo actual. ¿Quieres cargar el nuevo dataset?" y los botones "Sí" y "No".
+- Después del paso 12, no cambia nada: la barra de estado sigue mostrando "Archivo: housing.csv (20.640 filas)" y "Cambios sin guardar", y siguen visibles la fórmula `population = 0.4486 * total_rooms + 241.2803` y la descripción `Modificada`.
+- En los pasos 13 y 15, aparece una ventana con el título "Cambios sin guardar", el texto "Se descartarán los cambios sin guardar del modelo actual. ¿Quieres cargar el modelo seleccionado?" y los botones "Sí" y "No".
+- Después del paso 14, no cambia nada: siguen visibles el dataset `housing.csv`, el modelo creado y la descripción `Modificada`.
+- Después del paso 16, aparece "Modelo cargado correctamente." con la fórmula `population = 0.4486 * total_rooms + 241.2803` y la descripción `Original` (la modificación no guardada se ha descartado). La tabla de datos ya no se muestra, y la barra de estado muestra "Archivo: ninguno", "Modelo: cargado (modelo_cambios.model.json)" y "Todo guardado".
+- En el paso 17, no aparece la ventana "Cambios sin guardar", porque el modelo no tiene cambios pendientes. `housing.xlsx` se carga directamente: la barra de estado muestra "Archivo: housing.xlsx (20.640 filas)" y "Modelo: ninguno".
+
+### CP-CARGAR-MODELO-02. Carga directa de un modelo existente omitiendo pasos intermedios
+
+**Historia:** #24 y #37
+
+**Objetivo:** Comprobar que la barra de flujo y la interfaz permiten cargar un modelo guardado previamente desde disco sin necesidad de repetir las operaciones de carga, selección, preprocesado o entrenamiento.
+
+**Precondiciones:** La aplicación está abierta y no hay ningún dataset cargado.
+
+**Datos de prueba:** Archivo `modelo.model.json` (ver sección "Datos de prueba"), situado en la carpeta `data/`.
+
+**Pasos:**
+
+1. Observar los indicadores de la barra de flujo superior antes de cargar un modelo.
+2. Pulsar el botón "Cargar modelo".
+3. En el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `modelo.model.json`.
+4. Observar los indicadores de la barra de flujo superior y el estado de la sección de predicción.
+
+**Resultado esperado:**
+
+- La barra de flujo superior marca automáticamente como disponible la fase de predicción (y visualización del modelo), saltándose los pasos intermedios de entrenamiento o preprocesado, y habilitando de inmediato los campos de entrada para predecir.
+
+### CP-CARGAR-MODELO-03. Sobrescritura de estado al cargar un modelo cuando ya existe un modelo creado
+
+**Historia:** #22, #24 y #37
+
+**Objetivo:** Verificar que si la aplicación ya tiene un modelo activo (creado en la sesión) y el usuario decide cargar un modelo diferente desde disco, la barra de flujo y los campos de entrada se actualizan por completo con la nueva estructura.
+
+**Precondiciones:** La aplicación está abierta y no hay ningún dataset cargado.
+
+**Datos de prueba:** Archivo `housing.xlsx` (ver sección "Datos de prueba"), situado en la carpeta `data/`. Archivo `modelo.model.json` (ver sección "Datos de prueba"), situado en la carpeta `data/`.
+
+**Pasos:**
+
+1. Observar los indicadores de la barra de flujo superior antes de entrenar un modelo.
+2. Pulsar el botón "Seleccionar archivo".
+3. En el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `housing.xlsx`.
+4. Seleccionar columnas de entrada y de salida válidas y confirmar la selección.
+5. Realizar la separación en conjuntos de entrenamiento y test (con un porcentaje válido entre 1 y 99).
+6. Asegurarse de que no quedan valores inexistentes (aplicando el preprocesado si fuera necesario).
+7. Pulsar el botón "Crear modelo".
+8. Observar el estado de los bloques de separación, modelado y predicción en la barra de flujo y en la interfaz principal.
+9. Pulsar el botón "Cargar modelo".
+10. En el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `modelo.model.json`.
+11. Observar el estado de los bloques de separación, modelado y predicción en la barra de flujo y en la interfaz principal.
+
+**Resultado esperado:**
+
+- El modelo anterior queda completamente descartado. La barra de flujo se actualiza reflejando el nuevo modelo cargado, y los campos de entrada de la predicción se regeneran de forma dinámica adaptándose a las variables del archivo recién importado.- La sección "6. Predecir" continúa disponible con un campo por cada columna de entrada del modelo.
 
 ## CP-PRED
 
