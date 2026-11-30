@@ -5,9 +5,9 @@ Resultados de la primera ejecución histórica:
 
 Casos de prueba ejecutados: 67
 
-Casos correctos (Éxito): 63 (93,75 %)
+Casos correctos (Éxito): 60 (94,03 %)
 
-Casos fallidos: 4 (6,25 %)
+Casos fallidos: 4 (5,97 %)
 
 Según el registro histórico, tras corregir las incidencias los 4 casos fallidos se volvieron a ejecutar y pasaron: 64 de 64 casos correctos (100 %).
 
