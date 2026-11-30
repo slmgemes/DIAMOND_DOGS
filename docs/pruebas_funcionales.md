@@ -11,9 +11,9 @@ Número de filas y columnas: 20.640 filas y 10 columnas.
 
 Columnas utilizadas en las pruebas:
 
-Entradas (features): median_income, housing_median_age, total_rooms.
+Entradas (features): median_income, housing_median_age, total_rooms, households, total_bedrooms.
 
-Salida (target): median_house_value.
+Salida (target): median_house_value, population.
 
 Columnas con valores inexistentes o no numéricos: Contiene valores nulos (NaN) en ciertas celdas de la columna total_bedrooms para probar los casos de preprocesado, y la columna categórica de texto ocean_proximity para verificar las validaciones de tipo no numérico.
 
@@ -23,7 +23,11 @@ Formato: Libro de Microsoft Excel (.xlsx).
 
 Número de filas y columnas: 20.640 filas y 10 columnas.
 
-Columnas utilizadas en las pruebas: Mismas especificaciones y nombres de columnas que el archivo CSV (median_income, housing_median_age, total_rooms como entradas y median_house_value como salida).
+Columnas utilizadas en las pruebas:
+
+Entradas (features): median_income, housing_median_age, total_rooms, households, total_bedrooms.
+
+Salida (target): median_house_value, population.
 
 Columnas con valores inexistentes o no numéricos: Coincide con la distribución de celdas vacías en total_bedrooms y la columna de texto ocean_proximity.
 
@@ -33,7 +37,11 @@ Formato: Libro de Microsoft Excel antiguo (.xls).
 
 Número de filas y columnas: 20.640 filas y 10 columnas.
 
-Columnas utilizadas en las pruebas: Mismas especificaciones y nombres de columnas que el archivo CSV (median_income, housing_median_age, total_rooms como entradas y median_house_value como salida).
+Columnas utilizadas en las pruebas:
+
+Entradas (features): median_income, housing_median_age, total_rooms, households, total_bedrooms.
+
+Salida (target): median_house_value, population.
 
 Columnas con valores inexistentes o no numéricos: Coincide con la distribución de celdas vacías en total_bedrooms y la columna de texto ocean_proximity.
 
@@ -103,6 +111,354 @@ Estructura y contenido: Archivo con formato de base de datos que se encuentra da
 Propósito en las pruebas: Se utiliza en los casos de prueba de manejo de errores de carga (por ejemplo, al intentar importar un archivo de base de datos corrupto) para comprobar que la aplicación detecta la anomalía, muestra un mensaje claro y evita fallos inesperados en el sistema.
 
 # Pruebas
+
+## CP-IMPORTAR
+
+### CP-IMPORTAR-01. Carga de un archivo CSV
+
+**Historia:** #10
+
+**Objetivo:** comprobar que la aplicación carga un archivo CSV y muestra todos sus datos en la tabla.
+
+**Precondiciones:** la aplicación está abierta y no hay ningún dataset cargado.
+
+**Datos de prueba:** archivo `housing.csv` (ver sección "Datos de prueba"), situado en la carpeta `data/` del proyecto.
+
+**Pasos:**
+
+1. Pulsar el botón "Seleccionar archivo".
+2. En el explorador de archivos, ir a la carpeta `data/` del proyecto.
+3. Seleccionar el archivo `housing.csv` y pulsar "Abrir".
+
+**Resultado esperado:**
+
+- Junto a los botones aparece la ruta completa del archivo, terminada en `data\housing.csv`.
+- La barra de estado muestra "Archivo: housing.csv (20.640 filas)".
+- La tabla tiene 10 columnas, con estos títulos en este orden: `longitude`, `latitude`, `housing_median_age`, `total_rooms`, `total_bedrooms`, `population`, `households`, `median_income`, `median_house_value` y `ocean_proximity`.
+- La primera fila tiene `longitude` = -122.23, `median_house_value` = 452600 y `ocean_proximity` = NEAR BAY.
+- Al bajar hasta el final de la tabla, la última fila tiene `longitude` = -121.24, `median_house_value` = 89400 y `ocean_proximity` = INLAND.
+- Desaparece el mensaje "Sin datos. Selecciona un archivo para empezar." y aparece la sección "2. Seleccionar columnas".
+
+### CP-IMPORTAR-02. Carga de un archivo Excel
+
+**Historia:** #10
+
+**Objetivo:** comprobar que la aplicación carga un archivo Excel (.xlsx) y muestra todos sus datos en la tabla.
+
+**Precondiciones:** la aplicación está abierta y no hay ningún dataset cargado.
+
+**Datos de prueba:** archivo `housing.xlsx` (ver sección "Datos de prueba"), situado en la carpeta `data/` del proyecto.
+
+**Pasos:**
+
+1. Pulsar el botón "Seleccionar archivo".
+2. En el explorador de archivos, ir a la carpeta `data/` del proyecto.
+3. Seleccionar el archivo `housing.xlsx` y pulsar "Abrir".
+
+**Resultado esperado:**
+
+- Junto a los botones aparece la ruta completa del archivo, terminada en `data\housing.xlsx`.
+- La barra de estado muestra "Archivo: housing.xlsx (20.640 filas)".
+- La tabla tiene 10 columnas, con estos títulos en este orden: `longitude`, `latitude`, `housing_median_age`, `total_rooms`, `total_bedrooms`, `population`, `households`, `median_income`, `median_house_value` y `ocean_proximity`.
+- La primera fila tiene `longitude` = -122.23, `median_house_value` = 452600 y `ocean_proximity` = NEAR BAY.
+- Al bajar hasta el final de la tabla, la última fila tiene `longitude` = -121.24, `median_house_value` = 89400 y `ocean_proximity` = INLAND.
+- Desaparece el mensaje "Sin datos. Selecciona un archivo para empezar." y aparece la sección "2. Seleccionar columnas".
+
+### CP-IMPORTAR-03. Carga de una base de datos SQLite (.db)
+
+**Historia:** #10
+
+**Objetivo:** comprobar que la aplicación carga una base de datos SQLite con una sola tabla, sin indicar el nombre de la tabla, y muestra todos sus datos.
+
+**Precondiciones:** la aplicación está abierta y no hay ningún dataset cargado.
+
+**Datos de prueba:** archivo `housing.db` (ver sección "Datos de prueba"), situado en la carpeta `data/` del proyecto. Contiene una única tabla, `california_housing_dataset`.
+
+**Pasos:**
+
+1. Pulsar el botón "Seleccionar archivo".
+2. En el explorador de archivos, ir a la carpeta `data/` del proyecto.
+3. Seleccionar el archivo `housing.db` y pulsar "Abrir".
+
+**Resultado esperado:**
+
+- La aplicación no pide el nombre de ninguna tabla.
+- Junto a los botones aparece la ruta completa del archivo, terminada en `data\housing.db`.
+- La barra de estado muestra "Archivo: housing.db (20.640 filas)".
+- La tabla tiene 10 columnas, con estos títulos en este orden: `longitude`, `latitude`, `housing_median_age`, `total_rooms`, `total_bedrooms`, `population`, `households`, `median_income`, `median_house_value` y `ocean_proximity`.
+- La primera fila tiene `longitude` = -122.23, `median_house_value` = 452600 y `ocean_proximity` = NEAR BAY.
+- Al bajar hasta el final de la tabla, la última fila tiene `longitude` = -121.24, `median_house_value` = 89400 y `ocean_proximity` = INLAND.
+- Desaparece el mensaje "Sin datos. Selecciona un archivo para empezar." y aparece la sección "2. Seleccionar columnas".
+
+### CP-IMPORTAR-04. Carga de una base de datos SQLite con extensión .sqlite
+
+**Historia:** #10
+
+**Objetivo:** comprobar que la aplicación también carga bases de datos SQLite con la extensión `.sqlite`.
+
+**Precondiciones:** la aplicación está abierta y no hay ningún dataset cargado.
+
+**Datos de prueba:** copia del archivo `housing.db` (ver sección "Datos de prueba") con el nombre `housing.sqlite`, creada en la carpeta `data/` del proyecto en los pasos 1 a 4.
+
+**Pasos:**
+
+1. Abrir la carpeta `data/` del proyecto en el Explorador de archivos de Windows.
+2. En el menú "Vista", activar "Mostrar" → "Extensiones de nombre de archivo", para que se vean las extensiones.
+3. Hacer clic derecho sobre `housing.db`, pulsar "Copiar" y, en un hueco vacío de la carpeta, clic derecho → "Pegar". Aparece el archivo `housing - copia.db`.
+4. Hacer clic derecho sobre `housing - copia.db`, pulsar "Cambiar nombre", escribir `housing.sqlite` y pulsar Enter. Si Windows pregunta si se quiere cambiar la extensión, pulsar "Sí".
+5. En la aplicación, pulsar el botón "Seleccionar archivo".
+6. En el explorador de archivos, ir a la carpeta `data/` del proyecto.
+7. Seleccionar el archivo `housing.sqlite` y pulsar "Abrir".
+
+**Resultado esperado:**
+
+- Junto a los botones aparece la ruta completa del archivo, terminada en `data\housing.sqlite`.
+- La barra de estado muestra "Archivo: housing.sqlite (20.640 filas)".
+- La tabla tiene 10 columnas, con estos títulos en este orden: `longitude`, `latitude`, `housing_median_age`, `total_rooms`, `total_bedrooms`, `population`, `households`, `median_income`, `median_house_value` y `ocean_proximity`.
+- La primera fila tiene `longitude` = -122.23, `median_house_value` = 452600 y `ocean_proximity` = NEAR BAY.
+- Al bajar hasta el final de la tabla, la última fila tiene `longitude` = -121.24, `median_house_value` = 89400 y `ocean_proximity` = INLAND.
+- Desaparece el mensaje "Sin datos. Selecciona un archivo para empezar." y aparece la sección "2. Seleccionar columnas".
+
+### CP-IMPORTAR-05. Carga de un archivo Excel antiguo (.xls)
+
+**Historia:** #10
+
+**Objetivo:** comprobar que la aplicación también carga archivos Excel con la extensión antigua `.xls`.
+
+**Precondiciones:** la aplicación está abierta y no hay ningún dataset cargado. Si hay que crear `housing.xls`, se necesita Microsoft Excel o LibreOffice Calc.
+
+**Datos de prueba:** archivo `housing.xls` (ver sección "Datos de prueba"), situado en la carpeta `data/` del proyecto. Si no se tiene preparado, se crea en los pasos 1 a 4 a partir de `housing.xlsx`; si ya está en `data/`, se empieza directamente en el paso 5.
+
+**Pasos:**
+
+1. Abrir el archivo `housing.xlsx` de la carpeta `data/` del proyecto con Microsoft Excel de escritorio (o LibreOffice Calc).
+2. Pulsar "Archivo" → "Guardar como" y elegir la carpeta `data/` del proyecto.
+3. En "Tipo", elegir "Libro de Excel 97-2003 (*.xls)". En LibreOffice: "Excel 97–2003 (.xls)".
+4. Dejar el nombre `housing`, pulsar "Guardar" y, si aparece un aviso de compatibilidad, pulsar "Continuar" (en LibreOffice, "Usar el formato Excel 97–2003"). Cerrar el programa.
+5. En la aplicación, pulsar el botón "Seleccionar archivo".
+6. En el explorador de archivos, ir a la carpeta `data/` del proyecto.
+7. Seleccionar el archivo `housing.xls` y pulsar "Abrir".
+
+**Resultado esperado:**
+
+- Junto a los botones aparece la ruta completa del archivo, terminada en `data\housing.xls`.
+- La barra de estado muestra "Archivo: housing.xls (20.640 filas)".
+- La tabla tiene 10 columnas, con estos títulos en este orden: `longitude`, `latitude`, `housing_median_age`, `total_rooms`, `total_bedrooms`, `population`, `households`, `median_income`, `median_house_value` y `ocean_proximity`.
+- La primera fila tiene `longitude` = -122.23, `median_house_value` = 452600 y `ocean_proximity` = NEAR BAY.
+- Al bajar hasta el final de la tabla, la última fila tiene `longitude` = -121.24, `median_house_value` = 89400 y `ocean_proximity` = INLAND.
+- Desaparece el mensaje "Sin datos. Selecciona un archivo para empezar." y aparece la sección "2. Seleccionar columnas".
+
+### CP-IMPORTAR-06. Las columnas numéricas se importan como números
+
+**Historia:** #10
+
+**Objetivo:** comprobar que las columnas numéricas se importan con tipo numérico y no como texto, viendo cómo se ordenan en la tabla.
+
+**Precondiciones:** la aplicación está abierta y no hay ningún dataset cargado.
+
+**Datos de prueba:** archivo `housing.csv` (ver sección "Datos de prueba"), situado en la carpeta `data/` del proyecto.
+
+**Pasos:**
+
+1. Pulsar el botón "Seleccionar archivo".
+2. En el explorador de archivos, ir a la carpeta `data/` del proyecto, seleccionar `housing.csv` y pulsar "Abrir".
+3. En la tabla, hacer clic una vez en el título de la columna `median_income`.
+4. Hacer clic otra vez en el título de la columna `median_income`.
+
+**Resultado esperado:**
+
+- Después del paso 3, la columna queda ordenada de menor a mayor: el primer valor es 0.4999.
+- Después del paso 4, la columna queda ordenada de mayor a menor: el primer valor es 15.0001.
+- (Si la columna se hubiera importado como texto, el primer valor del paso 4 sería 9.9071, porque los textos se ordenan carácter a carácter y "9" va después de "1".)
+
+### CP-IMPORTAR-07. Carga de un archivo con espacios, tildes y ñ en la ruta
+
+**Historia:** #10
+
+**Objetivo:** comprobar que la aplicación carga un archivo cuya ruta contiene espacios, tildes y la letra ñ.
+
+**Precondiciones:** la aplicación está abierta y no hay ningún dataset cargado.
+
+**Datos de prueba:** copia de `housing.csv` (ver sección "Datos de prueba") con el nombre `datos de canción.csv`, dentro de una carpeta nueva `pruebas año`, creada en los pasos 1 a 5.
+
+**Pasos:**
+
+1. Abrir la carpeta `data/` del proyecto en el Explorador de archivos de Windows.
+2. En el menú "Vista", activar "Mostrar" → "Extensiones de nombre de archivo".
+3. En un hueco vacío de la carpeta, hacer clic derecho → "Nuevo" → "Carpeta", escribir `pruebas año` y pulsar Enter.
+4. Hacer clic derecho sobre `housing.csv`, pulsar "Copiar", entrar en la carpeta `pruebas año` y, en un hueco vacío, clic derecho → "Pegar".
+5. Hacer clic derecho sobre el archivo copiado, pulsar "Cambiar nombre", escribir `datos de canción.csv` y pulsar Enter.
+6. En la aplicación, pulsar el botón "Seleccionar archivo".
+7. En el explorador de archivos, ir a la carpeta `data/pruebas año/` del proyecto, seleccionar `datos de canción.csv` y pulsar "Abrir".
+
+**Resultado esperado:**
+
+- No aparece ningún mensaje de error.
+- Junto a los botones aparece la ruta completa, terminada en `data\pruebas año\datos de canción.csv`, con la ñ y la tilde escritas correctamente.
+- La barra de estado muestra "Archivo: datos de canción.csv (20.640 filas)".
+- La tabla tiene 10 columnas, con estos títulos en este orden: `longitude`, `latitude`, `housing_median_age`, `total_rooms`, `total_bedrooms`, `population`, `households`, `median_income`, `median_house_value` y `ocean_proximity`.
+- La primera fila tiene `longitude` = -122.23, `median_house_value` = 452600 y `ocean_proximity` = NEAR BAY.
+- Al bajar hasta el final de la tabla, la última fila tiene `longitude` = -121.24, `median_house_value` = 89400 y `ocean_proximity` = INLAND.
+- Desaparece el mensaje "Sin datos. Selecciona un archivo para empezar." y aparece la sección "2. Seleccionar columnas".
+
+### CP-IMPORTAR-08. Carga de un archivo vacío
+
+**Historia:** #10
+
+**Objetivo:** comprobar que la aplicación muestra un mensaje de error descriptivo al cargar un archivo sin datos y sigue funcionando.
+
+**Precondiciones:** la aplicación está abierta y no hay ningún dataset cargado.
+
+**Datos de prueba:** archivo `vacio.csv`, de 0 bytes, creado en la carpeta `data/` del proyecto en los pasos 1 a 4.
+
+**Pasos:**
+
+1. Abrir la carpeta `data/` del proyecto en el Explorador de archivos de Windows.
+2. En el menú "Vista", activar "Mostrar" → "Extensiones de nombre de archivo".
+3. En un hueco vacío de la carpeta, hacer clic derecho → "Nuevo" → "Documento de texto". Aparece `Nuevo documento de texto.txt`.
+4. Sin abrirlo, cambiarle el nombre a `vacio.csv` (escribir el nombre y pulsar Enter). Si Windows pregunta si se quiere cambiar la extensión, pulsar "Sí".
+5. En la aplicación, pulsar el botón "Seleccionar archivo".
+6. En el explorador de archivos, ir a la carpeta `data/` del proyecto, seleccionar `vacio.csv` y pulsar "Abrir".
+7. Pulsar el botón "Seleccionar archivo", seleccionar `housing.csv` en la carpeta `data/` y pulsar "Abrir".
+
+**Resultado esperado:**
+
+- Después del paso 6, aparece un mensaje de error que indica que el archivo no contiene datos (está vacío).
+- Después del paso 6, la tabla sigue mostrando "Sin datos. Selecciona un archivo para empezar." y no aparece la sección "2. Seleccionar columnas".
+- Después del paso 7, `housing.csv` se carga con normalidad: la barra de estado muestra "Archivo: housing.csv (20.640 filas)".
+
+### CP-IMPORTAR-09. Carga de un archivo dañado
+
+**Historia:** #10
+
+**Objetivo:** comprobar que la aplicación muestra un mensaje de error que indica que el archivo está dañado cuando su contenido no corresponde a su extensión, y sigue funcionando.
+
+**Precondiciones:** la aplicación está abierta y no hay ningún dataset cargado.
+
+**Datos de prueba:** archivo `danado.xlsx`, que en realidad contiene texto, creado en la carpeta `data/` del proyecto en los pasos 1 a 5.
+
+**Pasos:**
+
+1. Abrir la carpeta `data/` del proyecto en el Explorador de archivos de Windows.
+2. En el menú "Vista", activar "Mostrar" → "Extensiones de nombre de archivo".
+3. En un hueco vacío de la carpeta, hacer clic derecho → "Nuevo" → "Documento de texto". Aparece `Nuevo documento de texto.txt`.
+4. Abrirlo con doble clic, escribir `esto no es un archivo de Excel`, guardar con Ctrl+S y cerrar el Bloc de notas.
+5. Cambiar el nombre del archivo a `danado.xlsx` y pulsar Enter. Si Windows pregunta si se quiere cambiar la extensión, pulsar "Sí".
+6. En la aplicación, pulsar el botón "Seleccionar archivo".
+7. En el explorador de archivos, ir a la carpeta `data/` del proyecto, seleccionar `danado.xlsx` y pulsar "Abrir".
+8. Pulsar el botón "Seleccionar archivo", seleccionar `housing.csv` en la carpeta `data/` y pulsar "Abrir".
+
+**Resultado esperado:**
+
+- Después del paso 7, aparece un mensaje de error que indica que el archivo Excel está dañado o no se puede leer.
+- Después del paso 7, la tabla sigue mostrando "Sin datos. Selecciona un archivo para empezar." y no aparece la sección "2. Seleccionar columnas".
+- Después del paso 8, `housing.csv` se carga con normalidad: la barra de estado muestra "Archivo: housing.csv (20.640 filas)".
+
+### CP-IMPORTAR-10. Carga de una base de datos SQLite con dos tablas
+
+**Historia:** #10
+
+**Objetivo:** comprobar que la aplicación muestra un mensaje de error que indica que la base de datos contiene más de una tabla, y sigue funcionando.
+
+**Precondiciones:** la aplicación está abierta y no hay ningún dataset cargado. 
+
+**Datos de prueba:** archivo `dos_tablas.db`, con dos tablas (`casas` y `barrios`), creado en la carpeta `data/` del proyecto en los pasos 1 a 3.
+
+**Pasos:**
+
+1. En el Explorador de archivos de Windows, abrir la carpeta del proyecto: la que contiene la carpeta `data/` (no entrar en `data/`). Hacer clic derecho en un hueco vacío y pulsar "Abrir en Terminal".
+2. Copiar este comando, pegarlo en la terminal y pulsar Enter:
+   `uv run python -c "import sqlite3; c=sqlite3.connect('data/dos_tablas.db'); c.execute('CREATE TABLE casas (precio REAL)'); c.execute('CREATE TABLE barrios (nombre TEXT)'); c.execute('INSERT INTO casas VALUES (100.0)'); c.commit(); c.close()"`
+3. Comprobar que en la carpeta `data/` ha aparecido el archivo `dos_tablas.db`. Cerrar la terminal.
+4. En la aplicación, pulsar el botón "Seleccionar archivo".
+5. En el explorador de archivos, ir a la carpeta `data/` del proyecto, seleccionar `dos_tablas.db` y pulsar "Abrir".
+6. Pulsar el botón "Seleccionar archivo", seleccionar `housing.csv` en la carpeta `data/` y pulsar "Abrir".
+
+**Resultado esperado:**
+
+- Después del paso 5, aparece un mensaje de error que indica que la base de datos contiene 2 tablas y se esperaba solo una.
+- Después del paso 5, la tabla sigue mostrando "Sin datos. Selecciona un archivo para empezar." y no aparece la sección "2. Seleccionar columnas".
+- Después del paso 6, `housing.csv` se carga con normalidad: la barra de estado muestra "Archivo: housing.csv (20.640 filas)".
+
+### CP-IMPORTAR-11. Carga de una base de datos SQLite sin tablas
+
+**Historia:** #10
+
+**Objetivo:** comprobar que la aplicación muestra un mensaje de error que indica que la base de datos no contiene ninguna tabla, y sigue funcionando.
+
+**Precondiciones:** la aplicación está abierta y no hay ningún dataset cargado. 
+
+**Datos de prueba:** archivo `sin_tablas.db`, una base de datos SQLite válida pero sin ninguna tabla, creado en la carpeta `data/` del proyecto en los pasos 1 a 3.
+
+**Pasos:**
+
+1. En el Explorador de archivos de Windows, abrir la carpeta del proyecto: la que contiene la carpeta `data/` (no entrar en `data/`). Hacer clic derecho en un hueco vacío y pulsar "Abrir en Terminal".
+2. Copiar este comando, pegarlo en la terminal y pulsar Enter:
+   `uv run python -c "import sqlite3; c=sqlite3.connect('data/sin_tablas.db'); c.execute('CREATE TABLE t (x INTEGER)'); c.execute('DROP TABLE t'); c.commit(); c.close()"`
+3. Comprobar que en la carpeta `data/` ha aparecido el archivo `sin_tablas.db`. Cerrar la terminal.
+4. En la aplicación, pulsar el botón "Seleccionar archivo".
+5. En el explorador de archivos, ir a la carpeta `data/` del proyecto, seleccionar `sin_tablas.db` y pulsar "Abrir".
+6. Pulsar el botón "Seleccionar archivo", seleccionar `housing.csv` en la carpeta `data/` y pulsar "Abrir".
+
+**Resultado esperado:**
+
+- Después del paso 5, aparece un mensaje de error que indica que la base de datos no contiene tablas.
+- Después del paso 5, la tabla sigue mostrando "Sin datos. Selecciona un archivo para empezar." y no aparece la sección "2. Seleccionar columnas".
+- Después del paso 6, `housing.csv` se carga con normalidad: la barra de estado muestra "Archivo: housing.csv (20.640 filas)".
+
+### CP-IMPORTAR-12. Cancelar la selección de archivo
+
+**Historia:** #10
+
+**Objetivo:** comprobar que si se cierra el explorador de archivos sin elegir ninguno, la aplicación no muestra errores y mantiene los datos cargados.
+
+**Precondiciones:** la aplicación está abierta y no hay ningún dataset cargado.
+
+**Datos de prueba:** archivo `housing.csv` (ver sección "Datos de prueba"), situado en la carpeta `data/` del proyecto.
+
+**Pasos:**
+
+1. Pulsar el botón "Seleccionar archivo".
+2. En el explorador de archivos, ir a la carpeta `data/` del proyecto, seleccionar `housing.csv` y pulsar "Abrir".
+3. Pulsar otra vez el botón "Seleccionar archivo".
+4. En el explorador de archivos, pulsar "Cancelar" sin seleccionar ningún archivo.
+
+**Resultado esperado:**
+
+- Después del paso 4, no aparece ningún mensaje de error.
+- Junto a los botones aparece la ruta completa del archivo, terminada en `data\housing.csv`.
+- La barra de estado muestra "Archivo: housing.csv (20.640 filas)".
+- La tabla tiene 10 columnas, con estos títulos en este orden: `longitude`, `latitude`, `housing_median_age`, `total_rooms`, `total_bedrooms`, `population`, `households`, `median_income`, `median_house_value` y `ocean_proximity`.
+- La primera fila tiene `longitude` = -122.23, `median_house_value` = 452600 y `ocean_proximity` = NEAR BAY.
+- Al bajar hasta el final de la tabla, la última fila tiene `longitude` = -121.24, `median_house_value` = 89400 y `ocean_proximity` = INLAND.
+- La sección "2. Seleccionar columnas" sigue visible.
+
+### CP-IMPORTAR-13. Cargar un segundo archivo cuando ya hay uno cargado
+
+**Historia:** #10
+
+**Objetivo:** comprobar que al cargar un archivo nuevo se sustituyen los datos anteriores y se borra la selección de columnas hecha con el archivo anterior.
+
+**Precondiciones:** la aplicación está abierta y no hay ningún dataset cargado.
+
+**Datos de prueba:** archivos `housing.csv` y `housing.xlsx` (ver sección "Datos de prueba"), situados en la carpeta `data/` del proyecto.
+
+**Pasos:**
+
+1. Pulsar el botón "Seleccionar archivo".
+2. En el explorador de archivos, ir a la carpeta `data/` del proyecto, seleccionar `housing.csv` y pulsar "Abrir".
+3. En el selector "Columnas de entrada", marcar `median_income`.
+4. En el selector "Columna de salida", elegir `median_house_value`.
+5. Pulsar el botón "Confirmar selección".
+6. Pulsar el botón "Seleccionar archivo".
+7. En el explorador de archivos, ir a la carpeta `data/` del proyecto, seleccionar `housing.xlsx` y pulsar "Abrir".
+
+**Resultado esperado:**
+
+- Después del paso 5, aparece el mensaje "Selección confirmada" con la entrada `median_income` y la salida `median_house_value`.
+- Después del paso 7, la ruta junto a los botones termina en `data\housing.xlsx` y la barra de estado muestra "Archivo: housing.xlsx (20.640 filas)".
+- Después del paso 7, desaparece el mensaje "Selección confirmada", y los selectores "Columnas de entrada" y "Columna de salida" aparecen vacíos.
+- Después del paso 7, los campos y el botón de la sección "3. Separar datos" están ocultos.
 
 ## CP-SEL
 
@@ -263,6 +619,320 @@ En el selector "Columnas de entrada" o "Columna de salida", marcar la columna de
 Pulsar el botón "Confirmar selección".
 
 Resultado esperado: La interfaz muestra un mensaje de error específico indicando que la columna seleccionada no es numérica y por tanto no se puede emplear en el modelo de regresión lineal.
+
+## CP-SEPARAR
+
+### CP-SEPARAR-01. Separación válida con los valores por defecto
+
+**Historia:** #41
+
+**Objetivo:** comprobar que, tras confirmar la selección, la aplicación separa los datos con los porcentajes y la semilla por defecto y muestra el número de filas de cada conjunto.
+
+**Precondiciones:** la aplicación está abierta y no hay ningún dataset cargado.
+
+**Datos de prueba:** archivo `housing.csv` (ver sección "Datos de prueba"), situado en la carpeta `data/` del proyecto. No se modifica ningún valor de la separación.
+
+**Pasos:**
+
+1. Pulsar el botón "Seleccionar archivo".
+2. En el explorador de archivos, ir a la carpeta `data/` del proyecto, seleccionar `housing.csv` y pulsar "Abrir".
+3. En el selector "Columnas de entrada", marcar `total_rooms`.
+4. En el selector "Columna de salida", elegir `population`.
+5. Pulsar el botón "Confirmar selección".
+6. Sin cambiar ningún campo, pulsar el botón "Separar datos".
+
+**Resultado esperado:**
+
+- Después del paso 5, en la sección "3. Separar datos", el campo "Test (%)" muestra `20`, el campo "Entrenamiento (%)" muestra `80` y el campo "Semilla" muestra `42`.
+- Después del paso 6, aparece el mensaje "División realizada correctamente." y debajo "Entrenamiento: 16512 filas" y "Test: 4128 filas".
+- En la sección "4. Preprocesar: valores inexistentes" aparece el mensaje "No se han detectado valores inexistentes en el conjunto de entrenamiento ni de test. Puede continuar sin preprocesar."
+- El botón "Crear modelo" está disponible.
+
+### CP-SEPARAR-02. El porcentaje de entrenamiento se calcula automáticamente
+
+**Historia:** #41
+
+**Objetivo:** comprobar que al cambiar el porcentaje de test, el de entrenamiento se calcula solo como el complementario y la separación usa esos porcentajes.
+
+**Precondiciones:** la aplicación está abierta y no hay ningún dataset cargado.
+
+**Datos de prueba:** archivo `housing.csv` (ver sección "Datos de prueba"), situado en la carpeta `data/` del proyecto; porcentaje de test `30`; semilla `42`.
+
+**Pasos:**
+
+1. Pulsar el botón "Seleccionar archivo".
+2. En el explorador de archivos, ir a la carpeta `data/` del proyecto, seleccionar `housing.csv` y pulsar "Abrir".
+3. En el selector "Columnas de entrada", marcar `total_rooms`.
+4. En el selector "Columna de salida", elegir `population`.
+5. Pulsar el botón "Confirmar selección".
+6. En el campo "Test (%)", borrar el valor actual y escribir `30`.
+7. Hacer clic en el campo "Entrenamiento (%)" e intentar escribir en él.
+8. Pulsar el botón "Separar datos".
+
+**Resultado esperado:**
+
+- Después del paso 6, el campo "Entrenamiento (%)" muestra `70` sin haberlo escrito.
+- En el paso 7, el campo "Entrenamiento (%)" no permite escribir.
+- Después del paso 8, aparece el mensaje "División realizada correctamente." y debajo "Entrenamiento: 14448 filas" y "Test: 6192 filas".
+
+### CP-SEPARAR-03. Separación con los porcentajes límite válidos (1 y 99)
+
+**Historia:** #41
+
+**Objetivo:** comprobar que la aplicación acepta los porcentajes de test límite 1 y 99 y separa los datos correctamente.
+
+**Precondiciones:** la aplicación está abierta y no hay ningún dataset cargado.
+
+**Datos de prueba:** archivo `housing.csv` (ver sección "Datos de prueba"), situado en la carpeta `data/` del proyecto; porcentajes de test `1` y `99`; semilla `42`.
+
+**Pasos:**
+
+1. Pulsar el botón "Seleccionar archivo".
+2. En el explorador de archivos, ir a la carpeta `data/` del proyecto, seleccionar `housing.csv` y pulsar "Abrir".
+3. En el selector "Columnas de entrada", marcar `total_rooms`.
+4. En el selector "Columna de salida", elegir `population`.
+5. Pulsar el botón "Confirmar selección".
+6. En el campo "Test (%)", borrar el valor actual y escribir `1`.
+7. Pulsar el botón "Separar datos".
+8. En el campo "Test (%)", borrar el valor actual y escribir `99`.
+9. Pulsar el botón "Separar datos".
+
+**Resultado esperado:**
+
+- Después del paso 6, el campo "Entrenamiento (%)" muestra `99`.
+- Después del paso 7, aparece el mensaje "División realizada correctamente." y debajo "Entrenamiento: 20433 filas" y "Test: 207 filas".
+- Después del paso 8, el campo "Entrenamiento (%)" muestra `1`.
+- Después del paso 9, aparece el mensaje "División realizada correctamente." y debajo "Entrenamiento: 206 filas" y "Test: 20434 filas".
+- En ningún paso aparece un mensaje de error.
+
+(Con el 99 % el test tiene 20434 filas porque el número de filas de test se redondea hacia arriba: 20640 × 0,99 = 20433,6.)
+
+### CP-SEPARAR-04. Separación con porcentajes de test no válidos (0, 100 y vacío)
+
+**Historia:** #41
+
+**Objetivo:** comprobar que la aplicación rechaza un porcentaje de test que no está entre 1 y 99, muestra un mensaje de error y no realiza la separación.
+
+**Precondiciones:** la aplicación está abierta y no hay ningún dataset cargado.
+
+**Datos de prueba:** archivo `housing.csv` (ver sección "Datos de prueba"), situado en la carpeta `data/` del proyecto; en el campo "Test (%)" se prueban tres valores: `0`, `100` y dejarlo vacío; semilla `42`.
+
+**Pasos:**
+
+1. Pulsar el botón "Seleccionar archivo".
+2. En el explorador de archivos, ir a la carpeta `data/` del proyecto, seleccionar `housing.csv` y pulsar "Abrir".
+3. En el selector "Columnas de entrada", marcar `total_rooms`.
+4. En el selector "Columna de salida", elegir `population`.
+5. Pulsar el botón "Confirmar selección".
+6. En el campo "Test (%)", borrar el valor actual y escribir `0`.
+7. Pulsar el botón "Separar datos".
+8. En el campo "Test (%)", borrar el valor actual y escribir `100`.
+9. Pulsar el botón "Separar datos".
+10. En el campo "Test (%)", borrar el valor actual y dejarlo vacío.
+11. Pulsar el botón "Separar datos".
+
+**Resultado esperado:**
+
+- Después de los pasos 7, 9 y 11, aparece un mensaje de error que indica que el porcentaje de test debe ser un número entre 1 y 99.
+- En ninguno de esos pasos aparece el mensaje "División realizada correctamente." ni el número de filas de los conjuntos.
+- La sección "4. Preprocesar: valores inexistentes" no se muestra y el botón "Crear modelo" no está disponible.
+
+### CP-SEPARAR-05. Separación con una semilla no válida
+
+**Historia:** #41
+
+**Objetivo:** comprobar que la aplicación rechaza una semilla que no es un número entero, muestra un mensaje de error que indica que el problema es la semilla y no realiza la separación.
+
+**Precondiciones:** la aplicación está abierta y no hay ningún dataset cargado.
+
+**Datos de prueba:** archivo `housing.csv` (ver sección "Datos de prueba"), situado en la carpeta `data/` del proyecto; porcentaje de test `20`; en el campo "Semilla" se prueban tres valores: `-1`, `9.5` y dejarlo vacío.
+
+**Pasos:**
+
+1. Pulsar el botón "Seleccionar archivo".
+2. En el explorador de archivos, ir a la carpeta `data/` del proyecto, seleccionar `housing.csv` y pulsar "Abrir".
+3. En el selector "Columnas de entrada", marcar `total_rooms`.
+4. En el selector "Columna de salida", elegir `population`.
+5. Pulsar el botón "Confirmar selección".
+6. Comprobar que el campo "Test (%)" tiene el valor `20`.
+7. En el campo "Semilla", borrar el valor actual y escribir `-1`.
+8. Pulsar el botón "Separar datos".
+9. En el campo "Semilla", borrar el valor actual y escribir `9.5`.
+10. Pulsar el botón "Separar datos".
+11. En el campo "Semilla", borrar el valor actual y dejarlo vacío.
+12. Pulsar el botón "Separar datos".
+
+**Resultado esperado:**
+
+- Después de los pasos 8 y 10, aparece un mensaje de error que indica que la semilla debe ser un número entero (mayor o igual que 0).
+- Después del paso 12, aparece un mensaje de error que indica que el campo de la semilla no puede estar vacío.
+- El mensaje no menciona el porcentaje de test, porque el porcentaje es correcto.
+- En ninguno de esos pasos aparece el mensaje "División realizada correctamente." ni el número de filas de los conjuntos.
+- La sección "4. Preprocesar: valores inexistentes" no se muestra y el botón "Crear modelo" no está disponible.
+
+### CP-SEPARAR-06. La misma semilla produce siempre la misma separación
+
+**Historia:** #41
+
+**Objetivo:** comprobar que con el mismo dataset, el mismo porcentaje y la misma semilla la separación produce los mismos conjuntos, y que con otra semilla los conjuntos cambian.
+
+**Precondiciones:** la aplicación está abierta y no hay ningún dataset cargado.
+
+**Datos de prueba:** archivo `housing.csv` (ver sección "Datos de prueba"), situado en la carpeta `data/` del proyecto; porcentaje de test `20`; semillas `42` y `7`.
+
+**Pasos:**
+
+1. Pulsar el botón "Seleccionar archivo".
+2. En el explorador de archivos, ir a la carpeta `data/` del proyecto, seleccionar `housing.csv` y pulsar "Abrir".
+3. En el selector "Columnas de entrada", marcar `total_rooms`.
+4. En el selector "Columna de salida", elegir `population`.
+5. Pulsar el botón "Confirmar selección".
+6. Comprobar que el campo "Test (%)" tiene el valor `20` y el campo "Semilla" tiene el valor `42`.
+7. Pulsar el botón "Separar datos".
+8. Pulsar el botón "Crear modelo" y anotar la fórmula que aparece.
+9. Pulsar otra vez el botón "Separar datos", sin cambiar ningún campo.
+10. Pulsar el botón "Crear modelo" y anotar la fórmula.
+11. En el campo "Semilla", borrar el valor actual y escribir `7`.
+12. Pulsar el botón "Separar datos".
+13. Pulsar el botón "Crear modelo" y anotar la fórmula.
+
+**Resultado esperado:**
+
+- Después de los pasos 8 y 10, la fórmula es la misma: `population = 0.4486 * total_rooms + 241.2803`.
+- Después del paso 13, la fórmula es distinta: `population = 0.4491 * total_rooms + 244.8243`.
+- En los pasos 7, 9 y 12 el número de filas es el mismo ("Entrenamiento: 16512 filas" y "Test: 4128 filas"), porque solo cambian las filas que van a cada conjunto, no cuántas.
+
+### CP-SEPARAR-07. Separación de un dataset con menos de 5 filas
+
+**Historia:** #41
+
+**Objetivo:** comprobar que la aplicación no separa un dataset con menos de 5 filas y muestra un mensaje de error que lo explica.
+
+**Precondiciones:** la aplicación está abierta y no hay ningún dataset cargado.
+
+**Datos de prueba:** archivo `cuatro_filas.csv`, con 4 filas de datos, creado en la carpeta `data/` del proyecto en los pasos 1 a 4; porcentaje de test `20`; semilla `42`.
+
+**Pasos:**
+
+1. Abrir la carpeta `data/` del proyecto en el Explorador de archivos de Windows y activar en el menú "Vista" → "Mostrar" → "Extensiones de nombre de archivo".
+2. En un hueco vacío, hacer clic derecho → "Nuevo" → "Documento de texto" y abrirlo con doble clic.
+3. Escribir exactamente estas 5 líneas (la primera es el encabezado), guardar con Ctrl+S y cerrar el Bloc de notas:
+   ```
+   total_rooms,population
+   880,322
+   7099,2401
+   1467,496
+   1274,558
+   ```
+4. Cambiar el nombre del archivo a `cuatro_filas.csv` y pulsar Enter. Si Windows pregunta si se quiere cambiar la extensión, pulsar "Sí".
+5. En la aplicación, pulsar el botón "Seleccionar archivo", ir a la carpeta `data/` del proyecto, seleccionar `cuatro_filas.csv` y pulsar "Abrir".
+6. En el selector "Columnas de entrada", marcar `total_rooms`.
+7. En el selector "Columna de salida", elegir `population`.
+8. Pulsar el botón "Confirmar selección".
+9. Comprobar que el campo "Test (%)" tiene el valor `20` y el campo "Semilla" tiene el valor `42`, y pulsar el botón "Separar datos".
+
+**Resultado esperado:**
+
+- Después del paso 5, la barra de estado muestra "Archivo: cuatro_filas.csv (4 filas)".
+- Después del paso 9, aparece un mensaje de error que indica que el dataset tiene 4 filas y se necesitan al menos 5 para separarlo.
+- El mensaje no menciona el porcentaje de test, porque el porcentaje es correcto.
+- No aparece el mensaje "División realizada correctamente." y el botón "Crear modelo" no está disponible.
+
+### CP-SEPARAR-08. Separación que dejaría vacío uno de los conjuntos
+
+**Historia:** #41
+
+**Objetivo:** comprobar que la aplicación no realiza la separación cuando, con el porcentaje elegido, uno de los conjuntos quedaría vacío, y muestra un mensaje de error que lo explica.
+
+**Precondiciones:** la aplicación está abierta y no hay ningún dataset cargado.
+
+**Datos de prueba:** archivo `cinco_filas.csv`, con 5 filas de datos, creado en la carpeta `data/` del proyecto en los pasos 1 a 4; porcentajes de test `20` y `99`; semilla `42`.
+
+**Pasos:**
+
+1. Abrir la carpeta `data/` del proyecto en el Explorador de archivos de Windows y activar en el menú "Vista" → "Mostrar" → "Extensiones de nombre de archivo".
+2. En un hueco vacío, hacer clic derecho → "Nuevo" → "Documento de texto" y abrirlo con doble clic.
+3. Escribir exactamente estas 6 líneas (la primera es el encabezado), guardar con Ctrl+S y cerrar el Bloc de notas:
+   ```
+   total_rooms,population
+   880,322
+   7099,2401
+   1467,496
+   1274,558
+   1627,565
+   ```
+4. Cambiar el nombre del archivo a `cinco_filas.csv` y pulsar Enter. Si Windows pregunta si se quiere cambiar la extensión, pulsar "Sí".
+5. En la aplicación, pulsar el botón "Seleccionar archivo", ir a la carpeta `data/` del proyecto, seleccionar `cinco_filas.csv` y pulsar "Abrir".
+6. En el selector "Columnas de entrada", marcar `total_rooms`.
+7. En el selector "Columna de salida", elegir `population`.
+8. Pulsar el botón "Confirmar selección".
+9. Comprobar que el campo "Test (%)" tiene el valor `20` y el campo "Semilla" tiene el valor `42`, y pulsar el botón "Separar datos".
+10. En el campo "Test (%)", borrar el valor actual y escribir `99`.
+11. Pulsar el botón "Separar datos".
+
+**Resultado esperado:**
+
+- Después del paso 9, aparece el mensaje "División realizada correctamente." y debajo "Entrenamiento: 4 filas" y "Test: 1 filas".
+- Después del paso 11, aparece un mensaje de error que indica que, con 5 filas y un 99 % de test, algún conjunto quedaría vacío.
+- El mensaje del paso 11 no dice que el porcentaje esté fuera de rango, porque 99 es un porcentaje válido.
+- Después del paso 11 no aparece "División realizada correctamente." ni el número de filas de los conjuntos.
+
+### CP-SEPARAR-09. Orden del flujo: la separación depende de la selección y la sustituye todo lo posterior
+
+**Historia:** #41
+
+**Objetivo:** comprobar que la separación solo se puede hacer después de confirmar la selección, que repetirla descarta el modelo creado con la separación anterior, y que cambiar la selección obliga a separar de nuevo.
+
+**Precondiciones:** la aplicación está abierta y no hay ningún dataset cargado.
+
+**Datos de prueba:** archivo `housing.csv` (ver sección "Datos de prueba"), situado en la carpeta `data/` del proyecto; porcentaje de test `20`; semilla `42`.
+
+**Pasos:**
+
+1. Pulsar el botón "Seleccionar archivo".
+2. En el explorador de archivos, ir a la carpeta `data/` del proyecto, seleccionar `housing.csv` y pulsar "Abrir".
+3. Sin confirmar ninguna selección, comprobar si aparece la sección "3. Separar datos".
+4. En el selector "Columnas de entrada", marcar `total_rooms`.
+5. En el selector "Columna de salida", elegir `population`.
+6. Pulsar el botón "Confirmar selección".
+7. Pulsar el botón "Separar datos".
+8. Pulsar el botón "Crear modelo".
+9. Pulsar otra vez el botón "Separar datos".
+10. En el selector "Columna de salida", elegir `households` y pulsar el botón "Confirmar selección".
+
+**Resultado esperado:**
+
+- En el paso 3, no se puede separar: la sección "3. Separar datos" no se muestra o su botón "Separar datos" está deshabilitado.
+- Después del paso 7, aparece "División realizada correctamente." y el botón "Crear modelo" está disponible.
+- Después del paso 8, aparecen la fórmula `population = 0.4486 * total_rooms + 241.2803`, la tabla de métricas y el gráfico.
+- Después del paso 9, desaparecen la fórmula, la tabla de métricas y el gráfico del paso 8; vuelve a aparecer "División realizada correctamente." y el botón "Crear modelo" está disponible para crear un modelo nuevo.
+- Después del paso 10, desaparece el resultado de la separación ("División realizada correctamente." y el número de filas) y el botón "Crear modelo" no está disponible hasta pulsar de nuevo "Separar datos".
+
+### CP-SEPARAR-10. Separación con varias columnas de entrada
+
+**Historia:** #41
+
+**Objetivo:** comprobar que la separación funciona igual cuando se eligen varias columnas de entrada (regresión múltiple).
+
+**Precondiciones:** la aplicación está abierta y no hay ningún dataset cargado.
+
+**Datos de prueba:** archivo `housing.csv` (ver sección "Datos de prueba"), situado en la carpeta `data/` del proyecto; columnas de entrada `total_rooms` y `households`; columna de salida `population`; porcentaje de test `20`; semilla `42`.
+
+**Pasos:**
+
+1. Pulsar el botón "Seleccionar archivo".
+2. En el explorador de archivos, ir a la carpeta `data/` del proyecto, seleccionar `housing.csv` y pulsar "Abrir".
+3. En el selector "Columnas de entrada", marcar `total_rooms` y `households`.
+4. En el selector "Columna de salida", elegir `population`.
+5. Pulsar el botón "Confirmar selección".
+6. Comprobar que el campo "Test (%)" tiene el valor `20` y el campo "Semilla" tiene el valor `42`, y pulsar el botón "Separar datos".
+
+**Resultado esperado:**
+
+- Después del paso 5, aparece "Selección confirmada" con "Entrada: total_rooms, households" y "Salida: population".
+- Después del paso 6, aparece el mensaje "División realizada correctamente." y debajo "Entrenamiento: 16512 filas" y "Test: 4128 filas".
+- En la sección "4. Preprocesar: valores inexistentes" aparece el mensaje "No se han detectado valores inexistentes en el conjunto de entrenamiento ni de test. Puede continuar sin preprocesar."
+- El botón "Crear modelo" está disponible.
 
 ## CP-PREP
 
@@ -675,6 +1345,158 @@ Revisar el gráfico integrado en la ventana (verificando que muestra los puntos 
 Consultar el bloque de la fórmula del modelo (formato: "<salida> = <coef_1> * <entrada_1> + <término_independiente>") y el panel de métricas ($R^2$ y ECM) para entrenamiento y test.
 
 Resultado esperado: Se muestra un mensaje de éxito indicando que el modelo se ha creado. El gráfico muestra la recta de ajuste junto con los puntos reales de entrenamiento y test diferenciados. La fórmula y las métricas se muestran correctamente diferenciadas por conjunto.
+
+## CP-GUARDAR
+
+### CP-GUARDAR-01. Guardar un modelo con descripción
+
+**Historia:** #21
+
+**Objetivo:** comprobar que un modelo creado se guarda en un archivo `.model.json` con su descripción, aunque no se escriba la extensión, y que la aplicación confirma dónde se ha guardado.
+
+**Precondiciones:** la aplicación está abierta y no hay ningún dataset cargado. En la carpeta `data/` del proyecto no existe ningún archivo `modelo_poblacion.model.json`.
+
+**Datos de prueba:** archivo `housing.csv` (ver sección "Datos de prueba"), situado en la carpeta `data/` del proyecto; columna de entrada `total_rooms`; columna de salida `population`; porcentaje de test `20`; semilla `42`; descripción `Modelo de prueba: población según habitaciones`; nombre del archivo `modelo_poblacion`.
+
+**Pasos:**
+
+1. Pulsar el botón "Seleccionar archivo".
+2. En el explorador de archivos, ir a la carpeta `data/` del proyecto, seleccionar `housing.csv` y pulsar "Abrir".
+3. En el selector "Columnas de entrada", marcar `total_rooms`.
+4. En el selector "Columna de salida", elegir `population`.
+5. Pulsar el botón "Confirmar selección".
+6. Comprobar que el campo "Test (%)" tiene el valor `20` y el campo "Semilla" tiene el valor `42`, y pulsar el botón "Separar datos".
+7. Pulsar el botón "Crear modelo".
+8. En el campo "Descripción (opcional)", escribir `Modelo de prueba: población según habitaciones`.
+9. Pulsar el botón "Guardar modelo".
+10. En la ventana "Guardar modelo", ir a la carpeta `data/` del proyecto, escribir el nombre `modelo_poblacion` (sin extensión) y pulsar "Guardar".
+11. Abrir la carpeta `data/` en el Explorador de archivos de Windows, hacer clic derecho sobre `modelo_poblacion.model.json` → "Abrir con" → "Bloc de notas".
+
+**Resultado esperado:**
+
+- Después del paso 7, la barra de estado muestra "Modelo: creado" y "Cambios sin guardar".
+- En el paso 9, no aparece ningún aviso sobre la descripción y se abre directamente la ventana "Guardar modelo".
+- Después del paso 10, aparece el mensaje "Modelo guardado en: …" con la ruta completa, terminada en `data\modelo_poblacion.model.json`.
+- Después del paso 10, la barra de estado muestra "Modelo: creado (modelo_poblacion.model.json)" y "Todo guardado".
+- En el paso 11, el archivo existe con la extensión `.model.json` añadida automáticamente, y contiene la descripción `Modelo de prueba: población según habitaciones` (con la tilde bien escrita), las columnas `total_rooms` y `population` y la fórmula `population = 0.4486 * total_rooms + 241.2803`.
+- El archivo no contiene las filas del dataset: solo la información del modelo.
+
+### CP-GUARDAR-02. Guardar un modelo sin descripción
+
+**Historia:** #21
+
+**Objetivo:** comprobar que, al guardar un modelo sin descripción (o con solo espacios), la aplicación avisa y pregunta si se quiere continuar; que con "No" no se guarda nada y con "Sí" el modelo se guarda.
+
+**Precondiciones:** la aplicación está abierta y no hay ningún dataset cargado. En la carpeta `data/` del proyecto no existe ningún archivo `modelo_sin_descripcion.model.json`.
+
+**Datos de prueba:** archivo `housing.csv` (ver sección "Datos de prueba"), situado en la carpeta `data/` del proyecto; columna de entrada `total_rooms`; columna de salida `population`; porcentaje de test `20`; semilla `42`; descripción vacía y descripción de tres espacios; nombre del archivo `modelo_sin_descripcion`.
+
+**Pasos:**
+
+1. Pulsar el botón "Seleccionar archivo".
+2. En el explorador de archivos, ir a la carpeta `data/` del proyecto, seleccionar `housing.csv` y pulsar "Abrir".
+3. En el selector "Columnas de entrada", marcar `total_rooms`.
+4. En el selector "Columna de salida", elegir `population`.
+5. Pulsar el botón "Confirmar selección".
+6. Comprobar que el campo "Test (%)" tiene el valor `20` y el campo "Semilla" tiene el valor `42`, y pulsar el botón "Separar datos".
+7. Pulsar el botón "Crear modelo".
+8. Sin escribir nada en el campo "Descripción (opcional)", pulsar el botón "Guardar modelo".
+9. En la ventana de aviso, pulsar "No".
+10. Hacer clic en el campo "Descripción (opcional)", pulsar tres veces la barra espaciadora y pulsar el botón "Guardar modelo".
+11. En la ventana de aviso, pulsar "No".
+12. Borrar los tres espacios del campo "Descripción (opcional)", para que quede vacío, y pulsar el botón "Guardar modelo".
+13. En la ventana de aviso, pulsar "Sí".
+14. En la ventana "Guardar modelo", ir a la carpeta `data/` del proyecto, escribir el nombre `modelo_sin_descripcion` y pulsar "Guardar".
+
+**Resultado esperado:**
+
+- En los pasos 8, 10 y 12, antes de abrirse la ventana para guardar, aparece una ventana de aviso con el título "Advertencia: Descripción vacía", el texto "El modelo no tiene descripción. ¿Quieres continuar sin descripción?" y los botones "Sí" y "No".
+- Después de los pasos 9 y 11, la ventana de aviso se cierra, no se abre la ventana "Guardar modelo", no aparece ningún mensaje y la barra de estado sigue mostrando "Cambios sin guardar".
+- Después del paso 13, se abre la ventana "Guardar modelo".
+- Después del paso 14, aparece el mensaje "Modelo guardado en: …" con la ruta completa, terminada en `data\modelo_sin_descripcion.model.json`, y la barra de estado muestra "Modelo: creado (modelo_sin_descripcion.model.json)" y "Todo guardado".
+- En la carpeta `data/` existe el archivo `modelo_sin_descripcion.model.json`.
+
+
+### CP-GUARDAR-03. Guardar sobre un archivo que ya existe
+
+**Historia:** #21
+
+**Objetivo:** comprobar que, al guardar con el nombre de un archivo que ya existe, la aplicación pide confirmación antes de sobrescribirlo; que con "No" el archivo no cambia y con "Sí" se sustituye por el modelo actual.
+
+**Precondiciones:** la aplicación está abierta y no hay ningún dataset cargado. En la carpeta `data/` del proyecto no existe ningún archivo `modelo_sobrescribir.model.json`.
+
+**Datos de prueba:** archivo `housing.csv` (ver sección "Datos de prueba"), situado en la carpeta `data/` del proyecto; columna de entrada `total_rooms`; columna de salida `population`; porcentaje de test `20`; semilla `42`; descripciones `Versión 1` y `Versión 2`; nombre del archivo `modelo_sobrescribir`.
+
+**Pasos:**
+
+1. Pulsar el botón "Seleccionar archivo".
+2. En el explorador de archivos, ir a la carpeta `data/` del proyecto, seleccionar `housing.csv` y pulsar "Abrir".
+3. En el selector "Columnas de entrada", marcar `total_rooms`.
+4. En el selector "Columna de salida", elegir `population`.
+5. Pulsar el botón "Confirmar selección".
+6. Comprobar que el campo "Test (%)" tiene el valor `20` y el campo "Semilla" tiene el valor `42`, y pulsar el botón "Separar datos".
+7. Pulsar el botón "Crear modelo".
+8. En el campo "Descripción (opcional)", escribir `Versión 1`.
+9. Pulsar el botón "Guardar modelo", ir a la carpeta `data/` del proyecto, escribir el nombre `modelo_sobrescribir` y pulsar "Guardar".
+10. En el campo "Descripción (opcional)", borrar el texto y escribir `Versión 2`.
+11. Pulsar el botón "Guardar modelo" y, en la ventana "Guardar modelo", pulsar "Guardar" sin cambiar la carpeta ni el nombre.
+12. En la ventana "Sobrescribir archivo", pulsar "No".
+13. Abrir `data/modelo_sobrescribir.model.json` con el Bloc de notas (clic derecho → "Abrir con" → "Bloc de notas"), mirar la descripción y cerrar el Bloc de notas.
+14. Pulsar el botón "Guardar modelo" y, en la ventana "Guardar modelo", pulsar "Guardar" sin cambiar la carpeta ni el nombre.
+15. En la ventana "Sobrescribir archivo", pulsar "Sí".
+16. Abrir otra vez `data/modelo_sobrescribir.model.json` con el Bloc de notas y mirar la descripción.
+
+**Resultado esperado:**
+
+- Después del paso 9, aparece el mensaje "Modelo guardado en: …" y la barra de estado muestra "Todo guardado".
+- Después del paso 10, la barra de estado muestra "Cambios sin guardar".
+- En los pasos 11 y 14, la ventana "Guardar modelo" se abre ya en la carpeta `data/` con el nombre `modelo_sobrescribir.model.json` escrito.
+- En los pasos 11 y 14, aparece una sola ventana de confirmación, con el título "Sobrescribir archivo", el texto "El archivo ya existe:", la ruta terminada en `modelo_sobrescribir.model.json`, la pregunta "¿Quieres sobrescribirlo?" y los botones "Sí" y "No".
+- Después del paso 12, no aparece ningún mensaje y la barra de estado sigue mostrando "Cambios sin guardar".
+- En el paso 13, la descripción del archivo sigue siendo `Versión 1`.
+- Después del paso 15, aparece el mensaje "Modelo guardado en: …" con la ruta terminada en `data\modelo_sobrescribir.model.json`, y la barra de estado muestra "Todo guardado".
+- En el paso 16, la descripción del archivo es `Versión 2`.
+- En la carpeta `data/` hay un solo archivo `modelo_sobrescribir.model.json` (no se ha creado una copia con otro nombre).
+
+### CP-GUARDAR-04. Aviso de cambios sin guardar al cargar otro dataset o modelo
+
+**Historia:** #21
+
+**Objetivo:** comprobar que, si el modelo actual tiene cambios sin guardar, la aplicación avisa antes de cargar otro dataset u otro modelo; que con "No" se mantiene todo como estaba, con "Sí" se carga lo nuevo, y que sin cambios pendientes no aparece el aviso.
+
+**Precondiciones:** la aplicación está abierta y no hay ningún dataset cargado. En la carpeta `data/` del proyecto no existe ningún archivo `modelo_cambios.model.json`.
+
+**Datos de prueba:** archivos `housing.csv` y `housing.xlsx` (ver sección "Datos de prueba"), situados en la carpeta `data/` del proyecto; columna de entrada `total_rooms`; columna de salida `population`; porcentaje de test `20`; semilla `42`; descripciones `Original` y `Modificada`; nombre del archivo `modelo_cambios`.
+
+**Pasos:**
+
+1. Pulsar el botón "Seleccionar archivo".
+2. En el explorador de archivos, ir a la carpeta `data/` del proyecto, seleccionar `housing.csv` y pulsar "Abrir".
+3. En el selector "Columnas de entrada", marcar `total_rooms`.
+4. En el selector "Columna de salida", elegir `population`.
+5. Pulsar el botón "Confirmar selección".
+6. Comprobar que el campo "Test (%)" tiene el valor `20` y el campo "Semilla" tiene el valor `42`, y pulsar el botón "Separar datos".
+7. Pulsar el botón "Crear modelo".
+8. En el campo "Descripción (opcional)", escribir `Original`.
+9. Pulsar el botón "Guardar modelo", ir a la carpeta `data/` del proyecto, escribir el nombre `modelo_cambios` y pulsar "Guardar".
+10. En el campo "Descripción (opcional)", borrar el texto y escribir `Modificada`.
+11. Pulsar el botón "Seleccionar archivo", seleccionar `housing.xlsx` en la carpeta `data/` y pulsar "Abrir".
+12. En la ventana "Cambios sin guardar", pulsar "No".
+13. Pulsar el botón "Cargar modelo", seleccionar `modelo_cambios.model.json` en la carpeta `data/` y pulsar "Abrir".
+14. En la ventana "Cambios sin guardar", pulsar "No".
+15. Pulsar el botón "Cargar modelo", seleccionar `modelo_cambios.model.json` en la carpeta `data/` y pulsar "Abrir".
+16. En la ventana "Cambios sin guardar", pulsar "Sí".
+17. Pulsar el botón "Seleccionar archivo", seleccionar `housing.xlsx` en la carpeta `data/` y pulsar "Abrir".
+
+**Resultado esperado:**
+
+- Después del paso 9, la barra de estado muestra "Todo guardado", y después del paso 10 muestra "Cambios sin guardar".
+- En el paso 11, aparece una ventana con el título "Cambios sin guardar", el texto "Se descartarán los cambios sin guardar del modelo actual. ¿Quieres cargar el nuevo dataset?" y los botones "Sí" y "No".
+- Después del paso 12, no cambia nada: la barra de estado sigue mostrando "Archivo: housing.csv (20.640 filas)" y "Cambios sin guardar", y siguen visibles la fórmula `population = 0.4486 * total_rooms + 241.2803` y la descripción `Modificada`.
+- En los pasos 13 y 15, aparece una ventana con el título "Cambios sin guardar", el texto "Se descartarán los cambios sin guardar del modelo actual. ¿Quieres cargar el modelo seleccionado?" y los botones "Sí" y "No".
+- Después del paso 14, no cambia nada: siguen visibles el dataset `housing.csv`, el modelo creado y la descripción `Modificada`.
+- Después del paso 16, aparece "Modelo cargado correctamente." con la fórmula `population = 0.4486 * total_rooms + 241.2803` y la descripción `Original` (la modificación no guardada se ha descartado). La tabla de datos ya no se muestra, y la barra de estado muestra "Archivo: ninguno", "Modelo: cargado (modelo_cambios.model.json)" y "Todo guardado".
+- En el paso 17, no aparece la ventana "Cambios sin guardar", porque el modelo no tiene cambios pendientes. `housing.xlsx` se carga directamente: la barra de estado muestra "Archivo: housing.xlsx (20.640 filas)" y "Modelo: ninguno".
 
 ## CP-PRED
 
