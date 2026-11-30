@@ -1498,6 +1498,39 @@ Resultado esperado: Se muestra un mensaje de éxito indicando que el modelo se h
 - Después del paso 16, aparece "Modelo cargado correctamente." con la fórmula `population = 0.4486 * total_rooms + 241.2803` y la descripción `Original` (la modificación no guardada se ha descartado). La tabla de datos ya no se muestra, y la barra de estado muestra "Archivo: ninguno", "Modelo: cargado (modelo_cambios.model.json)" y "Todo guardado".
 - En el paso 17, no aparece la ventana "Cambios sin guardar", porque el modelo no tiene cambios pendientes. `housing.xlsx` se carga directamente: la barra de estado muestra "Archivo: housing.xlsx (20.640 filas)" y "Modelo: ninguno".
 
+### CP-GUARDAR-05. Modificar y guardar la descripción de un modelo cargado
+
+**Historia:** #33 y #24
+
+**Objetivo:** comprobar que se puede recuperar un modelo desde disco, modificar su descripción y guardar el cambio sin alterar la fórmula ni las métricas.
+
+**Precondiciones:** la aplicación está abierta y no hay ningún dataset ni modelo cargado. Existe `data/modelo.model.json`, según la sección "Datos de prueba".
+
+**Datos de prueba:** archivo `modelo.model.json` (ver sección "Datos de prueba"); nueva descripción: `Modelo recuperado y actualizado para la prueba funcional`.
+
+**Pasos:**
+
+1. Pulsar el botón "Cargar modelo".
+2. En el explorador de archivos, ir a la carpeta `data/` del proyecto, seleccionar `modelo.model.json` y pulsar "Abrir".
+3. Anotar la fórmula, las columnas, las métricas de entrenamiento y test, y la descripción que aparecen.
+4. En el campo "Descripción (opcional)", seleccionar el texto existente y escribir `Modelo recuperado y actualizado para la prueba funcional`.
+5. Comprobar que la barra de estado indica que hay cambios sin guardar.
+6. Pulsar el botón "Guardar modelo".
+7. En la ventana "Guardar modelo", mantener la carpeta y el nombre `modelo.model.json` y pulsar "Guardar".
+8. En la ventana "Sobrescribir archivo", pulsar "Sí".
+9. Comprobar el mensaje de guardado y que la barra de estado indica "Todo guardado".
+10. Pulsar el botón "Cargar modelo", seleccionar de nuevo `data/modelo.model.json` y pulsar "Abrir".
+11. Comparar la descripción, la fórmula, las columnas y las métricas con lo anotado en el paso 3.
+
+**Resultado esperado:**
+
+- Tras el paso 2, aparece "Modelo cargado correctamente." y se muestran sus columnas, fórmula, métricas y descripción; no aparecen los pasos de carga de datos, selección, separación o preprocesado.
+- Tras el paso 4, la descripción nueva aparece íntegra y la barra de estado indica "Cambios sin guardar".
+- Tras el paso 8, el archivo se sobrescribe y la aplicación confirma que se ha guardado; la barra de estado indica "Todo guardado".
+- Tras el paso 10, vuelve a aparecer "Modelo cargado correctamente." y la descripción es `Modelo recuperado y actualizado para la prueba funcional`.
+- La fórmula, las columnas de entrada y salida y las métricas de entrenamiento y test siguen siendo idénticas a las anotadas en el paso 3.
+- La sección "6. Predecir" continúa disponible con un campo por cada columna de entrada del modelo.
+
 ## CP-PRED
 
 ### CP-PRED-01. Habilitación automática de la sección de predicción al crear un modelo
