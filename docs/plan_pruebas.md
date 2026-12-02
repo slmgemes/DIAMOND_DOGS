@@ -1,3 +1,15 @@
+# Resumen de ejecución
+
+Resultados de la primera ejecución de pruebas:
+
+Casos de prueba ejecutados: 67
+
+Casos correctos (Éxito): 63 (94,03 %)
+
+Casos fallidos: 4 (5,97 %)
+
+Tras corregir las incidencias los 4 casos fallidos se volvieron a ejecutar y pasaron: 67 de 67 casos correctos (100 %).
+
 # Datos de prueba
 Los archivos de datos válidos utilizados en la ejecución de este plan de pruebas no se encuentran almacenados en el repositorio del proyecto. Para la correcta ejecución, quien realice las pruebas debe colocarlos previamente en la carpeta local data/ del proyecto. Los escenarios de error que requieran archivos vacíos o con formatos no válidos no necesitan ficheros previos, ya que los propios pasos de cada caso detallan cómo crearlos de forma local.
 
@@ -127,6 +139,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 - Al bajar hasta el final de la tabla, la última fila tiene `longitude` = -121.24, `median_house_value` = 89400 y `ocean_proximity` = INLAND.
 - Desaparece el mensaje "Sin datos. Selecciona un archivo para empezar." y aparece la sección "2. Seleccionar columnas".
 
+**Resultado real:** Caso de prueba exitoso (2026-11-30; Laura Martín Salvador)
+
 ### CP-IMPORTAR-02. Carga de un archivo Excel
 
 **Historia:** #10
@@ -151,6 +165,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 - La primera fila tiene `longitude` = -122.23, `median_house_value` = 452600 y `ocean_proximity` = NEAR BAY.
 - Al bajar hasta el final de la tabla, la última fila tiene `longitude` = -121.24, `median_house_value` = 89400 y `ocean_proximity` = INLAND.
 - Desaparece el mensaje "Sin datos. Selecciona un archivo para empezar." y aparece la sección "2. Seleccionar columnas".
+
+**Resultado real:** Caso de prueba exitoso (2026-11-30; Laura Martin Salvador)
 
 ### CP-IMPORTAR-03. Carga de una base de datos SQLite (.db)
 
@@ -177,6 +193,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 - La primera fila tiene `longitude` = -122.23, `median_house_value` = 452600 y `ocean_proximity` = NEAR BAY.
 - Al bajar hasta el final de la tabla, la última fila tiene `longitude` = -121.24, `median_house_value` = 89400 y `ocean_proximity` = INLAND.
 - Desaparece el mensaje "Sin datos. Selecciona un archivo para empezar." y aparece la sección "2. Seleccionar columnas".
+
+**Resultado real:** Caso de prueba exitoso (2026-11-30; Laura Martin Salvador)
 
 ### CP-IMPORTAR-04. Carga de una base de datos SQLite con extensión .sqlite
 
@@ -207,6 +225,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 - Al bajar hasta el final de la tabla, la última fila tiene `longitude` = -121.24, `median_house_value` = 89400 y `ocean_proximity` = INLAND.
 - Desaparece el mensaje "Sin datos. Selecciona un archivo para empezar." y aparece la sección "2. Seleccionar columnas".
 
+**Resultado real:** Caso de prueba exitoso (2026-11-30; Laura Martin Salvador)
+
 ### CP-IMPORTAR-05. Carga de un archivo Excel antiguo (.xls)
 
 **Historia:** #10
@@ -236,6 +256,16 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 - Al bajar hasta el final de la tabla, la última fila tiene `longitude` = -121.24, `median_house_value` = 89400 y `ocean_proximity` = INLAND.
 - Desaparece el mensaje "Sin datos. Selecciona un archivo para empezar." y aparece la sección "2. Seleccionar columnas".
 
+**Resultado real:** Caso de prueba fallido (2026-11-29; Laura Martin Salvador)
+
+**Descripción del error encontrado:** Al intentar importar un archivo en formato Excel antiguo (.xls), la ejecución fallaba con una excepción interna por falta de la dependencia opcional de lectura (xlrd).
+
+**Tarea de corrección en Taiga:**#153
+
+**Solución:** Se añadió la dependencia necesaria en la configuración del proyecto (xlrd).
+
+**Resultado real (2ª prueba):** Caso de prueba exitoso (2026-11-30; Laura Martin Salvador)
+
 ### CP-IMPORTAR-06. Las columnas numéricas se importan como números
 
 **Historia:** #10
@@ -258,6 +288,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 - Después del paso 3, la columna queda ordenada de menor a mayor: el primer valor es 0.4999.
 - Después del paso 4, la columna queda ordenada de mayor a menor: el primer valor es 15.0001.
 - (Si la columna se hubiera importado como texto, el primer valor del paso 4 sería 9.9071, porque los textos se ordenan carácter a carácter y "9" va después de "1".)
+
+**Resultado real:** Caso de prueba exitoso (2026-11-30; Laura Martin Salvador)
 
 ### CP-IMPORTAR-07. Carga de un archivo con espacios, tildes y ñ en la ruta
 
@@ -289,6 +321,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 - Al bajar hasta el final de la tabla, la última fila tiene `longitude` = -121.24, `median_house_value` = 89400 y `ocean_proximity` = INLAND.
 - Desaparece el mensaje "Sin datos. Selecciona un archivo para empezar." y aparece la sección "2. Seleccionar columnas".
 
+**Resultado real:** Caso de prueba exitoso (2026-11-30; Laura Martin Salvador)
+
 ### CP-IMPORTAR-08. Carga de un archivo vacío
 
 **Historia:** #10
@@ -314,6 +348,16 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 - Después del paso 6, aparece un mensaje de error que indica que el archivo no contiene datos (está vacío).
 - Después del paso 6, la tabla sigue mostrando "Sin datos. Selecciona un archivo para empezar." y no aparece la sección "2. Seleccionar columnas".
 - Después del paso 7, `housing.csv` se carga con normalidad: la barra de estado muestra "Archivo: housing.csv (20.640 filas)".
+
+**Resultado real:** Caso de prueba fallido (2026-11-29; Laura Martin Salvador)
+
+**Descripción del error encontrado:** El mensaje de error al cargar un archivo vacío (vacio.csv) mostraba un texto genérico fijo en lugar de reflejar el detalle exacto proporcionado por el importador (str(e)).
+
+**Tarea de corrección en Taiga:**#154
+
+**Solución:** Se actualizó el bloque de captura de errores en la interfaz para que lea y transmita directamente el mensaje exacto de la excepción del importador (por ejemplo, indicando que el archivo CSV está vacío) acompañado de su solución orientativa correspondiente.
+
+**Resultado real (2ª prueba):** Caso de prueba exitoso (2026-11-30; Laura Martin Salvador)
 
 ### CP-IMPORTAR-09. Carga de un archivo dañado
 
@@ -342,6 +386,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 - Después del paso 7, la tabla sigue mostrando "Sin datos. Selecciona un archivo para empezar." y no aparece la sección "2. Seleccionar columnas".
 - Después del paso 8, `housing.csv` se carga con normalidad: la barra de estado muestra "Archivo: housing.csv (20.640 filas)".
 
+**Resultado real:** Caso de prueba exitoso (2026-11-30; Laura Martin Salvador)
+
 ### CP-IMPORTAR-10. Carga de una base de datos SQLite con dos tablas
 
 **Historia:** #10
@@ -368,6 +414,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 - Después del paso 5, la tabla sigue mostrando "Sin datos. Selecciona un archivo para empezar." y no aparece la sección "2. Seleccionar columnas".
 - Después del paso 6, `housing.csv` se carga con normalidad: la barra de estado muestra "Archivo: housing.csv (20.640 filas)".
 
+**Resultado real:** Caso de prueba exitoso (2026-11-30; Laura Martin Salvador)
+
 ### CP-IMPORTAR-11. Carga de una base de datos SQLite sin tablas
 
 **Historia:** #10
@@ -393,6 +441,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 - Después del paso 5, aparece un mensaje de error que indica que la base de datos no contiene tablas.
 - Después del paso 5, la tabla sigue mostrando "Sin datos. Selecciona un archivo para empezar." y no aparece la sección "2. Seleccionar columnas".
 - Después del paso 6, `housing.csv` se carga con normalidad: la barra de estado muestra "Archivo: housing.csv (20.640 filas)".
+
+**Resultado real:** Caso de prueba exitoso (2026-11-30; Laura Martin Salvador)
 
 ### CP-IMPORTAR-12. Cancelar la selección de archivo
 
@@ -421,6 +471,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 - Al bajar hasta el final de la tabla, la última fila tiene `longitude` = -121.24, `median_house_value` = 89400 y `ocean_proximity` = INLAND.
 - La sección "2. Seleccionar columnas" sigue visible.
 
+**Resultado real:** Caso de prueba exitoso (2026-11-30; Laura Martin Salvador)
+
 ### CP-IMPORTAR-13. Cargar un segundo archivo cuando ya hay uno cargado
 
 **Historia:** #10
@@ -448,6 +500,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 - Después del paso 7, desaparece el mensaje "Selección confirmada", y los selectores "Columnas de entrada" y "Columna de salida" aparecen vacíos.
 - Después del paso 7, los campos y el botón de la sección "3. Separar datos" están ocultos.
 
+**Resultado real:** Caso de prueba exitoso (2026-11-30; Laura Martin Salvador)
+
 ## CP-SEL
 
 ## CP-SELECCIONAR
@@ -474,6 +528,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 - Ambos selectores muestran de manera automática todas las columnas disponibles en `housing.csv`.
 - El selector de entrada permite marcar uno o varios elementos y el de salida solo permite uno.
 
+**Resultado real:** Caso de prueba exitoso (2026-11-27; Salim Melouka)
+
 ### CP-SELECCIONAR-02. Actualización de los selectores al cargar un nuevo dataset
 
 **Historia:** #11
@@ -497,6 +553,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 
 - Las selecciones anteriores quedan completamente borradas y los selectores muestran exclusivamente las columnas correspondientes al nuevo archivo `housing.db`.
 
+**Resultado real:** Caso de prueba exitoso (2026-11-27; Salim Melouka)
+
 ### CP-SELECCIONAR-03. Selección válida de múltiples entradas y una salida
 
 **Historia:** #11
@@ -518,6 +576,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 **Resultado esperado:**
 
 - Aparece un mensaje de éxito en la interfaz indicando las columnas seleccionadas correctamente, y se habilitan los controles del siguiente paso (separación de datos).
+
+**Resultado real:** Caso de prueba exitoso (2026-11-27; Salim Melouka)
 
 ### CP-SELECCIONAR-04. Modificación libre de la selección previa antes de confirmar
 
@@ -541,6 +601,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 
 - La aplicación registra únicamente las opciones definitivas (`median_income`), sin guardar rastro de la selección descartada previa.
 
+**Resultado real:** Caso de prueba exitoso (2026-11-27; Salim Melouka)
+
 ### CP-SELECCIONAR-05. Conflicto por seleccionar la misma columna como entrada y salida
 
 **Historia:** #11
@@ -563,6 +625,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 
 - Al marcar como columna de salida una columna que ya se eligió como entrada, el programa simplemente borra esa selección de las columnas elegidas como entrada. En este caso, al confirmar la selección, quedará la columna `total_rooms` de entrada y `median_income` de salida.
 
+**Resultado real:** Caso de prueba exitoso (2026-11-27; Salim Melouka)
+
 ### CP-SELECCIONAR-06. Intento de confirmación con campos vacíos (Escenario de error)
 
 **Historia:** #11
@@ -584,6 +648,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 
 - La aplicación muestra un mensaje de error advirtiendo que falta por seleccionar las columnas obligatorias de entrada o salida, manteniendo bloqueados los pasos posteriores.
 
+**Resultado real:** Caso de prueba exitoso (2026-11-27; Salim Melouka)
+
 ### CP-SELECCIONAR-07. Selección de una columna no numérica como entrada o salida (Escenario de error)
 
 **Historia:** #11
@@ -604,6 +670,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 **Resultado esperado:**
 
 - La interfaz muestra un mensaje de error específico indicando que la columna seleccionada no es numérica y por tanto no se puede emplear en el modelo de regresión lineal.
+
+**Resultado real:** Caso de prueba exitoso (2026-11-27; Salim Melouka)
 
 ## CP-SEPARAR
 
@@ -633,6 +701,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 - En la sección "4. Preprocesar: valores inexistentes" aparece el mensaje "No se han detectado valores inexistentes en el conjunto de entrenamiento ni de test. Puede continuar sin preprocesar."
 - El botón "Crear modelo" está disponible.
 
+**Resultado real:** Caso de prueba exitoso (2026-11-30; Ander Cotelo Castro)
+
 ### CP-SEPARAR-02. El porcentaje de entrenamiento se calcula automáticamente
 
 **Historia:** #41
@@ -659,6 +729,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 - Después del paso 6, el campo "Entrenamiento (%)" muestra `70` sin haberlo escrito.
 - En el paso 7, el campo "Entrenamiento (%)" no permite escribir.
 - Después del paso 8, aparece el mensaje "División realizada correctamente." y debajo "Entrenamiento: 14448 filas" y "Test: 6192 filas".
+
+**Resultado real:** Caso de prueba exitoso (2026-11-30; Ander Cotelo Castro)
 
 ### CP-SEPARAR-03. Separación con los porcentajes límite válidos (1 y 99)
 
@@ -692,6 +764,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 
 (Con el 99 % el test tiene 20434 filas porque el número de filas de test se redondea hacia arriba: 20640 × 0,99 = 20433,6.)
 
+**Resultado real:** Caso de prueba exitoso (2026-11-30; Ander Cotelo Castro)
+
 ### CP-SEPARAR-04. Separación con porcentajes de test no válidos (0, 100 y vacío)
 
 **Historia:** #41
@@ -721,6 +795,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 - Después de los pasos 7, 9 y 11, aparece un mensaje de error que indica que el porcentaje de test debe ser un número entre 1 y 99.
 - En ninguno de esos pasos aparece el mensaje "División realizada correctamente." ni el número de filas de los conjuntos.
 - La sección "4. Preprocesar: valores inexistentes" no se muestra y el botón "Crear modelo" no está disponible.
+
+**Resultado real:** Caso de prueba exitoso (2026-11-30; Ander Cotelo Castro)
 
 ### CP-SEPARAR-05. Separación con una semilla no válida
 
@@ -755,6 +831,16 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 - En ninguno de esos pasos aparece el mensaje "División realizada correctamente." ni el número de filas de los conjuntos.
 - La sección "4. Preprocesar: valores inexistentes" no se muestra y el botón "Crear modelo" no está disponible.
 
+**Resultado real:** Caso de prueba fallido (2026-11-29; Ander Cotelo Castro)
+
+**Descripción del error encontrado:** Al introducir un valor inválido o negativo en el campo Semilla de la separación, la interfaz mostraba erróneamente un mensaje relativo al porcentaje de test en lugar del error de la semilla.
+
+**Tarea de corrección en Taiga:**#155
+
+**Solución:** Se modificó la validación lógica en "separacion_datos.py" para comprobar específicamente si la semilla es nula, vacía o negativa, y se actualizó el manejador de errores en la interfaz para diferenciar los mensajes, mostrando la solución precisa para la semilla en lugar de confundirla con el porcentaje.
+
+**Resultado real (2ª prueba):** Caso de prueba exitoso (2026-11-30; Ander Cotelo Castro)
+
 ### CP-SEPARAR-06. La misma semilla produce siempre la misma separación
 
 **Historia:** #41
@@ -786,6 +872,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 - Después de los pasos 8 y 10, la fórmula es la misma: `population = 0.4486 * total_rooms + 241.2803`.
 - Después del paso 13, la fórmula es distinta: `population = 0.4491 * total_rooms + 244.8243`.
 - En los pasos 7, 9 y 12 el número de filas es el mismo ("Entrenamiento: 16512 filas" y "Test: 4128 filas"), porque solo cambian las filas que van a cada conjunto, no cuántas.
+
+**Resultado real:** Caso de prueba exitoso (2026-11-30; Ander Cotelo Castro)
 
 ### CP-SEPARAR-07. Separación de un dataset con menos de 5 filas
 
@@ -822,6 +910,16 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 - Después del paso 9, aparece un mensaje de error que indica que el dataset tiene 4 filas y se necesitan al menos 5 para separarlo.
 - El mensaje no menciona el porcentaje de test, porque el porcentaje es correcto.
 - No aparece el mensaje "División realizada correctamente." y el botón "Crear modelo" no está disponible.
+
+**Resultado real:** Caso de prueba fallido (2026-11-29; Ander Cotelo Castro)
+
+**Descripción del error encontrado:** Al intentar separar un dataset con menos de 5 filas de datos (por ejemplo, 4 filas), la aplicación intentaba realizar la división sin mostrar ningún mensaje de error ni control en la interfaz.
+
+**Tarea de corrección en Taiga:**#156
+
+**Solución:** Se añadió la validación estricta del tamaño mínimo de filas (al menos 5) en la lógica de separación y se configuró su correspondiente bloque de captura en la interfaz para mostrar de forma limpia y clara al usuario que el dataset es demasiado pequeño y su solución asociada.
+
+**Resultado real (2ª prueba):** Caso de prueba exitoso (2026-11-30; Ander Cotelo Castro)
 
 ### CP-SEPARAR-08. Separación que dejaría vacío uno de los conjuntos
 
@@ -862,6 +960,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 - El mensaje del paso 11 no dice que el porcentaje esté fuera de rango, porque 99 es un porcentaje válido.
 - Después del paso 11 no aparece "División realizada correctamente." ni el número de filas de los conjuntos.
 
+**Resultado real:** Caso de prueba exitoso (2026-11-30; Ander Cotelo Castro)
+
 ### CP-SEPARAR-09. Orden del flujo: la separación depende de la selección y la sustituye todo lo posterior
 
 **Historia:** #41
@@ -893,6 +993,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 - Después del paso 9, desaparecen la fórmula, la tabla de métricas y el gráfico del paso 8; vuelve a aparecer "División realizada correctamente." y el botón "Crear modelo" está disponible para crear un modelo nuevo.
 - Después del paso 10, desaparece el resultado de la separación ("División realizada correctamente." y el número de filas) y el botón "Crear modelo" no está disponible hasta pulsar de nuevo "Separar datos".
 
+**Resultado real:** Caso de prueba exitoso (2026-11-30; Ander Cotelo Castro)
+
 ### CP-SEPARAR-10. Separación con varias columnas de entrada
 
 **Historia:** #41
@@ -918,6 +1020,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 - Después del paso 6, aparece el mensaje "División realizada correctamente." y debajo "Entrenamiento: 16512 filas" y "Test: 4128 filas".
 - En la sección "4. Preprocesar: valores inexistentes" aparece el mensaje "No se han detectado valores inexistentes en el conjunto de entrenamiento ni de test. Puede continuar sin preprocesar."
 - El botón "Crear modelo" está disponible.
+
+**Resultado real:** Caso de prueba exitoso (2026-11-30; Ander Cotelo Castro)
 
 ## CP-PREPROCESAR
 
@@ -945,6 +1049,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 
 - La interfaz informa del número exacto de valores inexistentes detectados en `total_bedrooms` desglosado por conjunto (entrenamiento y test). El botón "Crear modelo" permanece deshabilitado mientras no se traten los nulos.
 
+**Resultado real:** Caso de prueba exitoso (2026-11-29; Salim Melouka)
+
 ### CP-PREPROCESAR-02. Detección automática cuando no existen valores inexistentes
 
 **Historia:** #26
@@ -969,6 +1075,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 
 - La interfaz muestra un mensaje indicando que no existen valores inexistentes en las columnas seleccionadas y el botón "Crear modelo" se habilita directamente sin exigir preprocesado.
 
+**Resultado real:** Caso de prueba exitoso (2026-11-29; Salim Melouka)
+
 ### CP-PREPROCESAR-03. Tratamiento de valores inexistentes mediante eliminación de filas
 
 **Historia:** #26
@@ -991,6 +1099,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 **Resultado esperado:**
 
 - Se muestra un mensaje de éxito indicando el número de filas eliminadas en el conjunto de entrenamiento y en el de test. Los valores inexistentes pasan a 0, el botón "Crear modelo" se habilita y el archivo original `housing.db` en `data/` conserva intactas sus 20.640 filas.
+
+**Resultado real:** Caso de prueba exitoso (2026-11-29; Salim Melouka)
 
 ### CP-PREPROCESAR-04. Tratamiento de valores inexistentes rellenando con la media
 
@@ -1015,6 +1125,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 
 - Aparece un mensaje de éxito detallando cuántos valores fueron rellenados en entrenamiento y cuántos en test. El contador de nulos pasa a 0 en ambos conjuntos y el botón "Crear modelo" queda habilitado.
 
+**Resultado real:** Caso de prueba exitoso (2026-11-29; Salim Melouka)
+
 ### CP-PREPROCESAR-05. Tratamiento de valores inexistentes rellenando con la mediana
 
 **Historia:** #26
@@ -1037,6 +1149,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 **Resultado esperado:**
 
 - La interfaz muestra un mensaje de éxito indicando el total de valores rellenados en entrenamiento y en test, sin modificar el número total de filas de ninguno de los conjuntos, y habilita el botón "Crear modelo".
+
+**Resultado real:** Caso de prueba exitoso (2026-11-29; Salim Melouka)
 
 ### CP-PREPROCESAR-06. Tratamiento de valores inexistentes rellenando con un valor constante
 
@@ -1062,6 +1176,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 
 - El campo de valor constante se habilita únicamente al seleccionar su opción. Tras aplicar, se muestra un mensaje de éxito indicando los valores rellenados en ambos conjuntos y se habilita "Crear modelo".
 
+**Resultado real:** Caso de prueba exitoso (2026-11-29; Salim Melouka)
+
 ### CP-PREPROCESAR-07. Reinicio del preprocesado al repetir la separación o cambiar columnas
 
 **Historia:** #26
@@ -1084,6 +1200,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 **Resultado esperado:**
 
 - Al repetir la separación, se vuelven a detectar los valores inexistentes de la nueva partición y el botón "Crear modelo" vuelve a deshabilitarse hasta que se aplique nuevamente el preprocesado.
+
+**Resultado real:** Caso de prueba exitoso (2026-11-29; Salim Melouka)
 
 ### CP-PREPROCESAR-08. Valor constante no numérico o vacío (Escenario de error)
 
@@ -1109,6 +1227,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 
 - En el paso de dejar vacío el campo de valor constante se muestra un mensaje de error indicando que el valor constante debe ser numérico, sin aplicar cambios y manteniendo "Crear modelo" deshabilitado. Al intentar escribir un valor no válido (en este caso `abc`), el campo no lo permite. Luego, tras corregir el valor a 100, el preprocesado se aplica con éxito.
 
+**Resultado real:** Caso de prueba exitoso (2026-11-29; Salim Melouka)
+
 ### CP-PREPROCESAR-09. Eliminación de filas que dejaría vacío un conjunto (Escenario de error)
 
 **Historia:** #26
@@ -1130,6 +1250,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 **Resultado esperado:**
 
 - La interfaz muestra un mensaje de advertencia/error indicando que eliminar las filas dejaría vacío el conjunto de entrenamiento o de test. No se aplica el cambio, la aplicación sigue operativa y permite elegir otra estrategia (como rellenar con un valor constante).
+
+**Resultado real:** Caso de prueba exitoso (2026-11-29; Salim Melouka)
 
 ### CP-PREPROCESAR-10. Cambio de estrategia de preprocesado tras haber aplicado una previamente
 
@@ -1153,6 +1275,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 **Resultado esperado:**
 
 - El sistema aplica la nueva estrategia sobre el conjunto separado original (recuperando las filas que habían sido descartadas en el paso 4), muestra el nuevo mensaje de éxito indicando los valores rellenados con la media y mantiene habilitado el botón "Crear modelo".
+
+**Resultado real:** Caso de prueba exitoso (2026-11-29; Salim Melouka)
 
 ## CP-MODELO
 
@@ -1179,6 +1303,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 
 - El botón "Crear modelo" aparece inicialmente deshabilitado. Se habilita únicamente cuando las columnas están confirmadas, los datos separados y el preprocesado de nulos completado.
 
+**Resultado real:** Caso de prueba exitoso (2026-11-27; Laura Martin Salvador)
+
 ### CP-MODELO-02. Creación exitosa de un modelo de regresión múltiple y visualización de resultados
 
 **Historia:** #16
@@ -1204,6 +1330,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 **Resultado esperado:**
 
 - Se muestra un mensaje de éxito indicando que el modelo se ha creado. El gráfico muestra los conjuntos diferenciados con su leyenda y ejes etiquetados como "Valor real" y "Valor predicho". La fórmula se muestra en el formato correcto con los nombres de las columnas y coeficientes redondeados, y se despliegan claramente las métricas $R^2$ y ECM diferenciadas por conjunto.
+
+**Resultado real:** Caso de prueba exitoso (2026-11-27; Laura Martin Salvador)
 
 ### CP-MODELO-03. Actualización de resultados al crear un nuevo modelo
 
@@ -1232,6 +1360,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 
 - La interfaz actualiza de forma inmediata el gráfico de ajuste, la fórmula matemática y las métricas ($R^2$ y ECM), reflejando los resultados del nuevo modelo generado y descartando el anterior.
 
+**Resultado real:** Caso de prueba exitoso (2026-11-27; Laura Martin Salvador)
+
 ### CP-MODELO-04. Formato correcto de la fórmula con coeficientes negativos
 
 **Historia:** #16
@@ -1255,6 +1385,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 **Resultado esperado:**
 
 - La fórmula muestra los coeficientes negativos precedidos directamente del signo menos (ej. `"- <coef_n> * <entrada_n>"`), evitando por completo dobles signos como `"+ -"`.
+
+**Resultado real:** Caso de prueba exitoso (2026-11-27; Laura Martin Salvador)
 
 ### CP-MODELO-05. Creación exitosa de un modelo de regresión simple y visualización de resultados
 
@@ -1281,6 +1413,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 **Resultado esperado:**
 
 - Se muestra un mensaje de éxito indicando que el modelo se ha creado. El gráfico muestra la recta de ajuste junto con los puntos reales de entrenamiento y test diferenciados. La fórmula y las métricas se muestran correctamente diferenciadas por conjunto.
+
+**Resultado real:** Caso de prueba exitoso (2026-11-27; Laura Martin Salvador)
 
 ## CP-GUARDAR
 
@@ -1317,6 +1451,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 - En el paso 11, el archivo existe con la extensión `.model.json` añadida automáticamente, y contiene la descripción `Modelo de prueba: población según habitaciones` (con la tilde bien escrita), las columnas `total_rooms` y `population` y la fórmula `population = 0.4486 * total_rooms + 241.2803`.
 - El archivo no contiene las filas del dataset: solo la información del modelo.
 
+**Resultado real:** Caso de prueba exitoso (2026-11-30; Ander Cotelo Castro)
+
 ### CP-GUARDAR-02. Guardar un modelo sin descripción
 
 **Historia:** #21
@@ -1352,6 +1488,7 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 - Después del paso 14, aparece el mensaje "Modelo guardado en: …" con la ruta completa, terminada en `data\modelo_sin_descripcion.model.json`, y la barra de estado muestra "Modelo: creado (modelo_sin_descripcion.model.json)" y "Todo guardado".
 - En la carpeta `data/` existe el archivo `modelo_sin_descripcion.model.json`.
 
+**Resultado real:** Caso de prueba exitoso (2026-11-30; Ander Cotelo Castro)
 
 ### CP-GUARDAR-03. Guardar sobre un archivo que ya existe
 
@@ -1394,6 +1531,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 - En el paso 16, la descripción del archivo es `Versión 2`.
 - En la carpeta `data/` hay un solo archivo `modelo_sobrescribir.model.json` (no se ha creado una copia con otro nombre).
 
+**Resultado real:** Caso de prueba exitoso (2026-11-30; Ander Cotelo Castro)
+
 ### CP-GUARDAR-04. Aviso de cambios sin guardar al cargar otro dataset o modelo
 
 **Historia:** #21
@@ -1433,6 +1572,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 - Después del paso 14, no cambia nada: siguen visibles el dataset `housing.csv`, el modelo creado y la descripción `Modificada`.
 - Después del paso 16, aparece "Modelo cargado correctamente." con la fórmula `population = 0.4486 * total_rooms + 241.2803` y la descripción `Original` (la modificación no guardada se ha descartado). La tabla de datos ya no se muestra, y la barra de estado muestra "Archivo: ninguno", "Modelo: cargado (modelo_cambios.model.json)" y "Todo guardado".
 - En el paso 17, no aparece la ventana "Cambios sin guardar", porque el modelo no tiene cambios pendientes. `housing.xlsx` se carga directamente: la barra de estado muestra "Archivo: housing.xlsx (20.640 filas)" y "Modelo: ninguno".
+
+**Resultado real:** Caso de prueba exitoso (2026-11-30; Ander Cotelo Castro)
 
 ## CP-CARGAR-MODELO
 
@@ -1476,6 +1617,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 - Después del paso 16, aparece "Modelo cargado correctamente." con la fórmula `population = 0.4486 * total_rooms + 241.2803` y la descripción `Original` (la modificación no guardada se ha descartado). La tabla de datos ya no se muestra, y la barra de estado muestra "Archivo: ninguno", "Modelo: cargado (modelo_cambios.model.json)" y "Todo guardado".
 - En el paso 17, no aparece la ventana "Cambios sin guardar", porque el modelo no tiene cambios pendientes. `housing.xlsx` se carga directamente: la barra de estado muestra "Archivo: housing.xlsx (20.640 filas)" y "Modelo: ninguno".
 
+**Resultado real:** Caso de prueba exitoso (2026-11-30; Laura Martin Salvador)
+
 ### CP-CARGAR-MODELO-02. Carga directa de un modelo existente omitiendo pasos intermedios
 
 **Historia:** #24 y #37
@@ -1496,6 +1639,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 **Resultado esperado:**
 
 - La barra de flujo superior marca automáticamente como disponible la fase de predicción (y visualización del modelo), saltándose los pasos intermedios de entrenamiento o preprocesado, y habilitando de inmediato los campos de entrada para predecir.
+
+**Resultado real:** Caso de prueba exitoso (2026-11-30; Laura Martin Salvador)
 
 ### CP-CARGAR-MODELO-03. Sobrescritura de estado al cargar un modelo cuando ya existe un modelo creado
 
@@ -1525,6 +1670,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 
 - El modelo anterior queda completamente descartado. La barra de flujo se actualiza reflejando el nuevo modelo cargado, y los campos de entrada de la predicción se regeneran de forma dinámica adaptándose a las variables del archivo recién importado.- La sección "6. Predecir" continúa disponible con un campo por cada columna de entrada del modelo.
 
+**Resultado real:** Caso de prueba exitoso (2026-11-30; Laura Martin Salvador)
+
 ## CP-PREDECIR
 
 ### CP-PREDECIR-01. Habilitación automática de la sección de predicción al crear un modelo
@@ -1552,6 +1699,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 
 - La sección de predicción aparece inicialmente deshabilitada u oculta. Tan pronto como se crea un modelo, la sección se habilita automáticamente.
 
+**Resultado real:** Caso de prueba exitoso (2026-11-30; Ander Cotelo Castro)
+
 ### CP-PREDECIR-02. Habilitación automática de la sección de predicción al cargar un modelo
 
 **Historia:** #22
@@ -1572,6 +1721,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 **Resultado esperado:**
 
 - La sección de predicción aparece inicialmente deshabilitada u oculta. Tan pronto como se carga un modelo, la sección se habilita automáticamente.
+
+**Resultado real:** Caso de prueba exitoso (2026-11-30; Ander Cotelo Castro)
 
 ### CP-PREDECIR-03. Generación dinámica de campos según las variables del modelo
 
@@ -1601,6 +1752,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 
 - Se generan tantos campos como variables de entrada tenga el modelo activo, etiquetados claramente con el nombre de cada columna. Al cambiar de modelo, los campos se regeneran adaptándose a las nuevas variables y se borra cualquier resultado de predicción previo.
 
+**Resultado real:** Caso de prueba exitoso (2026-11-30; Ander Cotelo Castro)
+
 ### CP-PREDECIR-04. Realización exitosa de una predicción con soporte de punto y coma decimal
 
 **Historia:** #22
@@ -1628,6 +1781,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 
 - La aplicación calcula el resultado con éxito en ambos casos (punto y coma), mostrando la salida en el formato `<salida> = <valor_predicho>`, redondeada con el mismo número de decimales que la fórmula del modelo.
 
+**Resultado real:** Caso de prueba exitoso (2026-11-30; Ander Cotelo Castro)
+
 ### CP-PREDECIR-05. Manejo de errores por campos vacíos (Escenario de error)
 
 **Historia:** #22
@@ -1653,6 +1808,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 **Resultado esperado:**
 
 - La interfaz muestra un mensaje de error indicando claramente qué variables o campos faltan por rellenar, sin bloquear la aplicación.
+
+**Resultado real:** Caso de prueba exitoso (2026-11-30; Ander Cotelo Castro)
 
 ### CP-PREDECIR-06. Manejo de errores por valores no numéricos (Escenario de error)
 
@@ -1680,6 +1837,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 
 - La interfaz avisa de la presencia de valores no numéricos en el campo para realizar predicciones. La aplicación sigue operativa permitiendo corregir el dato y reintentar la acción.
 
+**Resultado real:** Caso de prueba exitoso (2026-11-30; Ander Cotelo Castro)
+
 ## CP-INTERFAZ
 
 ### CP-INTERFAZ-01. Indicación inicial de arranque y barra de estado del sistema
@@ -1703,6 +1862,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 **Resultado esperado:**
 
 - Al iniciar, se muestra una indicación clara de cómo empezar (cargar un dataset o un modelo guardado). La barra de estado refleja dinámicamente el archivo cargado, la existencia del modelo y la advertencia de cambios sin guardar.
+
+**Resultado real:** Caso de prueba exitoso (2026-11-29; Salim Melouka)
 
 ### CP-INTERFAZ-02. Consistencia y claridad de los mensajes de error y ausencia de trazas técnicas
 
@@ -1730,6 +1891,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 
 - El mensaje de error aparece en la misma ubicación y con el mismo formato visual que otros avisos de la app. El texto indica claramente qué ha fallado y cómo solucionarlo, sin mostrar código, trazas de excepciones de Python ni jerga técnica de librerías.
 
+**Resultado real:** Caso de prueba exitoso (2026-11-29; Salim Melouka)
+
 ### CP-INTERFAZ-03. Indicador de progreso y respuesta de la ventana durante operaciones largas
 
 **Historia:** #37
@@ -1751,6 +1914,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 **Resultado esperado:**
 
 - Aparece un indicador visual claro de que la operación está en curso. La ventana no se bloquea ni muestra el estado de "no responde" en el sistema operativo, permitiendo moverla, y los botones que podrían iniciar operaciones incompatibles permanecen deshabilitados hasta que finaliza la carga.
+
+**Resultado real:** Caso de prueba exitoso (2026-11-29; Salim Melouka)
 
 ### CP-INTERFAZ-04. Visualización fluida y navegación en tablas grandes (más de 20.000 filas)
 
@@ -1774,6 +1939,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 
 - La tabla se muestra correctamente. El desplazamiento es fluido, no se producen bloqueos ("congelamientos") en la interfaz y el usuario puede acceder y visualizar de forma completa todas las filas del dataset de 20.640 registros aplicando la técnica documentada en el proyecto.
 
+**Resultado real:** Caso de prueba exitoso (2026-11-29; Salim Melouka)
+
 ### CP-INTERFAZ-05. Adaptabilidad de la distribución de la ventana y compatibilidad con resolución 1366x768
 
 **Historia:** #37
@@ -1793,6 +1960,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 **Resultado esperado:**
 
 - Todos los elementos de la interfaz son completamente visibles y utilizables en la resolución de 1366x768 píxeles, sin que queden textos cortados, campos inaccesibles o botones superpuestos. Al redimensionar, los componentes se reorganizan de manera fluida.
+
+**Resultado real:** Caso de prueba exitoso (2026-11-29; Salim Melouka)
 
 ## CP-FLUJO
 
@@ -1820,6 +1989,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 
 - La barra de flujo superior marca visualmente como completado o activo cada paso a medida que se avanza. Ningún paso posterior está interactivo ni accesible hasta que se concluye y valida el paso inmediatamente anterior.
 
+**Resultado real:** Caso de prueba exitoso (2026-11-28; Salim Melouka)
+
 ### CP-FLUJO-02. Navegación hacia atrás y revalidación de pasos dependientes
 
 **Historia:** #37
@@ -1846,6 +2017,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 
 - Al cambiar la selección, los bloques dependientes (separación, modelo entrenado y predicciones anteriores) se reinician o se desactivan visualmente en la barra de flujo, exigiendo volver a realizar la separación y el preprocesado para garantizar la coherencia de los datos.
 
+**Resultado real:** Caso de prueba exitoso (2026-11-28; Salim Melouka)
+
 ### CP-FLUJO-03. Carga directa de un modelo existente omitiendo pasos intermedios
 
 **Historia:** #24 y #37
@@ -1866,6 +2039,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 **Resultado esperado:**
 
 - La barra de flujo superior marca automáticamente como disponible la fase de predicción (y visualización del modelo), saltándose los pasos intermedios de entrenamiento o preprocesado, y habilitando de inmediato los campos de entrada para predecir.
+
+**Resultado real:** Caso de prueba exitoso (2026-11-28; Salim Melouka)
 
 ### CP-FLUJO-04. Sobrescritura de estado al cargar un modelo cuando ya existe un modelo creado
 
@@ -1894,3 +2069,5 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 **Resultado esperado:**
 
 - El modelo anterior queda completamente descartado. La barra de flujo se actualiza reflejando el nuevo modelo cargado, y los campos de entrada de la predicción se regeneran de forma dinámica adaptándose a las variables del archivo recién importado.
+
+**Resultado real:** Caso de prueba exitoso (2026-11-28; Salim Melouka)
