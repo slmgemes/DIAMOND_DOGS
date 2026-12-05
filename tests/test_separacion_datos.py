@@ -20,6 +20,28 @@ def test_tamanos_segun_porcentaje():
     assert len(x_test) == 2
     assert len(y_test) == 2
 
+def test_porcentajes_limite_validos():
+    """Los porcentajes límite 1% y 99% funcionan si hay filas suficientes."""
+    df = pd.DataFrame({"edad": range(100), "precio": range(100)})
+
+    x_tr_1, x_te_1, _, _ = separar_datos(df, ["edad"], "precio", 1)
+    assert len(x_te_1) == 1
+    assert len(x_tr_1) == 99
+
+    x_tr_99, x_te_99, _, _ = separar_datos(df, ["edad"], "precio", 99)
+    assert len(x_te_99) == 99
+    assert len(x_tr_99) == 1
+
+def test_exactamente_5_filas_es_valido():
+    """Un dataset con exactamente 5 filas (límite mínimo) se separa correctamente."""
+    df = pd.DataFrame({"edad": range(5), "precio": range(5)})
+
+    x_train, x_test, y_train, y_test = separar_datos(df, ["edad"], "precio", 20)
+
+    assert len(x_train) == 4
+    assert len(x_test) == 1
+    assert len(y_train) == 4
+    assert len(y_test) == 1
 
 def test_ninguna_fila_en_los_dos_conjuntos():
     """Ninguna fila aparece a la vez en entrenamiento y en test."""
@@ -52,7 +74,13 @@ def test_misma_semilla_misma_separacion():
     assert y_train_1.equals(y_train_2)
     assert y_test_1.equals(y_test_2)
 
+def test_semilla_cero_es_valida():
+    """La semilla 0 es un entero no negativo válido."""
+    df = pd.DataFrame({"edad": range(10), "precio": range(10)})
 
+    x_train, x_test, _, _ = separar_datos(df, ["edad"], "precio", 20, semilla=0)
+    assert len(x_train) == 8
+    assert len(x_test) == 2
 
 def test_entradas_y_salida_emparejadas():
     """Cada fila de x conserva su valor de y, también con varias entradas."""
@@ -82,13 +110,41 @@ def test_semilla_con_decimal_cero_es_valida():
 
 # ---------- Manejo de errores ----------
 
-def test_porcentaje_no_valido():
-    """Un porcentaje fuera de 1-99 da error."""
+def test_porcentaje_no_valido_150():
+    """Un porcentaje por encima de 99 da error."""
     df = pd.DataFrame({"edad": range(10), "precio": range(10)})
 
     with pytest.raises(ValueError, match="entre 1 y 99"):
         separar_datos(df, ["edad"], "precio", 150)
 
+def test_porcentaje_no_valido_negativo():
+    """Un porcentaje negativo da error."""
+    df = pd.DataFrame({"edad": range(10), "precio": range(10)})
+
+    with pytest.raises(ValueError, match="entre 1 y 99"):
+        separar_datos(df, ["edad"], "precio", -10)
+
+def test_porcentaje_no_valido_100():
+    """Un porcentaje de 0 da error."""
+    df = pd.DataFrame({"edad": range(10), "precio": range(10)})
+
+    with pytest.raises(ValueError, match="entre 1 y 99"):
+        separar_datos(df, ["edad"], "precio", 100)
+
+def test_porcentaje_no_valido_0():
+    """Un porcentaje de 100 da error."""
+    df = pd.DataFrame({"edad": range(10), "precio": range(10)})
+
+    with pytest.raises(ValueError, match="entre 1 y 99"):
+        separar_datos(df, ["edad"], "precio", 0)
+
+
+def test_semilla_negativa():
+    """Una semilla negativa da error."""
+    df = pd.DataFrame({"edad": range(10), "precio": range(10)})
+
+    with pytest.raises(ValueError, match="semilla"):
+        separar_datos(df, ["edad"], "precio", 20, semilla=-1)
 
 def test_semilla_no_entera():
     """Una semilla con decimales da error."""
@@ -104,6 +160,20 @@ def test_semilla_no_introducida():
     with pytest.raises(ValueError, match="semilla no puede estar"):
         separar_datos(df, ["edad"], "precio", 20, semilla=None)
 
+def test_semilla_como_string_texto():
+    """Una semilla pasada como cadena de texto (string) da error."""
+    df = pd.DataFrame({"edad": range(10), "precio": range(10)})
+
+    with pytest.raises(ValueError):
+        separar_datos(df, ["edad"], "precio", 20, semilla="abc")
+
+def test_semilla_como_string_numerica():
+    """Una semilla numerica pasada como cadena de texto (string) da error."""
+    df = pd.DataFrame({"edad": range(10), "precio": range(10)})
+
+    with pytest.raises(ValueError):
+        separar_datos(df, ["edad"], "precio", 20, semilla="42")
+
 
 def test_menos_de_5_filas():
     """Un dataset con menos de 5 filas da error."""
@@ -112,10 +182,8 @@ def test_menos_de_5_filas():
     with pytest.raises(ValueError, match="al menos 5"):
         separar_datos(df, ["edad"], "precio", 20)
 
-
 def test_conjunto_vacio():
-    """Si con el porcentaje elegido un conjunto quedaría vacío, da error."""
-    # 5 filas y 81% de test: test = 5 filas, entrenamiento = 0.
+    """Si con el porcentaje elegido un conjunto queda vacío, da error."""
     df = pd.DataFrame({"edad": range(5), "precio": range(5)})
 
     with pytest.raises(ValueError, match="quedaría vacío"):

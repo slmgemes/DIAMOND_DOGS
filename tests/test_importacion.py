@@ -77,7 +77,7 @@ def test_excel_dañado(tmp_path):
     with pytest.raises(ValueError, match="no se puede leer"):
         importador.importar()
 
-def test_sql_salida(tmp_path):
+def test_sql_extension_db_exitoso(tmp_path):
     """Comprueba que una base de datos SQLite con exactamente una tabla se importa correctamente."""
     db_path = tmp_path / "correcta.db"
     
@@ -91,6 +91,24 @@ def test_sql_salida(tmp_path):
     df, ext = importador.importar()
     
     assert ext in [".sqlite", ".db"]
+    assert not df.empty
+    assert len(df) == 1
+    assert list(df.columns) == ["tipos", "nombre"]
+
+def test_sql_extension_sqlite_exitoso(tmp_path):
+    """Comprueba que una base de datos SQLite con extensión .sqlite se importa correctamente."""
+    db_path = tmp_path / "correcta.sqlite"
+
+    conexion = sqlite3.connect(db_path)
+    conexion.execute("CREATE TABLE extensiones (tipos INT, nombre TEXT);")
+    conexion.execute("INSERT INTO extensiones VALUES (1, 'sqlite');")
+    conexion.commit()
+    conexion.close()
+
+    importador = ImportadorDatos(db_path)
+    df, ext = importador.importar()
+
+    assert ext == ".sqlite"
     assert not df.empty
     assert len(df) == 1
     assert list(df.columns) == ["tipos", "nombre"]

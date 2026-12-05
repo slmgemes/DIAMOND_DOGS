@@ -45,6 +45,17 @@ def test_constante_no_numerica():
     with pytest.raises(ValueError, match="Se requiere un valor constante"):
         rellenar_constante(x_train, x_test, y_train, y_test, cte="")
 
+def test_constante_como_string_con_coma_o_punto():
+    """Prueba que rellenar_constante admite strings numéricos con punto o coma."""
+    x_train = pd.DataFrame({"entrada": [1.0, np.nan]})
+    y_train = pd.Series([10.0, 20.0])
+    x_test = pd.DataFrame({"entrada": [np.nan]})
+    y_test = pd.Series([30.0])
+
+    xt, xte, _, _, _ = rellenar_constante(x_train, x_test, y_train, y_test, cte="4,5")
+    assert xt.loc[1, "entrada"] == 4.5
+    assert xte.loc[0, "entrada"] == 4.5
+
 def test_eliminacion_deja_vacio():
     """Prueba que si eliminar nulos vacía el train o test, lanza un ValueError."""
     x_train = pd.DataFrame({"entrada 1": [np.nan, np.nan], "entrada 2": [1.0, np.nan]})
@@ -118,6 +129,20 @@ def test_estrategia_rellenar_media():
     assert x_train_resultado.isnull().sum().sum() == 0
     assert x_test_resultado.isnull().sum().sum() == 0
 
+def test_estrategia_rellenar_media_y_dataframe():
+    """Verifica que 'media' rellena los NaN en X e Y (como DataFrame) con el promedio de train."""
+    x_train = pd.DataFrame({"entrada": [2.0, 4.0, np.nan]})
+    y_train = pd.DataFrame({"target": [10.0, np.nan, 30.0]})
+    x_test = pd.DataFrame({"entrada": [np.nan, 8.0]})
+    y_test = pd.DataFrame({"target": [40.0, np.nan]})
+
+    x_tr_res, x_te_res, y_tr_res, y_te_res, resumen = rellenar_media(x_train, x_test, y_train, y_test)
+
+    assert resumen["estrategia"] == "media"
+    assert x_tr_res.loc[2, "entrada"] == 3.0
+    assert x_te_res.loc[0, "entrada"] == 3.0
+    assert y_tr_res.loc[1, "target"] == 20.0
+    assert y_te_res.loc[1, "target"] == 20.0
 
 def test_estrategia_rellenar_mediana():
     """Verifica que 'mediana' rellena los NaN con la mediana de cada columna de train."""
@@ -135,7 +160,21 @@ def test_estrategia_rellenar_mediana():
     assert x_test_resultado.loc[0, "entrada"] == 5.0
     assert x_train_resultado.isnull().sum().sum() == 0
     assert x_test_resultado.isnull().sum().sum() == 0
+    
+def test_estrategia_rellenar_mediana_y_dataframe():
+    """Verifica que 'mediana' rellena los NaN en X e Y (como DataFrame) con la mediana de train."""
+    x_train = pd.DataFrame({"entrada": [1.0, 5.0, 100.0, np.nan]})
+    y_train = pd.DataFrame({"target": [10.0, 20.0, 100.0, np.nan]})
+    x_test = pd.DataFrame({"entrada": [np.nan, 2.0]})
+    y_test = pd.DataFrame({"target": [np.nan, 60.0]})
 
+    x_tr_res, x_te_res, y_tr_res, y_te_res, resumen = rellenar_mediana(x_train, x_test, y_train, y_test)
+
+    assert resumen["estrategia"] == "mediana"
+    assert x_tr_res.loc[3, "entrada"] == 5.0
+    assert x_te_res.loc[0, "entrada"] == 5.0
+    assert y_tr_res.loc[3, "target"] == 20.0
+    assert y_te_res.loc[0, "target"] == 20.0
 
 def test_estrategia_rellenar_constante():
     """Verifica que 'constante' sustituye todos los NaN por el valor numérico indicado."""

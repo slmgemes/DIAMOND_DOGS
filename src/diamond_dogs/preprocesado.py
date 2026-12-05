@@ -129,7 +129,8 @@ def rellenar_constante(x_train, x_test, y_train, y_test, cte):
         raise ValueError("Se requiere un valor constante para esta estrategia.")
 
     try:
-        cte_f = float(cte)
+        cte_convertir = cte.replace(',', '.') if isinstance(cte, str) else cte
+        cte_f = float(cte_convertir)
     except (ValueError, TypeError):
         raise ValueError("El valor constante no puede ser texto. Debes introducir un número válido.")
 

@@ -156,7 +156,26 @@ def test_formula_con_primer_coeficiente_negativo():
     formula = escribir_formula("y", ["x"], modelo)
  
     assert formula == "y = -4.0000 * x + 1.0000"
+
+def test_formula_con_termino_cero():
+    """Un término independiente igual a 0 se representa correctamente."""
+    x = pd.DataFrame({"x": [1, 2, 3, 4]})
+    y = pd.DataFrame({"y": 5 * x["x"]})
+    modelo = entrenar_modelo(x, y)
+
+    formula = escribir_formula("y", ["x"], modelo)
+
+    assert formula == "y = 5.0000 * x + 0.0000"
+
+def test_formula_con_primer_coeficiente_negativo():
+    """Si el primer coeficiente es negativo, sale con su signo delante."""
+    x = pd.DataFrame({"x": [1, 2, 3, 4]})
+    y = pd.DataFrame({"y": -4 * x["x"] + 1})
+    modelo = entrenar_modelo(x, y)
  
+    formula = escribir_formula("y", ["x"], modelo)
+ 
+    assert formula == "y = -4.0000 * x + 1.0000"     
  
 # ---------- Datos del gráfico ----------
  

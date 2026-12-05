@@ -27,19 +27,37 @@ def test_sin_target(df):
     errores = validar_seleccion(df, ["a"], None)
     assert len(errores) == 1 and "salida" in errores[0]
 
+def test_target_cadena_vacia(df):
+    errores = validar_seleccion(df, ["a"], "")
+    assert len(errores) == 1 and "salida" in errores[0] 
 
-def test_falta_todo(df):
-    assert len(validar_seleccion(df, [], None)) == 2
+
+def test_ambas_vacias_none(df):
+    """Comprueba que dejar tanto entrada como salida vacías (None) reporta ambos errores."""
+    errores = validar_seleccion(df, [], None)
+    assert len(errores) == 2
+    assert any("entrada" in e for e in errores)
+    assert any("salida" in e for e in errores)
+
+
+def test_ambas_vacias_cadena_vacia(df):
+    """Comprueba que dejar tanto entrada como salida vacías ('') reporta ambos errores."""
+    errores = validar_seleccion(df, [], "")
+    assert len(errores) == 2
+    assert any("entrada" in e for e in errores)
+    assert any("salida" in e for e in errores)
 
 def test_target_tambien_entrada(df):
     errores = validar_seleccion(df, ["a", "y"], "y")
     assert any("entrada y salida" in e for e in errores)
 
-
 def test_columna_inexistente(df):
     errores = validar_seleccion(df, ["a", "zzz"], "y")
     assert any("zzz" in e for e in errores)
 
+def test_target_inexistente(df):
+    errores = validar_seleccion(df, ["a"], "no_existe")
+    assert any("no_existe" in e for e in errores)
 
 def test_feature_no_numerica(df):
     errores = validar_seleccion(df, ["a", "texto"], "y")

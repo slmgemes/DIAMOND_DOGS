@@ -30,6 +30,13 @@ def test_prediccion_simple():
 
     assert prediccion(datos, ["3"]) == pytest.approx(11)
 
+def test_prediccion_numeros_negativos_y_espacios():
+    """Admite números negativos y espacios alrededor del valor."""
+    x = pd.DataFrame({"x": [1, 2, 3, 4]})
+    y = pd.DataFrame({"y": 2 * x["x"] + 5})
+    datos = crear_datos(x, y)
+
+    assert prediccion(datos, [" -2,5 "]) == pytest.approx(0)
 
 def test_prediccion_multiple():
     """Con y = 3a - 2b + 10, a = 4 y b = 1, la predicción es 12 - 2 + 10 = 20."""
@@ -59,6 +66,14 @@ def test_prediccion_falta_un_valor():
     with pytest.raises(ValueError, match="Faltan valores para: b"):
         prediccion(datos, ["4", ""])
 
+def test_prediccion_faltan_todos_los_valores():
+    """Si todos los campos están vacíos, el error lista todas las variables."""
+    x = pd.DataFrame({"a": [1, 2, 3, 4, 5], "b": [2, 1, 4, 3, 6]})
+    y = pd.DataFrame({"y": 3 * x["a"] - 2 * x["b"] + 10})
+    datos = crear_datos(x, y)
+
+    with pytest.raises(ValueError, match="Faltan valores para: a, b"):
+        prediccion(datos, ["", ""])
 
 def test_prediccion_valor_no_numerico():
     """Si un valor no es un número, el error dice qué variable es."""
