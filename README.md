@@ -1,6 +1,6 @@
 # PRÁCTICA INGENIERÍA DE SOFTWARE(LUNES)
 
-Este proyecto consiste en el desarrollo de una aplicación en Python para el procesamiento, análisis y modelado de datos. Su objetivo es proporcionar una interfaz interactiva que permita el acceder a los modelos de regresión lineal y múltiple (que se pueden almacenar para acceder a ellos de manera posterior), evaluar sus resultados y hacer predicciones en base a ellos.
+Este proyecto consiste en el desarrollo de una aplicación en Python para el procesamiento, análisis y modelado de datos. Su objetivo es proporcionar una interfaz interactiva que permita acceder a los modelos de regresión lineal y múltiple (que se pueden almacenar para acceder a ellos de manera posterior), evaluar sus resultados y hacer predicciones en base a ellos.
 
 ## FUNCIONALIDADES INCLUIDAS
 
@@ -63,7 +63,7 @@ Puedes poner en marcha la aplicación de dos maneras distintas:
    git clone https://github.com/slmgemes/DIAMOND_DOGS.git
    cd DIAMOND_DOGS
 ```
-2. Instala el entorno y todos lo que requiere la aplicación:
+2. Instala el entorno y todo lo que requiere la aplicación:
 
 ```bash
     uv sync
@@ -125,9 +125,9 @@ Para que cualquier usuario pueda preparar sus propios conjuntos de datos sin err
 
 - Tras separar los datos, el sistema analiza si hay valores nulos en las columnas seleccionadas e informa del recuento exacto tanto en entrenamiento como en test. Si no existen valores inexistentes, se puede pasar directamente a crear el modelo.
 - **Estrategias disponibles:**
-  - **Eliminar filas:** Borra las filas que contienen valores nulos en ambos conjuntos. Si eliminar dichas filas dejara vacío el conjunto de entrenamiento o el de test, la aplicación bloquea la operación y avisa al usuario para que elija otro método.
-  - **Rellenar con la media:** Sustituye los valores inexistentes por la media aritmética calculada sobre el conjunto de entrenamiento.
-  - **Rellenar con la mediana:** Sustituye los valores inexistentes por la mediana calculada sobre el conjunto de entrenamiento.
+  - **Eliminar las filas que contengan valores inexistentes:** Borra las filas que contienen valores nulos en ambos conjuntos. Si eliminar dichas filas dejara vacío el conjunto de entrenamiento o el de test, la aplicación bloquea la operación y avisa al usuario para que elija otro método.
+  - **Rellenar con la media de cada columna:** Sustituye los valores inexistentes por la media aritmética calculada sobre el conjunto de entrenamiento.
+  - **Rellenar con la mediana de cada columna:** Sustituye los valores inexistentes por la mediana calculada sobre el conjunto de entrenamiento.
   - **Rellenar con un valor constante:** Sustituye los valores inexistentes por el número indicado manualmente por el usuario.
 - **Carácter no destructivo:** Todas las operaciones se aplican en memoria sobre una copia de la partición original, sin modificar nunca el archivo en disco. Se puede cambiar de estrategia y volver a pulsar **"Aplicar preprocesado"** tantas veces como se quiera.
 
@@ -162,7 +162,7 @@ La interfaz cuenta con una **barra de estado** (que muestra en todo momento el a
 2. **Seleccionar columnas:** Elige una o varias **"Columnas de entrada"** y una **"Columna de salida"**, y pulsa **"Confirmar selección"**.
 3. **Separar datos:** Indica el porcentaje en **"Test (%)"** (entre 1 y 99) y la **"Semilla"**, y pulsa **"Separar datos"**.
 4. **Preprocesar:** Si se detectan valores nulos, selecciona una estrategia (o escribe el valor constante si corresponde) y pulsa **"Aplicar preprocesado"**.
-5. **Entrenar y evaluar modelo:** Pulsa **"Crear modelo"** para visualizar la fórmula, la tabla de métricas ($R^2$ y $ECM$) y el gráfico del ajuste.
+5. **Crear modelo:** Pulsa **"Crear modelo"** para visualizar la fórmula, la tabla de métricas ($R^2$ y $ECM$) y el gráfico del ajuste.
 6. **Describir y guardar modelo (opcional):** Escribe una descripción en el campo **"Descripción (opcional)"** y pulsa **"Guardar modelo"** para almacenarlo como `.model.json`. Si el archivo ya existe, la aplicación pedirá confirmación antes de sobrescribirlo.
 7. **Predecir:** Rellena los campos generados dinámicamente para cada variable de entrada y pulsa **"Realizar predicción"**.
 

@@ -107,10 +107,17 @@ def guardar_modelo(ruta, datos_modelo):
 def cargar_modelo(ruta: str | Path) -> DatosModelo:
     """Carga y valida un archivo de modelo en formato JSON.
 
+    Parameters
+    ----------
+    ruta : str or Path
+        Ruta del archivo .model.json.
+
+    Returns
+    -------
+    DatosModelo
+        Información del modelo cargado.
+    
     Raises
-    ------
-    ValueError
-        Si el archivo no se puede leer o no contiene un modelo compatible.
     """
     ruta = Path(ruta)
     try:

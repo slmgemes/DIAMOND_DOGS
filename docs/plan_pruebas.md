@@ -2,13 +2,24 @@
 
 Resultados de la primera ejecución de pruebas:
 
-Casos de prueba ejecutados: 67
+- Casos de prueba ejecutados: 64
+- Casos correctos: 60 (93,75 %)
+- Casos fallidos: 4 (6,25 %)
 
-Casos correctos (Éxito): 63 (94,03 %)
+Errores encontrados:
 
-Casos fallidos: 4 (5,97 %)
+| Caso | Error | Tarea en Taiga | Estado |
+|---|---|---|---|
+| CP-IMPORTAR-05 | Faltaba la dependencia `xlrd` para leer archivos `.xls` | #153 | Corregido |
+| CP-IMPORTAR-08 | El mensaje de archivo vacío era genérico | #154 | Corregido |
+| CP-SEPARAR-05 | Con una semilla no válida se mostraba un error del porcentaje | #155 | Corregido |
+| CP-SEPARAR-07 | Con menos de 5 filas no se mostraba ningún error | #156 | Corregido |
 
-Tras corregir las incidencias los 4 casos fallidos se volvieron a ejecutar y pasaron: 67 de 67 casos correctos (100 %).
+Resultados de la segunda ejecución (los 4 casos fallidos y el caso de flujo completo, CP-FLUJO-03):
+
+- Casos de prueba ejecutados: 5
+- Casos correctos: 5 (100 %)
+- Casos fallidos: 0
 
 # Datos de prueba
 Los archivos de datos válidos utilizados en la ejecución de este plan de pruebas no se encuentran almacenados en el repositorio del proyecto. Para la correcta ejecución, quien realice las pruebas debe colocarlos previamente en la carpeta local data/ del proyecto. Los escenarios de error que requieran archivos vacíos o con formatos no válidos no necesitan ficheros previos, ya que los propios pasos de cada caso detallan cómo crearlos de forma local.
@@ -66,33 +77,21 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 - Columna de salida (target): `"median_income"`.
 
 **Estructura de datos y métricas del modelo entrenado:**
-- Conjunto de entrenamiento: 16.338 filas (ECM: 2.4417, $R^2$: 0.3147).
-- Conjunto de test: 4.095 filas (ECM: 2.6257, $R^2$: 0.3060).
-- Fórmula matemática: `median_income = -0.0064 * total_bedrooms + 0.0013 * total_rooms + 3.8453`.
+- Conjunto de entrenamiento: 16.512 filas (ECM: 2.47, $R^2$: 0.3187).
+- Conjunto de test: 3.921 filas (ECM: 2.51, $R^2$: 0.2871).
+- Fórmula matemática: `median_income = -0.0066 * total_bedrooms + 0.0013 * total_rooms + 3.8472`.
 
-### Dataset Reducido de Prueba (housing_pequeno.xls)
+**Cómo crearlo:** con la aplicación abierta y sin ningún dataset cargado:
 
-**Formato:** Libro de Microsoft Excel antiguo (`.xls`).
-
-**Número de filas y columnas:** 3 filas de datos (más la fila de cabecera) y 10 columnas.
-
-**Columnas utilizadas en las pruebas:** longitude, latitude, housing_median_age, total_rooms, total_bedrooms, population, households, median_income, median_house_value, ocean_proximity.
-
-**Objetivo y comportamiento en pruebas:** Diseñado específicamente para validar los casos límite de validación en la interfaz y en el módulo de separación de datos (por ejemplo, comprobar que la aplicación detecta correctamente que el dataset tiene menos de 5 filas y muestra el mensaje de error y su solución correspondiente, impidiendo continuar con el flujo).
-
-## 2. Archivos para escenarios de error y casos límite
-
-### Dataset temporal con valores nulos (todo_nulos.csv)
-
-**Formato:** CSV delimitado por comas (`.csv`), creado localmente en la carpeta `data/` antes de ejecutar la prueba correspondiente (no se almacena en el repositorio).
-
-**Número de filas y columnas:** 5 filas y 2 columnas.
-
-**Columnas utilizadas en las pruebas:**
-- Entrada (feature): `"x"`.
-- Salida (target): `"y"`.
-
-**Columnas con valores inexistentes o no numéricos:** La columna `"x"` contiene el 100 % de sus celdas vacías (`"NaN"`) en las 5 filas, mientras que la columna `"y"` contiene valores numéricos enteros del `"1"` al `"5"`. Se utiliza específicamente en el caso `CP-PREPROCESAR-09` para comprobar que el sistema impide eliminar filas cuando dicha acción dejaría vacío el conjunto de entrenamiento o el de test.
+1. Pulsar el botón "Seleccionar archivo", ir a la carpeta `data/` del proyecto, seleccionar `housing.csv` y pulsar "Abrir".
+2. En el selector "Columnas de entrada", marcar `total_bedrooms` y `total_rooms`.
+3. En el selector "Columna de salida", elegir `median_income`.
+4. Pulsar el botón "Confirmar selección".
+5. Comprobar que el campo "Test (%)" tiene el valor `20` y el campo "Semilla" tiene el valor `42`, y pulsar el botón "Separar datos".
+6. Elegir la opción "Eliminar las filas que contengan valores inexistentes" y pulsar el botón "Aplicar preprocesado".
+7. Pulsar el botón "Crear modelo".
+8. En el campo "Descripción (opcional)", escribir `hola`.
+9. Pulsar el botón "Guardar modelo", ir a la carpeta `data/` del proyecto, escribir el nombre `modelo` y pulsar "Guardar".
 
 ### Dataset vacío (vacio.xlsx)
 
@@ -109,6 +108,64 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 **Estructura y contenido:** Archivo con formato de base de datos que se encuentra dañado, corrupto o con una estructura ilegible que no cumple con el esquema de tablas esperado.
 
 **Propósito en las pruebas:** Se utiliza en los casos de prueba de manejo de errores de carga (por ejemplo, al intentar importar un archivo de base de datos corrupto) para comprobar que la aplicación detecta la anomalía, muestra un mensaje claro y evita fallos inesperados en el sistema.
+
+### Archivo vacío (vacio.csv)
+
+**Formato:** CSV (`.csv`) de 0 bytes, creado localmente en la carpeta `data/` en los pasos de `CP-IMPORTAR-08` (no se almacena en el repositorio).
+
+**Número de filas y columnas:** 0 filas y 0 columnas.
+
+**Propósito en las pruebas:** comprobar que la aplicación muestra un mensaje de error que indica que el archivo está vacío y sigue funcionando.
+
+### Archivo dañado (danado.xlsx)
+
+**Formato:** archivo con extensión `.xlsx` que en realidad contiene texto, creado localmente en la carpeta `data/` en los pasos de `CP-IMPORTAR-09` (no se almacena en el repositorio).
+
+**Contenido:** la frase `esto no es un archivo de Excel`.
+
+**Propósito en las pruebas:** comprobar que la aplicación muestra un mensaje de error que indica que el archivo está dañado y sigue funcionando.
+
+### Base de datos con dos tablas (dos_tablas.db)
+
+**Formato:** base de datos SQLite (`.db`), creada localmente en la carpeta `data/` en los pasos de `CP-IMPORTAR-10` (no se almacena en el repositorio).
+
+**Contenido:** dos tablas: `casas` (columna `precio`, 1 fila) y `barrios` (columna `nombre`, 0 filas).
+
+**Propósito en las pruebas:** comprobar que la aplicación muestra un mensaje de error que indica que la base de datos tiene más de una tabla.
+
+### Base de datos sin tablas (sin_tablas.db)
+
+**Formato:** base de datos SQLite (`.db`) válida pero sin ninguna tabla, creada localmente en la carpeta `data/` en los pasos de `CP-IMPORTAR-11` (no se almacena en el repositorio).
+
+**Propósito en las pruebas:** comprobar que la aplicación muestra un mensaje de error que indica que la base de datos no contiene tablas.
+
+### Dataset de 4 filas (cuatro_filas.csv)
+
+**Formato:** CSV delimitado por comas (`.csv`), creado localmente en la carpeta `data/` en los pasos de `CP-SEPARAR-07` (no se almacena en el repositorio).
+
+**Número de filas y columnas:** 4 filas de datos (más la cabecera) y 2 columnas.
+
+**Columnas utilizadas en las pruebas:** `total_rooms` (entrada) y `population` (salida). No tiene valores inexistentes ni columnas no numéricas.
+
+**Propósito en las pruebas:** comprobar que la aplicación no separa un dataset con menos de 5 filas.
+
+### Dataset de 5 filas (cinco_filas.csv)
+
+**Formato:** CSV delimitado por comas (`.csv`), creado localmente en la carpeta `data/` en los pasos de `CP-SEPARAR-08` (no se almacena en el repositorio).
+
+**Número de filas y columnas:** 5 filas de datos (más la cabecera) y 2 columnas.
+
+**Columnas utilizadas en las pruebas:** `total_rooms` (entrada) y `population` (salida). No tiene valores inexistentes ni columnas no numéricas.
+
+**Propósito en las pruebas:** comprobar que la aplicación no realiza una separación que dejaría vacío uno de los conjuntos.
+
+### Copias de los datasets válidos (housing.sqlite y datos de canción.csv)
+
+**Formato:** `housing.sqlite` es una copia de `housing.db` con la extensión `.sqlite` (se crea en los pasos de `CP-IMPORTAR-04`). `datos de canción.csv` es una copia de `housing.csv` dentro de la carpeta `data/pruebas año/` (se crea en los pasos de `CP-IMPORTAR-07`). Ninguna se almacena en el repositorio.
+
+**Número de filas y columnas:** los mismos que el archivo original (20.640 filas y 10 columnas).
+
+**Propósito en las pruebas:** comprobar que la aplicación carga bases de datos con la extensión `.sqlite` y archivos cuya ruta contiene espacios, tildes y la letra ñ.
 
 # Pruebas
 
@@ -260,7 +317,7 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 
 **Descripción del error encontrado:** Al intentar importar un archivo en formato Excel antiguo (.xls), la ejecución fallaba con una excepción interna por falta de la dependencia opcional de lectura (xlrd).
 
-**Tarea de corrección en Taiga:**#153
+**Tarea de corrección en Taiga:** #153
 
 **Solución:** Se añadió la dependencia necesaria en la configuración del proyecto (xlrd).
 
@@ -353,7 +410,7 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 
 **Descripción del error encontrado:** El mensaje de error al cargar un archivo vacío (vacio.csv) mostraba un texto genérico fijo en lugar de reflejar el detalle exacto proporcionado por el importador (str(e)).
 
-**Tarea de corrección en Taiga:**#154
+**Tarea de corrección en Taiga:** #154
 
 **Solución:** Se actualizó el bloque de captura de errores en la interfaz para que lea y transmita directamente el mensaje exacto de la excepción del importador (por ejemplo, indicando que el archivo CSV está vacío) acompañado de su solución orientativa correspondiente.
 
@@ -501,8 +558,6 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 - Después del paso 7, los campos y el botón de la sección "3. Separar datos" están ocultos.
 
 **Resultado real:** Caso de prueba exitoso (2026-11-30; Laura Martin Salvador)
-
-## CP-SEL
 
 ## CP-SELECCIONAR
 
@@ -835,7 +890,7 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 
 **Descripción del error encontrado:** Al introducir un valor inválido o negativo en el campo Semilla de la separación, la interfaz mostraba erróneamente un mensaje relativo al porcentaje de test en lugar del error de la semilla.
 
-**Tarea de corrección en Taiga:**#155
+**Tarea de corrección en Taiga:** #155
 
 **Solución:** Se modificó la validación lógica en "separacion_datos.py" para comprobar específicamente si la semilla es nula, vacía o negativa, y se actualizó el manejador de errores en la interfaz para diferenciar los mensajes, mostrando la solución precisa para la semilla en lugar de confundirla con el porcentaje.
 
@@ -915,7 +970,7 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 
 **Descripción del error encontrado:** Al intentar separar un dataset con menos de 5 filas de datos (por ejemplo, 4 filas), la aplicación intentaba realizar la división sin mostrar ningún mensaje de error ni control en la interfaz.
 
-**Tarea de corrección en Taiga:**#156
+**Tarea de corrección en Taiga:** #156
 
 **Solución:** Se añadió la validación estricta del tamaño mínimo de filas (al menos 5) en la lógica de separación y se configuró su correspondiente bloque de captura en la interfaz para mostrar de forma limpia y clara al usuario que el dataset es demasiado pequeño y su solución asociada.
 
@@ -1042,7 +1097,7 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 3. En el selector "Columnas de entrada", marcar `total_bedrooms`.
 4. En el selector "Columna de salida", elegir `median_house_value`.
 5. Pulsar el botón "Confirmar selección".
-6. En el campo "Porcentaje de test", introducir 20 y pulsar el botón "Separar datos".
+6. En el campo "Test (%)", introducir 20 y pulsar el botón "Separar datos".
 7. Observar la sección de preprocesado de valores inexistentes y el estado del botón "Crear modelo".
 
 **Resultado esperado:**
@@ -1068,7 +1123,7 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 3. En el selector "Columnas de entrada", marcar `median_income`.
 4. En el selector "Columna de salida", elegir `median_house_value`.
 5. Pulsar el botón "Confirmar selección".
-6. En el campo "Porcentaje de test", introducir 20 y pulsar el botón "Separar datos".
+6. En el campo "Test (%)", introducir 20 y pulsar el botón "Separar datos".
 7. Observar la sección de preprocesado y el botón "Crear modelo".
 
 **Resultado esperado:**
@@ -1092,8 +1147,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 1. Pulsar el botón "Seleccionar archivo".
 2. En el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `housing.db`.
 3. Seleccionar `total_bedrooms` como entrada y `median_house_value` como salida, y pulsar "Confirmar selección".
-4. Introducir 20 en "Porcentaje de test" y pulsar "Separar datos".
-5. En las opciones de preprocesado, seleccionar la estrategia "Eliminar filas".
+4. Introducir 20 en "Test (%)" y pulsar "Separar datos".
+5. En las opciones de preprocesado, seleccionar la estrategia "Eliminar las filas que contengan valores inexistentes".
 6. Pulsar el botón "Aplicar preprocesado".
 
 **Resultado esperado:**
@@ -1117,8 +1172,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 1. Pulsar el botón "Seleccionar archivo".
 2. En el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `housing.csv`.
 3. Seleccionar `total_bedrooms` como entrada y `median_house_value` como salida, y pulsar "Confirmar selección".
-4. Introducir 20 en "Porcentaje de test" y pulsar "Separar datos".
-5. Seleccionar la estrategia "Rellenar con la media".
+4. Introducir 20 en "Test (%)" y pulsar "Separar datos".
+5. Seleccionar la estrategia "Rellenar con la media de cada columna".
 6. Comprobar que el campo de valor constante permanece deshabilitado y pulsar "Aplicar preprocesado".
 
 **Resultado esperado:**
@@ -1142,8 +1197,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 1. Pulsar el botón "Seleccionar archivo".
 2. En el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `housing.xlsx`.
 3. Seleccionar `total_bedrooms` como entrada y `median_house_value` como salida, y pulsar "Confirmar selección".
-4. Introducir 20 en "Porcentaje de test" y pulsar "Separar datos".
-5. Seleccionar la estrategia "Rellenar con la mediana".
+4. Introducir 20 en "Test (%)" y pulsar "Separar datos".
+5. Seleccionar la estrategia "Rellenar con la mediana de cada columna".
 6. Pulsar el botón "Aplicar preprocesado".
 
 **Resultado esperado:**
@@ -1167,7 +1222,7 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 1. Pulsar el botón "Seleccionar archivo".
 2. En el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `housing.db`.
 3. Seleccionar `total_bedrooms` como entrada y `median_house_value` como salida, y pulsar "Confirmar selección".
-4. Introducir 20 en "Porcentaje de test" y pulsar "Separar datos".
+4. Introducir 20 en "Test (%)" y pulsar "Separar datos".
 5. Comprobar que el campo de texto para valor constante está deshabilitado antes de elegir la opción.
 6. Seleccionar la estrategia "Rellenar con un valor constante".
 7. Escribir 0 en el campo de valor constante habilitado y pulsar "Aplicar preprocesado".
@@ -1192,9 +1247,9 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 
 1. Pulsar el botón "Seleccionar archivo", ir a `data/` y seleccionar `housing.csv`.
 2. Seleccionar `total_bedrooms` como entrada y `median_house_value` como salida, y pulsar "Confirmar selección".
-3. Introducir 20 en "Porcentaje de test" y pulsar "Separar datos".
-4. Seleccionar "Rellenar con la media" y pulsar "Aplicar preprocesado" (verificando que se habilita "Crear modelo").
-5. Cambiar el "Porcentaje de test" a 25 y pulsar de nuevo "Separar datos".
+3. Introducir 20 en "Test (%)" y pulsar "Separar datos".
+4. Seleccionar "Rellenar con la media de cada columna" y pulsar "Aplicar preprocesado" (verificando que se habilita "Crear modelo").
+5. Cambiar el "Test (%)" a 25 y pulsar de nuevo "Separar datos".
 6. Observar la sección de preprocesado y el botón "Crear modelo".
 
 **Resultado esperado:**
@@ -1217,7 +1272,7 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 
 1. Pulsar el botón "Seleccionar archivo", ir a `data/` y seleccionar `housing.xlsx`.
 2. Seleccionar `total_bedrooms` como entrada y `median_house_value` como salida, y pulsar "Confirmar selección".
-3. Introducir 20 en "Porcentaje de test" y pulsar "Separar datos".
+3. Introducir 20 en "Test (%)" y pulsar "Separar datos".
 4. Seleccionar la estrategia "Rellenar con un valor constante".
 5. Dejar el campo vacío y pulsar "Aplicar preprocesado".
 6. Intentar escribir `abc` en el campo de valor constante y pulsar "Aplicar preprocesado".
@@ -1241,11 +1296,21 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 
 **Pasos:**
 
-1. Crear el archivo `data/todo_nulos.csv` con columnas `x,y`, donde todas las celdas de `x` estén vacías y `y` contenga números del 1 al 5.
-2. Pulsar el botón "Seleccionar archivo", ir a `data/` y seleccionar `todo_nulos.csv`.
-3. Seleccionar `x` como entrada y `y` como salida, y pulsar "Confirmar selección".
-4. Introducir 20 en "Porcentaje de test" y pulsar "Separar datos".
-5. Seleccionar la estrategia "Eliminar filas" y pulsar "Aplicar preprocesado".
+1. Abrir la carpeta `data/` del proyecto en el Explorador de archivos de Windows y activar en el menú "Vista" → "Mostrar" → "Extensiones de nombre de archivo". Hacer clic derecho en un hueco vacío → "Nuevo" → "Documento de texto" y abrirlo con doble clic.
+2. Escribir exactamente estas 6 líneas (la primera es el encabezado), guardar con Ctrl+S y cerrar el Bloc de notas:
+   ```
+   x,y
+   ,1
+   ,2
+   ,3
+   ,4
+   ,5
+   ```
+3. Cambiar el nombre del archivo a `todo_nulos.csv` y pulsar Enter. Si Windows pregunta si se quiere cambiar la extensión, pulsar "Sí".
+4. Pulsar el botón "Seleccionar archivo", ir a `data/` y seleccionar `todo_nulos.csv`.
+5. Seleccionar `x` como entrada y `y` como salida, y pulsar "Confirmar selección".
+6. Introducir 20 en "Test (%)" y pulsar "Separar datos".
+7. Seleccionar la estrategia "Eliminar las filas que contengan valores inexistentes" y pulsar "Aplicar preprocesado".
 
 **Resultado esperado:**
 
@@ -1267,10 +1332,10 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 
 1. Pulsar el botón "Seleccionar archivo", ir a `data/` y seleccionar `housing.csv`.
 2. Seleccionar `total_bedrooms` como entrada y `median_house_value` como salida, y pulsar "Confirmar selección".
-3. Introducir 20 en "Porcentaje de test" y pulsar "Separar datos".
-4. Seleccionar la estrategia "Eliminar filas" y pulsar "Aplicar preprocesado".
+3. Introducir 20 en "Test (%)" y pulsar "Separar datos".
+4. Seleccionar la estrategia "Eliminar las filas que contengan valores inexistentes" y pulsar "Aplicar preprocesado".
 5. Comprobar el mensaje de éxito con el recuento de filas eliminadas.
-6. Cambiar la selección a la estrategia "Rellenar con la media" y pulsar nuevamente "Aplicar preprocesado".
+6. Cambiar la selección a la estrategia "Rellenar con la media de cada columna" y pulsar nuevamente "Aplicar preprocesado".
 
 **Resultado esperado:**
 
@@ -1294,9 +1359,9 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 
 1. Pulsar el botón "Seleccionar archivo".
 2. En el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `housing.xlsx`.
-3. Seleccionar columnas de entrada y salida válidas y confirmar la selección.
-4. Realizar la separación en conjuntos de entrenamiento y test (con un porcentaje válido entre 1 y 99).
-5. Asegurarse de que no quedan valores inexistentes (aplicando el preprocesado si fuera necesario).
+3. En el selector "Columnas de entrada", marcar `total_rooms`; en el selector "Columna de salida", elegir `population`, y pulsar el botón "Confirmar selección".
+4. Comprobar que el campo "Test (%)" tiene el valor `20` y el campo "Semilla" tiene el valor `42`, y pulsar el botón "Separar datos".
+5. Comprobar que en la sección "4. Preprocesar: valores inexistentes" aparece el mensaje "No se han detectado valores inexistentes en el conjunto de entrenamiento ni de test. Puede continuar sin preprocesar."
 6. Observar el estado del botón "Crear modelo".
 
 **Resultado esperado:**
@@ -1320,8 +1385,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 1. Pulsar el botón "Seleccionar archivo".
 2. En el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `housing.db`.
 3. Seleccionar columnas de entrada `"median_income"` y `"housing_median_age"` y columna de salida `"median_house_value"` y confirmar la selección.
-4. Realizar la separación en conjuntos de entrenamiento y test (con un porcentaje válido entre 1 y 99).
-5. Asegurarse de que no quedan valores inexistentes (aplicando el preprocesado si fuera necesario).
+4. Comprobar que el campo "Test (%)" tiene el valor `20` y el campo "Semilla" tiene el valor `42`, y pulsar el botón "Separar datos".
+5. Comprobar que en la sección "4. Preprocesar: valores inexistentes" aparece el mensaje "No se han detectado valores inexistentes en el conjunto de entrenamiento ni de test. Puede continuar sin preprocesar."
 6. Pulsar el botón "Crear modelo".
 7. Comprobar el mensaje de éxito en la interfaz.
 8. Revisar el gráfico de valores reales frente a predichos (verificando la presencia de puntos de entrenamiento y de test diferenciados por color/leyenda y la recta de identidad).
@@ -1348,12 +1413,12 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 1. Pulsar el botón "Seleccionar archivo".
 2. En el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `housing.csv`.
 3. Seleccionar columnas de entrada `"median_income"` y `"housing_median_age"` y columna de salida `"median_house_value"` y confirmar la selección.
-4. Realizar la separación en conjuntos de entrenamiento y test (con un porcentaje válido entre 1 y 99).
-5. Asegurarse de que no quedan valores inexistentes (aplicando el preprocesado si fuera necesario).
+4. Comprobar que el campo "Test (%)" tiene el valor `20` y el campo "Semilla" tiene el valor `42`, y pulsar el botón "Separar datos".
+5. Comprobar que en la sección "4. Preprocesar: valores inexistentes" aparece el mensaje "No se han detectado valores inexistentes en el conjunto de entrenamiento ni de test. Puede continuar sin preprocesar."
 6. Pulsar el botón "Crear modelo".
 7. Revisar el gráfico de valores reales frente a predichos y la fórmula y métricas.
-8. Modificar las columnas de entrada seleccionadas (por ejemplo, cambiar a `"total_rooms"`).
-9. Confirmar selección, separar datos de nuevo y re-preprocesar si es necesario.
+8. En el selector "Columnas de entrada", desmarcar `median_income` y `housing_median_age`, marcar `total_rooms` y pulsar el botón "Confirmar selección".
+9. Comprobar que el campo "Test (%)" tiene el valor `20` y el campo "Semilla" tiene el valor `42`, y pulsar el botón "Separar datos".
 10. Pulsar de nuevo el botón "Crear modelo".
 
 **Resultado esperado:**
@@ -1376,9 +1441,9 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 
 1. Pulsar el botón "Seleccionar archivo".
 2. En el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `housing.xlsx`.
-3. Seleccionar columna de entrada `"total_rooms"` y `"median_income"` y columna de salida válida (por ejemplo, `"median_house_value"`) y confirmar la selección.
-4. Realizar la separación en conjuntos de entrenamiento y test (con un porcentaje válido entre 1 y 99).
-5. Asegurarse de que no quedan valores inexistentes (aplicando el preprocesado si fuera necesario).
+3. En el selector "Columnas de entrada", marcar `total_rooms` y `median_income`; en el selector "Columna de salida", elegir `median_house_value`, y pulsar el botón "Confirmar selección".
+4. Comprobar que el campo "Test (%)" tiene el valor `20` y el campo "Semilla" tiene el valor `42`, y pulsar el botón "Separar datos".
+5. Comprobar que en la sección "4. Preprocesar: valores inexistentes" aparece el mensaje "No se han detectado valores inexistentes en el conjunto de entrenamiento ni de test. Puede continuar sin preprocesar."
 6. Pulsar el botón "Crear modelo".
 7. Examinar el texto de la fórmula generada en la pantalla.
 
@@ -1402,9 +1467,9 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 
 1. Pulsar el botón "Seleccionar archivo".
 2. En el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `housing.db`.
-3. Seleccionar columna de entrada `"median_income"` y columna de salida válida (por ejemplo, `"median_house_value"`) y confirmar la selección.
-4. Realizar la separación en conjuntos de entrenamiento y test (con un porcentaje válido entre 1 y 99).
-5. Asegurarse de que no quedan valores inexistentes (aplicando el preprocesado si fuera necesario).
+3. En el selector "Columnas de entrada", marcar `median_income`; en el selector "Columna de salida", elegir `median_house_value`, y pulsar el botón "Confirmar selección".
+4. Comprobar que el campo "Test (%)" tiene el valor `20` y el campo "Semilla" tiene el valor `42`, y pulsar el botón "Separar datos".
+5. Comprobar que en la sección "4. Preprocesar: valores inexistentes" aparece el mensaje "No se han detectado valores inexistentes en el conjunto de entrenamiento ni de test. Puede continuar sin preprocesar."
 6. Pulsar el botón "Crear modelo".
 7. Comprobar el mensaje de éxito en la interfaz.
 8. Revisar el gráfico integrado en la ventana (verificando que muestra los puntos del conjunto de entrenamiento, los nombres correctos en los ejes, los puntos del conjunto de test diferenciados por color/leyenda y la recta de ajuste del modelo).
@@ -1577,49 +1642,7 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 
 ## CP-CARGAR-MODELO
 
-### CP-CARGAR-MODELO-01. Aviso de cambios sin guardar al cargar otro dataset o modelo
-
-**Historia:** #21 y #24
-
-**Objetivo:** Comprobar que, si el modelo actual tiene cambios sin guardar, la aplicación avisa antes de cargar otro dataset u otro modelo; que con "No" se mantiene todo como estaba, con "Sí" se carga lo nuevo, y que sin cambios pendientes no aparece el aviso.
-
-**Precondiciones:** La aplicación está abierta y no hay ningún dataset cargado. En la carpeta `data/` del proyecto no existe ningún archivo `modelo_cambios.model.json`.
-
-**Datos de prueba:** Archivos `housing.csv` y `housing.xlsx` (ver sección "Datos de prueba"), situados en la carpeta `data/` del proyecto; columna de entrada `total_rooms`; columna de salida `population`; porcentaje de test `20`; semilla `42`; descripciones `Original` y `Modificada`; nombre del archivo `modelo_cambios`.
-
-**Pasos:**
-
-1. Pulsar el botón "Seleccionar archivo".
-2. En el explorador de archivos, ir a la carpeta `data/` del proyecto, seleccionar `housing.csv` y pulsar "Abrir".
-3. En el selector "Columnas de entrada", marcar `total_rooms`.
-4. En el selector "Columna de salida", elegir `population`.
-5. Pulsar el botón "Confirmar selección".
-6. Comprobar que el campo "Test (%)" tiene el valor `20` y el campo "Semilla" tiene el valor `42`, y pulsar el botón "Separar datos".
-7. Pulsar el botón "Crear modelo".
-8. En el campo "Descripción (opcional)", escribir `Original`.
-9. Pulsar el botón "Guardar modelo", ir a la carpeta `data/` del proyecto, escribir el nombre `modelo_cambios` y pulsar "Guardar".
-10. En el campo "Descripción (opcional)", borrar el texto y escribir `Modificada`.
-11. Pulsar el botón "Seleccionar archivo", seleccionar `housing.xlsx` en la carpeta `data/` y pulsar "Abrir".
-12. En la ventana "Cambios sin guardar", pulsar "No".
-13. Pulsar el botón "Cargar modelo", seleccionar `modelo_cambios.model.json` en la carpeta `data/` y pulsar "Abrir".
-14. En la ventana "Cambios sin guardar", pulsar "No".
-15. Pulsar el botón "Cargar modelo", seleccionar `modelo_cambios.model.json` en la carpeta `data/` y pulsar "Abrir".
-16. En la ventana "Cambios sin guardar", pulsar "Sí".
-17. Pulsar el botón "Seleccionar archivo", seleccionar `housing.xlsx` en la carpeta `data/` y pulsar "Abrir".
-
-**Resultado esperado:**
-
-- Después del paso 9, la barra de estado muestra "Todo guardado", y después del paso 10 muestra "Cambios sin guardar".
-- En el paso 11, aparece una ventana con el título "Cambios sin guardar", el texto "Se descartarán los cambios sin guardar del modelo actual. ¿Quieres cargar el nuevo dataset?" y los botones "Sí" y "No".
-- Después del paso 12, no cambia nada: la barra de estado sigue mostrando "Archivo: housing.csv (20.640 filas)" y "Cambios sin guardar", y siguen visibles la fórmula `population = 0.4486 * total_rooms + 241.2803` y la descripción `Modificada`.
-- En los pasos 13 y 15, aparece una ventana con el título "Cambios sin guardar", el texto "Se descartarán los cambios sin guardar del modelo actual. ¿Quieres cargar el modelo seleccionado?" y los botones "Sí" y "No".
-- Después del paso 14, no cambia nada: siguen visibles el dataset `housing.csv`, el modelo creado y la descripción `Modificada`.
-- Después del paso 16, aparece "Modelo cargado correctamente." con la fórmula `population = 0.4486 * total_rooms + 241.2803` y la descripción `Original` (la modificación no guardada se ha descartado). La tabla de datos ya no se muestra, y la barra de estado muestra "Archivo: ninguno", "Modelo: cargado (modelo_cambios.model.json)" y "Todo guardado".
-- En el paso 17, no aparece la ventana "Cambios sin guardar", porque el modelo no tiene cambios pendientes. `housing.xlsx` se carga directamente: la barra de estado muestra "Archivo: housing.xlsx (20.640 filas)" y "Modelo: ninguno".
-
-**Resultado real:** Caso de prueba exitoso (2026-11-30; Laura Martin Salvador)
-
-### CP-CARGAR-MODELO-02. Carga directa de un modelo existente omitiendo pasos intermedios
+### CP-CARGAR-MODELO-01. Carga directa de un modelo existente omitiendo pasos intermedios
 
 **Historia:** #24 y #37
 
@@ -1642,7 +1665,7 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 
 **Resultado real:** Caso de prueba exitoso (2026-11-30; Laura Martin Salvador)
 
-### CP-CARGAR-MODELO-03. Sobrescritura de estado al cargar un modelo cuando ya existe un modelo creado
+### CP-CARGAR-MODELO-02. Sobrescritura de estado al cargar un modelo cuando ya existe un modelo creado
 
 **Historia:** #22, #24 y #37
 
@@ -1657,9 +1680,9 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 1. Observar los indicadores de la barra de flujo superior antes de entrenar un modelo.
 2. Pulsar el botón "Seleccionar archivo".
 3. En el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `housing.xlsx`.
-4. Seleccionar columnas de entrada y de salida válidas y confirmar la selección.
-5. Realizar la separación en conjuntos de entrenamiento y test (con un porcentaje válido entre 1 y 99).
-6. Asegurarse de que no quedan valores inexistentes (aplicando el preprocesado si fuera necesario).
+4. En el selector "Columnas de entrada", marcar `total_rooms`; en el selector "Columna de salida", elegir `population`, y pulsar el botón "Confirmar selección".
+5. Comprobar que el campo "Test (%)" tiene el valor `20` y el campo "Semilla" tiene el valor `42`, y pulsar el botón "Separar datos".
+6. Comprobar que en la sección "4. Preprocesar: valores inexistentes" aparece el mensaje "No se han detectado valores inexistentes en el conjunto de entrenamiento ni de test. Puede continuar sin preprocesar."
 7. Pulsar el botón "Crear modelo".
 8. Observar el estado de los bloques de separación, modelado y predicción en la barra de flujo y en la interfaz principal.
 9. Pulsar el botón "Cargar modelo".
@@ -1668,7 +1691,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 
 **Resultado esperado:**
 
-- El modelo anterior queda completamente descartado. La barra de flujo se actualiza reflejando el nuevo modelo cargado, y los campos de entrada de la predicción se regeneran de forma dinámica adaptándose a las variables del archivo recién importado.- La sección "6. Predecir" continúa disponible con un campo por cada columna de entrada del modelo.
+- El modelo anterior queda completamente descartado. La barra de flujo se actualiza reflejando el nuevo modelo cargado, y los campos de entrada de la predicción se regeneran de forma dinámica adaptándose a las variables del archivo recién importado.
+- La sección "6. Predecir" continúa disponible con un campo por cada columna de entrada del modelo.
 
 **Resultado real:** Caso de prueba exitoso (2026-11-30; Laura Martin Salvador)
 
@@ -1689,9 +1713,9 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 1. Observar si la sección de predicción está habilitada en la interfaz antes de entrenar un modelo.
 2. Pulsar el botón "Seleccionar archivo".
 3. En el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `housing.csv`.
-4. Seleccionar columnas de entrada y de salida válidas y confirmar la selección.
-5. Realizar la separación en conjuntos de entrenamiento y test (con un porcentaje válido entre 1 y 99).
-6. Asegurarse de que no quedan valores inexistentes (aplicando el preprocesado si fuera necesario).
+4. En el selector "Columnas de entrada", marcar `total_rooms`; en el selector "Columna de salida", elegir `population`, y pulsar el botón "Confirmar selección".
+5. Comprobar que el campo "Test (%)" tiene el valor `20` y el campo "Semilla" tiene el valor `42`, y pulsar el botón "Separar datos".
+6. Comprobar que en la sección "4. Preprocesar: valores inexistentes" aparece el mensaje "No se han detectado valores inexistentes en el conjunto de entrenamiento ni de test. Puede continuar sin preprocesar."
 7. Pulsar el botón "Crear modelo".
 8. Observar nuevamente el estado de la sección de predicción.
 
@@ -1740,8 +1764,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 2. Pulsar el botón "Seleccionar archivo".
 3. En el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `housing.xlsx`.
 4. Seleccionar columnas de entrada `"median_income"` y `"housing_median_age"` y de salida `"median_house_value"` y confirmar la selección.
-5. Realizar la separación en conjuntos de entrenamiento y test (con un porcentaje válido entre 1 y 99).
-6. Asegurarse de que no quedan valores inexistentes (aplicando el preprocesado si fuera necesario).
+5. Comprobar que el campo "Test (%)" tiene el valor `20` y el campo "Semilla" tiene el valor `42`, y pulsar el botón "Separar datos".
+6. Comprobar que en la sección "4. Preprocesar: valores inexistentes" aparece el mensaje "No se han detectado valores inexistentes en el conjunto de entrenamiento ni de test. Puede continuar sin preprocesar."
 7. Pulsar el botón "Crear modelo".
 8. Observar los campos de entrada de la sección de predicción y el estado de resultados anteriores.
 9. Pulsar el botón "Cargar modelo".
@@ -1769,9 +1793,9 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 1. Observar la sección de predicción en la interfaz antes de entrenar un modelo.
 2. Pulsar el botón "Seleccionar archivo".
 3. En el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `housing.db`.
-4. Seleccionar columna de entrada `"median_income"` y columna de salida válida y confirmar la selección.
-5. Realizar la separación en conjuntos de entrenamiento y test (con un porcentaje válido entre 1 y 99).
-6. Asegurarse de que no quedan valores inexistentes (aplicando el preprocesado si fuera necesario).
+4. En el selector "Columnas de entrada", marcar `median_income`; en el selector "Columna de salida", elegir `median_house_value`, y pulsar el botón "Confirmar selección".
+5. Comprobar que el campo "Test (%)" tiene el valor `20` y el campo "Semilla" tiene el valor `42`, y pulsar el botón "Separar datos".
+6. Comprobar que en la sección "4. Preprocesar: valores inexistentes" aparece el mensaje "No se han detectado valores inexistentes en el conjunto de entrenamiento ni de test. Puede continuar sin preprocesar."
 7. Pulsar el botón "Crear modelo".
 8. En el campo de entrada correspondiente a `median_income`, introducir 3.5.
 9. Pulsar el botón "Realizar predicción".
@@ -1798,9 +1822,9 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 1. Observar la sección de predicción en la interfaz antes de entrenar un modelo.
 2. Pulsar el botón "Seleccionar archivo".
 3. En el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `housing.csv`.
-4. Seleccionar columnas de entrada y de salida válidas y confirmar la selección.
-5. Realizar la separación en conjuntos de entrenamiento y test (con un porcentaje válido entre 1 y 99).
-6. Asegurarse de que no quedan valores inexistentes (aplicando el preprocesado si fuera necesario).
+4. En el selector "Columnas de entrada", marcar `total_rooms`; en el selector "Columna de salida", elegir `population`, y pulsar el botón "Confirmar selección".
+5. Comprobar que el campo "Test (%)" tiene el valor `20` y el campo "Semilla" tiene el valor `42`, y pulsar el botón "Separar datos".
+6. Comprobar que en la sección "4. Preprocesar: valores inexistentes" aparece el mensaje "No se han detectado valores inexistentes en el conjunto de entrenamiento ni de test. Puede continuar sin preprocesar."
 7. Pulsar el botón "Crear modelo".
 8. Dejar uno o varios campos de entrada de la predicción completamente vacíos.
 9. Pulsar el botón "Realizar predicción".
@@ -1826,9 +1850,9 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 1. Observar la sección de predicción en la interfaz antes de entrenar un modelo.
 2. Pulsar el botón "Seleccionar archivo".
 3. En el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `housing.xlsx`.
-4. Seleccionar columnas de entrada y de salida válidas y confirmar la selección.
-5. Realizar la separación en conjuntos de entrenamiento y test (con un porcentaje válido entre 1 y 99).
-6. Asegurarse de que no quedan valores inexistentes (aplicando el preprocesado si fuera necesario).
+4. En el selector "Columnas de entrada", marcar `total_rooms`; en el selector "Columna de salida", elegir `population`, y pulsar el botón "Confirmar selección".
+5. Comprobar que el campo "Test (%)" tiene el valor `20` y el campo "Semilla" tiene el valor `42`, y pulsar el botón "Separar datos".
+6. Comprobar que en la sección "4. Preprocesar: valores inexistentes" aparece el mensaje "No se han detectado valores inexistentes en el conjunto de entrenamiento ni de test. Puede continuar sin preprocesar."
 7. Pulsar el botón "Crear modelo".
 8. Introducir un valor no numérico (ej. `abc`) en uno de los campos de entrada de la predicción.
 9. Pulsar el botón "Realizar predicción".
@@ -1856,8 +1880,10 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 1. Abrir la aplicación y observar la pantalla principal.
 2. Localizar la zona de mensajes o instrucciones iniciales de bienvenida.
 3. Comprobar la barra de estado de la aplicación.
-4. Cargar un dataset (ej. `housing.csv`) y observar la barra de estado.
-5. Crear un modelo y modificar algún parámetro o descripción sin guardar, observando la barra de estado.
+4. Pulsar el botón "Seleccionar archivo", ir a la carpeta `data/` del proyecto, seleccionar `housing.csv`, pulsar "Abrir" y observar la barra de estado.
+5. En el selector "Columnas de entrada", marcar `total_rooms`; en el selector "Columna de salida", elegir `population`, y pulsar el botón "Confirmar selección".
+6. Pulsar el botón "Separar datos" y después el botón "Crear modelo", y observar la barra de estado.
+7. En el campo "Descripción (opcional)", escribir `prueba` sin guardar y observar la barra de estado.
 
 **Resultado esperado:**
 
@@ -1876,16 +1902,17 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 **Datos de prueba:** Archivo `housing.xlsx` (ver sección "Datos de prueba"), situado en la carpeta `data/` del proyecto. Archivo `vacio.xlsx` (ver sección "Datos de prueba"), situado en la carpeta `data/` del proyecto. Archivo `corrupto.db` (ver sección "Datos de prueba"), situado en la carpeta `data/` del proyecto.
 
 **Pasos:**
-
-1. Forzar intencionadamente varios errores controlados de importación:
+1. Abrir Microsoft Excel, crear un libro en blanco y, sin escribir nada, guardarlo en la carpeta `data/` del proyecto con el nombre `vacio.xlsx`.
+2. Abrir la carpeta `data/` en el Explorador de archivos de Windows, activar en el menú "Vista" → "Mostrar" → "Extensiones de nombre de archivo", hacer clic derecho → "Nuevo" → "Documento de texto", escribir dentro `esto no es una base de datos`, guardar y cerrar. Cambiar el nombre del archivo a `corrupto.db` y, si Windows pregunta, pulsar "Sí".
+3. Forzar intencionadamente varios errores controlados de importación:
 - Pulsar el botón "Seleccionar archivo", en el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `vacio.xlsx` y observar el error.
 - Pulsar el botón "Seleccionar archivo", en el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `corrupto.db`.
-2. Forzar intencionadamente varios errores controlados del trabajo con los datos:
+4. Forzar intencionadamente varios errores controlados del trabajo con los datos:
 - Pulsar el botón "Seleccionar archivo", en el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `housing.xlsx`.
 - Elegir la columna `ocean_proximity` como entrada o salida, darle a "Confirmar selección" y observar el error.
-- Elegir columnas de entrada y salida válidas.
-- Al separar introduce un número menor a 1 o mayor a 99 y observa el error.
-3. Observar la ubicación, formato y redacción del mensaje emergente o de la zona fija de error para todos ellos.
+- En el selector "Columnas de entrada", marcar `total_rooms`; en el selector "Columna de salida", elegir `population`, y pulsar el botón "Confirmar selección".
+- En el campo "Test (%)", borrar el valor actual, escribir `100`, pulsar el botón "Separar datos" y observar el error.
+5. Observar la ubicación, formato y redacción del mensaje emergente o de la zona fija de error para todos ellos.
 
 **Resultado esperado:**
 
@@ -1971,7 +1998,7 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 
 **Objetivo:** Comprobar que la barra de flujo superior guía al usuario de forma progresiva habilitando cada fase únicamente al completar la anterior.
 
-**Precondiciones:** La aplicación está abierta y se acaba de iniciar con un dataset nuevo cargado.
+**Precondiciones:** La aplicación está abierta y no hay ningún dataset cargado.
 
 **Datos de prueba:** Archivo `housing.db` (ver sección "Datos de prueba"), situado en la carpeta `data/`.
 
@@ -1979,9 +2006,9 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 
 1. Pulsar el botón "Seleccionar archivo".
 2. En el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `housing.db`.
-3. Seleccionar columnas de entrada y de salida válidas y confirmar la selección.
-4. Realizar la separación en conjuntos de entrenamiento y test (con un porcentaje válido entre 1 y 99).
-5. Asegurarse de que no quedan valores inexistentes (aplicando el preprocesado si fuera necesario).
+3. En el selector "Columnas de entrada", marcar `total_rooms`; en el selector "Columna de salida", elegir `population`, y pulsar el botón "Confirmar selección".
+4. Comprobar que el campo "Test (%)" tiene el valor `20` y el campo "Semilla" tiene el valor `42`, y pulsar el botón "Separar datos".
+5. Comprobar que en la sección "4. Preprocesar: valores inexistentes" aparece el mensaje "No se han detectado valores inexistentes en el conjunto de entrenamiento ni de test. Puede continuar sin preprocesar."
 6. Pulsar el botón "Crear modelo".
 7. Ir a la sección final de predicción.
 
@@ -2005,9 +2032,9 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 
 1. Pulsar el botón "Seleccionar archivo".
 2. En el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `housing.csv`.
-3. Seleccionar columnas de entrada y de salida válidas y confirmar la selección.
-4. Realizar la separación en conjuntos de entrenamiento y test (con un porcentaje válido entre 1 y 99).
-5. Asegurarse de que no quedan valores inexistentes (aplicando el preprocesado si fuera necesario).
+3. En el selector "Columnas de entrada", marcar `total_rooms`; en el selector "Columna de salida", elegir `population`, y pulsar el botón "Confirmar selección".
+4. Comprobar que el campo "Test (%)" tiene el valor `20` y el campo "Semilla" tiene el valor `42`, y pulsar el botón "Separar datos".
+5. Comprobar que en la sección "4. Preprocesar: valores inexistentes" aparece el mensaje "No se han detectado valores inexistentes en el conjunto de entrenamiento ni de test. Puede continuar sin preprocesar."
 6. Pulsar el botón "Crear modelo".
 7. Ir a la sección final de predicción.
 8. Modificar una de las columnas de entrada seleccionadas y pulsar de nuevo "Confirmar selección".
@@ -2019,55 +2046,40 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 
 **Resultado real:** Caso de prueba exitoso (2026-11-28; Salim Melouka)
 
-### CP-FLUJO-03. Carga directa de un modelo existente omitiendo pasos intermedios
+### CP-FLUJO-03. Flujo completo: cargar, crear, guardar, cargar, modificar la descripción y predecir
 
-**Historia:** #24 y #37
+**Historia:** #10, #11, #41, #16, #21, #24 y #22
 
-**Objetivo:** Comprobar que la barra de flujo y la interfaz permiten cargar un modelo guardado previamente desde disco sin necesidad de repetir las operaciones de carga, selección, preprocesado o entrenamiento.
+**Objetivo:** comprobar que se puede recorrer el flujo completo de la aplicación: cargar un dataset, crear un modelo, guardarlo, cargarlo, modificar su descripción y hacer una predicción con el modelo cargado.
 
-**Precondiciones:** La aplicación está abierta y no hay ningún dataset cargado.
+**Precondiciones:** la aplicación está abierta y no hay ningún dataset cargado. En la carpeta `data/` del proyecto no existe ningún archivo `modelo_flujo.model.json`.
 
-**Datos de prueba:** Archivo `modelo.model.json` (ver sección "Datos de prueba"), situado en la carpeta `data/`.
-
-**Pasos:**
-
-1. Observar los indicadores de la barra de flujo superior antes de cargar un modelo.
-2. Pulsar el botón "Cargar modelo".
-3. En el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `modelo.model.json`.
-4. Observar los indicadores de la barra de flujo superior y el estado de la sección de predicción.
-
-**Resultado esperado:**
-
-- La barra de flujo superior marca automáticamente como disponible la fase de predicción (y visualización del modelo), saltándose los pasos intermedios de entrenamiento o preprocesado, y habilitando de inmediato los campos de entrada para predecir.
-
-**Resultado real:** Caso de prueba exitoso (2026-11-28; Salim Melouka)
-
-### CP-FLUJO-04. Sobrescritura de estado al cargar un modelo cuando ya existe un modelo creado
-
-**Historia:** #22, #24 y #37
-
-**Objetivo:** Verificar que si la aplicación ya tiene un modelo activo (creado en la sesión) y el usuario decide cargar un modelo diferente desde disco, la barra de flujo y los campos de entrada se actualizan por completo con la nueva estructura.
-
-**Precondiciones:** La aplicación está abierta y no hay ningún dataset cargado.
-
-**Datos de prueba:** Archivo `housing.xlsx` (ver sección "Datos de prueba"), situado en la carpeta `data/`. Archivo `modelo.model.json` (ver sección "Datos de prueba"), situado en la carpeta `data/`.
+**Datos de prueba:** archivo `housing.csv` (ver sección "Datos de prueba"), situado en la carpeta `data/` del proyecto; columna de entrada `total_rooms`; columna de salida `population`; porcentaje de test `20`; semilla `42`; descripciones `Modelo completo` y `Modelo completo modificado`; nombre del archivo `modelo_flujo`; valor para predecir `total_rooms` = `1000`.
 
 **Pasos:**
 
-1. Observar los indicadores de la barra de flujo superior antes de entrenar un modelo.
-2. Pulsar el botón "Seleccionar archivo".
-3. En el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `housing.xlsx`.
-4. Seleccionar columnas de entrada y de salida válidas y confirmar la selección.
-5. Realizar la separación en conjuntos de entrenamiento y test (con un porcentaje válido entre 1 y 99).
-6. Asegurarse de que no quedan valores inexistentes (aplicando el preprocesado si fuera necesario).
-7. Pulsar el botón "Crear modelo".
-8. Observar el estado de los bloques de separación, modelado y predicción en la barra de flujo y en la interfaz principal.
-9. Pulsar el botón "Cargar modelo".
-10. En el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `modelo.model.json`.
-11. Observar el estado de los bloques de separación, modelado y predicción en la barra de flujo y en la interfaz principal.
+1. Pulsar el botón "Seleccionar archivo", ir a la carpeta `data/` del proyecto, seleccionar `housing.csv` y pulsar "Abrir".
+2. En el selector "Columnas de entrada", marcar `total_rooms`.
+3. En el selector "Columna de salida", elegir `population`.
+4. Pulsar el botón "Confirmar selección".
+5. Comprobar que el campo "Test (%)" tiene el valor `20` y el campo "Semilla" tiene el valor `42`, y pulsar el botón "Separar datos".
+6. Pulsar el botón "Crear modelo".
+7. En el campo "Descripción (opcional)", escribir `Modelo completo`.
+8. Pulsar el botón "Guardar modelo", ir a la carpeta `data/` del proyecto, escribir el nombre `modelo_flujo` y pulsar "Guardar".
+9. Pulsar el botón "Cargar modelo", seleccionar `modelo_flujo.model.json` en la carpeta `data/` y pulsar "Abrir".
+10. En el campo "Descripción (opcional)", borrar el texto y escribir `Modelo completo modificado`.
+11. Pulsar el botón "Guardar modelo", ir a la carpeta `data/`, escribir el nombre `modelo_flujo` y pulsar "Guardar". En la ventana "Sobrescribir archivo", pulsar "Sí".
+12. En el campo `total_rooms` de la sección "6. Predecir", escribir `1000` y pulsar el botón "Realizar predicción".
+13. Abrir `data/modelo_flujo.model.json` con el Bloc de notas (clic derecho → "Abrir con" → "Bloc de notas") y mirar la descripción.
 
 **Resultado esperado:**
 
-- El modelo anterior queda completamente descartado. La barra de flujo se actualiza reflejando el nuevo modelo cargado, y los campos de entrada de la predicción se regeneran de forma dinámica adaptándose a las variables del archivo recién importado.
+- Después del paso 6, aparece la fórmula `population = 0.4486 * total_rooms + 241.2803`.
+- Después del paso 8, aparece el mensaje "Modelo guardado en: …" con la ruta terminada en `data\modelo_flujo.model.json`, y la barra de estado muestra "Todo guardado".
+- Después del paso 9, aparece "Modelo cargado correctamente." con la misma fórmula y la descripción `Modelo completo`, y la barra de estado muestra "Modelo: cargado (modelo_flujo.model.json)".
+- Después del paso 10, la barra de estado muestra "Cambios sin guardar".
+- Después del paso 11, aparece "Modelo guardado en: …" y la barra de estado muestra "Todo guardado".
+- Después del paso 12, aparece `population = 689.8687`.
+- En el paso 13, la descripción del archivo es `Modelo completo modificado`.
 
-**Resultado real:** Caso de prueba exitoso (2026-11-28; Salim Melouka)
+**Resultado real:** Caso de prueba exitoso (2026-12-06; Salim Melouka)

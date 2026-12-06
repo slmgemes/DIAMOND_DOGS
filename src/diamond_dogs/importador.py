@@ -9,7 +9,7 @@ class ImportadorDatos:
 
     Attributes
     ----------
-    ruta : str
+    ruta : Path
         Ruta del archivo que se va a importar.
     extensiones_validas : set[str]
         Extensiones de archivo admitidas.
@@ -225,14 +225,3 @@ class ImportadorDatos:
 
         return (df,ext)
     
-
-if __name__ == "__main__":
-
-    #primero pasamos el archivo a la clase importador con la ruta del archivo a importar
-    importador = ImportadorDatos("datos.csv")
-
-    #luego ejecutamos el proceso de importación: 
-    # ---Se valida que la ruta exista y que la extensión esté soportada.
-    # ---Se lee el contenido y se valida que el archivo no esté vacío.
-    # ---Devuelve el DataFrame en bruto y su extensión.
-    df_crudo,ext = importador.importar()

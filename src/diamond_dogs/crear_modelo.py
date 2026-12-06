@@ -36,11 +36,37 @@ def crear_datos_modelo(
     x_train: pd.DataFrame,
     x_test: pd.DataFrame,
 ) -> DatosModelo:
+
+    
     """Construye la información del modelo con la estructura del prototipo JSON.
 
     La descripción se inicia vacía para que cada modelo nuevo tenga su propio
     valor, independiente del componente de interfaz.
+
+    Parameters
+    ----------
+    modelo : LinearRegression
+        Modelo ya entrenado.
+    entradas : list of str
+        Columnas de entrada.
+    salida : str
+        Columna de salida.
+    formula : str
+        Fórmula del modelo.
+    metricas : dict
+        R² y ECM de entrenamiento y de test.
+    x_train : pd.DataFrame
+        Datos de entrada de entrenamiento.
+    x_test : pd.DataFrame
+        Datos de entrada de test.
+
+    Returns
+    -------
+    DatosModelo
+        Diccionario con todos los campos del modelo.
     """
+
+
     return {
         "version_formato": 1,
         "descripcion": "",
@@ -65,7 +91,16 @@ def crear_datos_modelo(
 
 
 def actualizar_descripcion(datos_modelo: DatosModelo, descripcion: str) -> None:
-    """Actualiza la descripción guardada en la información del modelo."""
+    """Actualiza la descripción guardada en la información del modelo.
+
+    Parameters
+    ----------
+    datos_modelo : DatosModelo
+        Información del modelo.
+    descripcion : str
+        Nueva descripción.
+    """
+    
     datos_modelo["descripcion"] = descripcion
 
 def entrenar_modelo(x_train, y_train):

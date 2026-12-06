@@ -50,7 +50,7 @@ Al interactuar con la interfaz gráfica utilizando archivos de gran volumen como
 
 ## Conclusión
 
-La refactorización y optimización introducida en la gestión de tablas grandes ha supuesto un salto cualitativo y cuantitativo muy importante para la robustez, escalabilidad y usabilidad de la aplicación. Al diagnosticar correctamente que el cuello de botella real no residía en el dibujado gráfico de la interfaz, sino en la preparación previa y la transformación masiva de tipos de datos en el hilo principal, se rediseño el flujo arquitectónico de forma limpia. 
+La refactorización y optimización introducida en la gestión de tablas grandes ha supuesto un salto cualitativo y cuantitativo muy importante para la robustez, escalabilidad y usabilidad de la aplicación. Al diagnosticar correctamente que el cuello de botella real no residía en el dibujado gráfico de la interfaz, sino en la preparación previa y la transformación masiva de tipos de datos en el hilo principal, se rediseñó el flujo arquitectónico de forma limpia. 
 
 Los resultados demuestran el acierto de este cambio: el tiempo de preparación de los datos se redujo drásticamente de 175 ms a 28 ms, y el volumen de información transferido hacia el componente de la tabla disminuyó de 5.51 MB a 2.95 MB. Esto, combinado con la ejecución asíncrona en segundo plano y el uso de un scroll virtual eficiente, garantiza que la herramienta mantenga una respuesta profesional, impecable y totalmente fluida incluso al trabajar con conjuntos de datos pesados y complejos.
 

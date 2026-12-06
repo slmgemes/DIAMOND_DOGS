@@ -17,6 +17,9 @@ La evaluación se realizó entregando únicamente el archivo `README.md` junto c
 
 - **Autonomía total:** La persona usuaria ejecutó las seis tareas del flujo guiándose exclusivamente por la documentación proporcionada en el manual, sin intervención ni aclaraciones por parte del equipo.
 - **Observación directa:** Se monitorizó la interacción con la interfaz para comprobar la claridad de los pasos, la comprensión de los controles y la respuesta visual del sistema ante cada acción.
+- **Fecha:** 2026-11-21.
+- **Participante:** un familiar de un miembro del equipo, sin conocimientos de programación ni del proyecto.
+- **Duración aproximada:** 21 minutos.
 
 ## Comportamiento general observado
 
@@ -26,7 +29,11 @@ El desarrollo de la prueba transcurrió con total normalidad y fluidez. La perso
 - **Creación y gestión de modelos:** Tras entrenar el modelo y revisar su fórmula, métricas y gráfico, el guardado en formato `.model.json` y su posterior recuperación mediante el botón de carga funcionaron sin fricciones. La edición de la descripción y el aviso de cambios pendientes quedaron claros en todo momento.
 - **Predicción:** Una vez disponible el modelo, la introducción de valores en los campos generados dinámicamente y la obtención del resultado de la predicción se realizaron al primer intento y sin confusiones.
 
-Durante el recorrido por el flujo principal de la aplicación no se detectaron bloqueos críticos ni errores de funcionamiento que impidieran completar las tareas. 
+Durante el recorrido por el flujo principal de la aplicación no se detectaron bloqueos ni errores de funcionamiento que impidieran completar las tareas. 
+
+## Problemas observados y cambios realizados
+
+Durante la prueba no se observó ningún problema: la persona no necesitó ayuda en ningún paso, por lo que no fue necesario realizar cambios en la aplicación ni en el README.md.
 
 ## Conclusiones
 

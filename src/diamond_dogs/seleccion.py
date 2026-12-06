@@ -10,7 +10,19 @@ def _es_numerica(serie: pd.Series) -> bool:
     return is_numeric_dtype(serie) and not is_bool_dtype(serie)
 
 def es_regresion_multiple(features) -> bool:
-    """Indica si la selección de características corresponde a regresión múltiple (>1) o simple (1)."""
+    """Indica si la selección corresponde a regresión múltiple o simple.
+
+    Parameters
+    ----------
+    features : list
+        Columnas de entrada seleccionadas.
+
+    Returns
+    -------
+    bool
+        True si hay más de una columna de entrada (regresión múltiple).
+    """
+    
     return len(list(features or [])) > 1
 
 def obtener_columnas_disponibles(df, target):
