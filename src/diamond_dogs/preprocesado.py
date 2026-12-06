@@ -1,7 +1,25 @@
 import pandas as pd
 
 def identificar_nulos(x_train, x_test, y_train, y_test):
+    """Detecta y contabiliza los valores inexistentes en los conjuntos de entrenamiento y test.
 
+    Parameters
+    ----------
+    x_train : pd.DataFrame
+        Variables de entrada del conjunto de entrenamiento.
+    x_test : pd.DataFrame
+        Variables de entrada del conjunto de test.
+    y_train : pd.Series or pd.DataFrame
+        Variable objetivo del conjunto de entrenamiento.
+    y_test : pd.Series or pd.DataFrame
+        Variable objetivo del conjunto de test.
+
+    Returns
+    -------
+    dict
+        Diccionario con la clave booleana "nulos", un "mensaje" descriptivo
+        y el desglose de valores nulos por columna para cada partición.
+    """
     nulos_x_train = x_train.isnull().sum()
     nulos_x_test = x_test.isnull().sum()
     nulos_y_train = y_train.isnull().sum()
@@ -30,7 +48,33 @@ def identificar_nulos(x_train, x_test, y_train, y_test):
             }
 
 def eliminar_nulos(x_train, x_test, y_train, y_test):
+    """Elimina las filas que contienen algún valor nulo en entrenamiento y test.
 
+    Esta operación trabaja sobre copias, por lo que no modifica los datos originales.
+
+    Parameters
+    ----------
+    x_train : pd.DataFrame
+        Variables de entrada del conjunto de entrenamiento.
+    x_test : pd.DataFrame
+        Variables de entrada del conjunto de test.
+    y_train : pd.Series or pd.DataFrame
+        Variable objetivo del conjunto de entrenamiento.
+    y_test : pd.Series or pd.DataFrame
+        Variable objetivo del conjunto de test.
+
+    Returns
+    -------
+    tuple
+        Tupla (x_train_limpio, x_test_limpio, y_train_limpio, y_test_limpio, resumen)
+        con los datos sin filas nulas y un diccionario con el conteo de filas eliminadas.
+
+    Raises
+    ------
+    ValueError
+        Si eliminar las filas con nulos deja completamente vacío el
+        conjunto de entrenamiento o el de test.
+    """
     x_train_copy, x_test_copy = x_train.copy(), x_test.copy()
     y_train_copy, y_test_copy = y_train.copy(), y_test.copy()
 
@@ -78,7 +122,25 @@ def eliminar_nulos(x_train, x_test, y_train, y_test):
     return x_train_copy, x_test_copy, y_train_copy, y_test_copy, resumen
 
 def rellenar_media(x_train, x_test, y_train, y_test):
+    """Sustituye los valores nulos por la media aritmética calculada sobre el conjunto de entrenamiento.
 
+    Parameters
+    ----------
+    x_train : pd.DataFrame
+        Variables de entrada del conjunto de entrenamiento.
+    x_test : pd.DataFrame
+        Variables de entrada del conjunto de test.
+    y_train : pd.Series or pd.DataFrame
+        Variable objetivo del conjunto de entrenamiento.
+    y_test : pd.Series or pd.DataFrame
+        Variable objetivo del conjunto de test.
+
+    Returns
+    -------
+    tuple
+        Tupla (x_train_res, x_test_res, y_train_res, y_test_res, resumen)
+        con los datos imputados y un diccionario con el total de valores rellenados.
+    """
     x_train_copy, x_test_copy = x_train.copy(), x_test.copy()
     y_train_copy, y_test_copy = y_train.copy(), y_test.copy()
     nulos_antes_train = x_train_copy.isnull().sum().sum() + y_train_copy.isnull().sum().sum()
@@ -101,7 +163,25 @@ def rellenar_media(x_train, x_test, y_train, y_test):
     return x_train_copy, x_test_copy, y_train_copy, y_test_copy, resumen
 
 def rellenar_mediana(x_train, x_test, y_train, y_test):
+    """Sustituye los valores nulos por la mediana calculada sobre el conjunto de entrenamiento.
 
+    Parameters
+    ----------
+    x_train : pd.DataFrame
+        Variables de entrada del conjunto de entrenamiento.
+    x_test : pd.DataFrame
+        Variables de entrada del conjunto de test.
+    y_train : pd.Series or pd.DataFrame
+        Variable objetivo del conjunto de entrenamiento.
+    y_test : pd.Series or pd.DataFrame
+        Variable objetivo del conjunto de test.
+
+    Returns
+    -------
+    tuple
+        Tupla (x_train_res, x_test_res, y_train_res, y_test_res, resumen)
+        con los datos imputados y un diccionario con el total de valores rellenados.
+    """
     x_train_copy, x_test_copy = x_train.copy(), x_test.copy()
     y_train_copy, y_test_copy = y_train.copy(), y_test.copy()
     nulos_antes_train = x_train_copy.isnull().sum().sum() + y_train_copy.isnull().sum().sum()
@@ -124,7 +204,36 @@ def rellenar_mediana(x_train, x_test, y_train, y_test):
     return x_train_copy, x_test_copy, y_train_copy, y_test_copy, resumen
 
 def rellenar_constante(x_train, x_test, y_train, y_test, cte):
+    """Sustituye los valores nulos por un valor numérico constante indicado por el usuario.
 
+    Admite valores numéricos directos (int, float) o cadenas de texto con
+    separador decimal tanto de punto (.) como de coma (,).
+
+    Parameters
+    ----------
+    x_train : pd.DataFrame
+        Variables de entrada del conjunto de entrenamiento.
+    x_test : pd.DataFrame
+        Variables de entrada del conjunto de test.
+    y_train : pd.Series or pd.DataFrame
+        Variable objetivo del conjunto de entrenamiento.
+    y_test : pd.Series or pd.DataFrame
+        Variable objetivo del conjunto de test.
+    cte : int, float or str
+        Valor constante con el que rellenar los huecos.
+
+    Returns
+    -------
+    tuple
+        Tupla (x_train_res, x_test_res, y_train_res, y_test_res, resumen)
+        con los datos imputados y un diccionario con el total de valores rellenados.
+
+    Raises
+    ------
+    ValueError
+        Si cte es None, una cadena vacía o no puede convertirse
+        a un número válido.
+    """
     if cte is None or (isinstance(cte, str) and cte.strip() == ""):
         raise ValueError("Se requiere un valor constante para esta estrategia.")
 
