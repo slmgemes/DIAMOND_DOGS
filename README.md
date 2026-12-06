@@ -4,7 +4,7 @@ Este proyecto consiste en el desarrollo de una aplicación en Python para el pro
 
 ## FUNCIONALIDADES INCLUIDAS
 
-Esta versión incluye la carga y preparación de datos y la creación y evaluación del modelo:
+Esta versión final incluye la carga y preparación de datos, la creación y evaluación del modelo, su guardado y carga, y la realización de predicciones:
 
 **- Importación de datos:** Soporte para archivos CSV, Excel (.xlsx, .xls) y bases de datos SQLite (.sqlite, .db).
 
@@ -26,7 +26,11 @@ Esta versión incluye la carga y preparación de datos y la creación y evaluaci
 
 **- Descripción del modelo:** Campo de texto opcional disponible al crear el modelo para registrar en qué consiste y con qué propósito se creó. La descripción forma parte de la estructura de datos del modelo junto con sus columnas, fórmula, coeficientes y métricas, siguiendo los campos definidos en el prototipo JSON de persistencia.
 
+**- Guardado de modelos:** El botón "Guardar modelo" almacena el modelo en un archivo `.model.json`. La aplicación pide confirmación si la descripción está vacía o si el archivo ya existe.
+
 **- Carga de modelos:** Permite abrir archivos `.model.json`, consultar la fórmula, las columnas, las métricas y la descripción, y modificarla y guardar de nuevo el modelo sin volver a crearlo.
+
+**- Predicción:** Con un modelo creado o cargado, se introducen los valores de las variables de entrada y el botón "Realizar predicción" muestra el resultado con el formato `<salida> = <valor>`.
 
 ## REQUISITOS
 
@@ -34,15 +38,15 @@ Esta versión incluye la carga y preparación de datos y la creación y evaluaci
 - **uv:** Administrador de paquetes y entornos virtuales de Python. En caso de no tenerlo instalado:
   - **[Windows]** Ejecuta en PowerShell:
     ```powershell
-    powershell -ExecutionPolicy ByPass -c "irm [https://astral.sh/uv/install.ps1](https://astral.sh/uv/install.ps1) | iex"
+    powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
     ```
   - **[macOS y Linux]** Ejecuta en terminal:
     ```bash
-    curl -LsSf [https://astral.sh/uv/install.sh](https://astral.sh/uv/install.sh) | sh
+    curl -LsSf https://astral.sh/uv/install.sh | sh
     ```
     o bien:
     ```bash
-    wget -qO- [https://astral.sh/uv/install.sh](https://astral.sh/uv/install.sh) | sh
+    wget -qO- https://astral.sh/uv/install.sh | sh
     ```
 
 ## USO DE LA APLICACIÓN
@@ -83,7 +87,7 @@ Puedes poner en marcha la aplicación de dos maneras distintas:
 ```bash
     uv sync
 ```
-3. Arranca la aplicación ejecutando:
+4. Arranca la aplicación ejecutando:
 
 ```bash
     uv run python src/diamond_dogs/interfaz.py
@@ -125,7 +129,7 @@ Para que cualquier usuario pueda preparar sus propios conjuntos de datos sin err
   - **Rellenar con la media:** Sustituye los valores inexistentes por la media aritmética calculada sobre el conjunto de entrenamiento.
   - **Rellenar con la mediana:** Sustituye los valores inexistentes por la mediana calculada sobre el conjunto de entrenamiento.
   - **Rellenar con un valor constante:** Sustituye los valores inexistentes por el número indicado manualmente por el usuario.
-- **Carácter no destructivo:** Todas las operaciones se aplican en memoria sobre una copia de la partición original, sin modificar nunca el archivo en disco. Se puedes cambiar de estrategia y volver a pulsar **"Aplicar preprocesado"** tantas veces como se quiera.
+- **Carácter no destructivo:** Todas las operaciones se aplican en memoria sobre una copia de la partición original, sin modificar nunca el archivo en disco. Se puede cambiar de estrategia y volver a pulsar **"Aplicar preprocesado"** tantas veces como se quiera.
 
 #### 4. Resultados del modelo: fórmula, métricas y gráfico
 
@@ -175,3 +179,11 @@ La interfaz cuenta con una **barra de estado** (que muestra en todo momento el a
    - Muestra las columnas de entrada y salida, la **fórmula**, las **métricas ($R^2$ y $ECM$)** guardadas y su **descripción** (que puedes editar y volver a guardar con **"Guardar modelo"**).
    - **No muestra el gráfico del ajuste**, ya que el archivo `.model.json` guarda únicamente los parámetros y métricas del modelo y no las filas del dataset original.
    - Habilita directamente la sección **"6. Predecir"** para realizar predicciones inmediatas con el botón **"Realizar predicción"**.
+
+## LIMITACIONES CONOCIDAS
+
+- En las bases de datos SQLite solo se admite una tabla por archivo.
+- Las columnas de texto o categóricas no se pueden usar como entrada ni como salida del modelo.
+- Si el conjunto de test tiene una sola fila, el R² de test no se puede calcular y se muestra `nan` (con un único valor el R² no está definido).
+- Un modelo cargado desde `.model.json` no muestra el gráfico del ajuste, porque el archivo no guarda las filas del dataset.
+- El gráfico de regresión múltiple muestra el valor real frente al predicho, no la relación con cada variable de entrada por separado.
