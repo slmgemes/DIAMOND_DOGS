@@ -52,7 +52,7 @@ def test_documento_vacio(tmp_path):
     with pytest.raises(ValueError, match="no contiene datos"):
         importador.importar()
 
-def test_importar_excel_exitoso(tmp_path):
+def test_importar_excel_xlsx_exitoso(tmp_path):
     """Comprueba que un archivo Excel válido se importa correctamente."""
     archivo_excel = tmp_path / "datos.xlsx"
     
@@ -67,6 +67,20 @@ def test_importar_excel_exitoso(tmp_path):
     assert len(df) == 3
     assert list(df.columns) == ["tipos", "nombre"]
 
+def test_importar_excel_xls_exitoso(tmp_path, monkeypatch):
+    """Comprueba que la extensión .xls es aceptada y procesada correctamente."""
+    archivo_xls = tmp_path / "datos.xls"
+    df_original = pd.DataFrame({"tipos": [1, 2], "nombre": ["a", "b"]})
+    archivo_xls.write_bytes(b"contenido simulado xls")
+
+    monkeypatch.setattr(pd, "read_excel", lambda ruta, **kwargs: df_original)
+
+    importador = ImportadorDatos(archivo_xls)
+    df, ext = importador.importar()
+
+    assert ext == ".xls"
+    assert not df.empty
+    assert len(df) == 2
 
 def test_excel_dañado(tmp_path):
     """Comprueba que lanza ValueError si el archivo Excel está dañado o malformado."""
