@@ -2,7 +2,7 @@
 
 Resultados de la primera ejecución de pruebas:
 
-- Casos de prueba ejecutados: 64
+- Casos de prueba ejecutados: 64 (todos menos CP-FLUJO-03, que se añadió después y se ejecutó en la segunda ejecución)
 - Casos correctos: 60 (93,75 %)
 - Casos fallidos: 4 (6,25 %)
 
@@ -93,21 +93,21 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 8. En el campo "Descripción (opcional)", escribir `hola`.
 9. Pulsar el botón "Guardar modelo", ir a la carpeta `data/` del proyecto, escribir el nombre `modelo` y pulsar "Guardar".
 
-### Dataset vacío (vacio.xlsx)
+### Libro de Excel vacío (vacio.xlsx)
 
-**Formato:** Libro de Microsoft Excel (`.xlsx`), generado localmente o colocado en la carpeta `data/` del proyecto para escenarios de error.
+**Formato:** libro de Microsoft Excel (`.xlsx`) sin ningún dato, creado localmente en la carpeta `data/` en los pasos de `CP-INTERFAZ-02` (no se almacena en el repositorio).
 
-**Estructura y contenido:** Archivo estructurado como libro de Excel que contiene una hoja (Hoja1) pero se encuentra completamente vacío o corrupto (sin registros ni datos válidos en sus celdas).
+**Número de filas y columnas:** 0 filas y 0 columnas.
 
-**Propósito en las pruebas:** Se utiliza en los casos de prueba de manejo de errores de carga (por ejemplo, al intentar importar un archivo vacío o con formato de datos incorrecto/inexistente) para comprobar que la aplicación detecta la anomalía, muestra un mensaje claro y evita que el sistema falle inesperadamente.
+**Propósito en las pruebas:** comprobar que la aplicación muestra un mensaje de error claro, sin trazas de Python, al cargar un Excel vacío.
 
-### Dataset de base de datos dañado o corrupto (corrupto.db)
+### Base de datos dañada (corrupto.db)
 
-**Formato:** Base de datos (`.db`), colocado localmente en la carpeta `data/` del proyecto para escenarios de error (no se almacena en el repositorio).
+**Formato:** archivo con extensión `.db` que en realidad contiene texto, creado localmente en la carpeta `data/` en los pasos de `CP-INTERFAZ-02` (no se almacena en el repositorio).
 
-**Estructura y contenido:** Archivo con formato de base de datos que se encuentra dañado, corrupto o con una estructura ilegible que no cumple con el esquema de tablas esperado.
+**Contenido:** la frase `esto no es una base de datos`.
 
-**Propósito en las pruebas:** Se utiliza en los casos de prueba de manejo de errores de carga (por ejemplo, al intentar importar un archivo de base de datos corrupto) para comprobar que la aplicación detecta la anomalía, muestra un mensaje claro y evita fallos inesperados en el sistema.
+**Propósito en las pruebas:** comprobar que la aplicación muestra un mensaje de error claro, sin trazas de Python, al cargar una base de datos dañada.
 
 ### Archivo vacío (vacio.csv)
 
@@ -166,6 +166,16 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 **Número de filas y columnas:** los mismos que el archivo original (20.640 filas y 10 columnas).
 
 **Propósito en las pruebas:** comprobar que la aplicación carga bases de datos con la extensión `.sqlite` y archivos cuya ruta contiene espacios, tildes y la letra ñ.
+
+### Dataset con todos los valores de entrada nulos (todo_nulos.csv)
+
+**Formato:** CSV delimitado por comas (`.csv`), creado localmente en la carpeta `data/` en los pasos de `CP-PREPROCESAR-09` (no se almacena en el repositorio).
+
+**Número de filas y columnas:** 5 filas de datos (más la cabecera) y 2 columnas.
+
+**Columnas utilizadas en las pruebas:** `x` (entrada), con todas sus celdas vacías, e `y` (salida), con los valores del 1 al 5.
+
+**Propósito en las pruebas:** comprobar que la aplicación no permite eliminar las filas con valores inexistentes cuando eso dejaría vacío el conjunto de entrenamiento o el de test.
 
 # Pruebas
 
@@ -1102,7 +1112,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 
 **Resultado esperado:**
 
-- La interfaz informa del número exacto de valores inexistentes detectados en `total_bedrooms` desglosado por conjunto (entrenamiento y test). El botón "Crear modelo" permanece deshabilitado mientras no se traten los nulos.
+- Después del paso 6, en la sección "4. Preprocesar: valores inexistentes" aparece el texto "Se han detectado valores inexistentes (NaN):" seguido de la línea específica "Entrada 'total_bedrooms' (Test): 207 nulos". No aparece ninguna línea correspondiente al conjunto de entrenamiento porque, al aplicar la separación con la configuración actual(semilla=42), los nulos de dicha columna se concentran en el subconjunto de test.
+- El botón "Crear modelo" se mantiene deshabilitado (estado no disponible) hasta que se aplique una estrategia de preprocesado para tratar dichos valores nulos.
 
 **Resultado real:** Caso de prueba exitoso (2026-11-29; Salim Melouka)
 
@@ -1128,7 +1139,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 
 **Resultado esperado:**
 
-- La interfaz muestra un mensaje indicando que no existen valores inexistentes en las columnas seleccionadas y el botón "Crear modelo" se habilita directamente sin exigir preprocesado.
+- Después del paso 6, en la sección de preprocesado aparece el mensaje textual: "No se han detectado valores inexistentes en el conjunto de entrenamiento ni de test. Puede continuar sin preprocesar."
+- El botón "Crear modelo" se habilita automáticamente de forma inmediata, permitiendo avanzar al siguiente paso del flujo sin necesidad de seleccionar ninguna estrategia de limpieza o imputación.
 
 **Resultado real:** Caso de prueba exitoso (2026-11-29; Salim Melouka)
 
@@ -1153,7 +1165,9 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 
 **Resultado esperado:**
 
-- Se muestra un mensaje de éxito indicando el número de filas eliminadas en el conjunto de entrenamiento y en el de test. Los valores inexistentes pasan a 0, el botón "Crear modelo" se habilita y el archivo original `housing.db` en `data/` conserva intactas sus 20.640 filas.
+- Tras el paso 6, se muestra un mensaje de éxito que indica: "¡Ya no quedan valores inexistentes (NaN) en los datasets!" y se muestra a cuantas filas se aplicó el preprocesado: "Filas eliminadas — Entrenamiento: 0, Test: 207".
+- El botón "Crear modelo" pasa a estar habilitado.
+- Al verificar el archivo original "housing.db" en la carpeta "data/", este mantiene intactas sus 20.640 filas originales (la eliminación se realiza exclusivamente en memoria sobre las particiones de entrenamiento y test).
 
 **Resultado real:** Caso de prueba exitoso (2026-11-29; Salim Melouka)
 
@@ -1174,11 +1188,12 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 3. Seleccionar `total_bedrooms` como entrada y `median_house_value` como salida, y pulsar "Confirmar selección".
 4. Introducir 20 en "Test (%)" y pulsar "Separar datos".
 5. Seleccionar la estrategia "Rellenar con la media de cada columna".
-6. Comprobar que el campo de valor constante permanece deshabilitado y pulsar "Aplicar preprocesado".
+6. Comprobar que el campo "Valor constante" permanece deshabilitado y pulsar "Aplicar preprocesado".
 
 **Resultado esperado:**
 
-- Aparece un mensaje de éxito detallando cuántos valores fueron rellenados en entrenamiento y cuántos en test. El contador de nulos pasa a 0 en ambos conjuntos y el botón "Crear modelo" queda habilitado.
+- Tras el paso 6, se muestra un mensaje de éxito que indica: "¡Ya no quedan valores inexistentes (NaN) en los datasets!" y se muestra a cuantas filas se aplicó el preprocesado: "Valores rellenados con la media — Total entrenamiento: 0, Total test: 207".
+- El botón "Crear modelo" pasa a estar habilitado.
 
 **Resultado real:** Caso de prueba exitoso (2026-11-29; Salim Melouka)
 
@@ -1203,7 +1218,8 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 
 **Resultado esperado:**
 
-- La interfaz muestra un mensaje de éxito indicando el total de valores rellenados en entrenamiento y en test, sin modificar el número total de filas de ninguno de los conjuntos, y habilita el botón "Crear modelo".
+- Tras el paso 6, se muestra un mensaje de éxito que indica: "¡Ya no quedan valores inexistentes (NaN) en los datasets!" y se muestra a cuantas filas se aplicó el preprocesado: "Valores rellenados con la mediana — Total entrenamiento: 0, Total test: 207".
+- El botón "Crear modelo" pasa a estar habilitado.
 
 **Resultado real:** Caso de prueba exitoso (2026-11-29; Salim Melouka)
 
@@ -1211,7 +1227,7 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 
 **Historia:** #26
 
-**Objetivo:** Verificar que el campo de valor constante solo se habilita al marcar dicha opción y sustituye los nulos por el número indicado.
+**Objetivo:** Verificar que el campo "Valor constante" solo se habilita al marcar dicha opción y sustituye los nulos por el número indicado.
 
 **Precondiciones:** La aplicación está abierta y no hay ningún dataset cargado.
 
@@ -1223,13 +1239,15 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 2. En el explorador de archivos, ir a la carpeta `data/` del proyecto y seleccionar `housing.db`.
 3. Seleccionar `total_bedrooms` como entrada y `median_house_value` como salida, y pulsar "Confirmar selección".
 4. Introducir 20 en "Test (%)" y pulsar "Separar datos".
-5. Comprobar que el campo de texto para valor constante está deshabilitado antes de elegir la opción.
+5. Comprobar que el campo "Valor constante" está deshabilitado antes de elegir la opción.
 6. Seleccionar la estrategia "Rellenar con un valor constante".
-7. Escribir 0 en el campo de valor constante habilitado y pulsar "Aplicar preprocesado".
+7. Escribir 0 en el campo "Valor constante" habilitado y pulsar "Aplicar preprocesado".
 
 **Resultado esperado:**
 
-- El campo de valor constante se habilita únicamente al seleccionar su opción. Tras aplicar, se muestra un mensaje de éxito indicando los valores rellenados en ambos conjuntos y se habilita "Crear modelo".
+- En el paso 5, el campo de entrada de texto para la constante permanece inactivo y bloqueado. Al marcar la opción de valor constante en el paso 6, el campo se activa inmediatamente.
+- Tras introducir el número 0 y pulsar "Aplicar preprocesado", se muestra un mensaje de éxito que indica: "¡Ya no quedan valores inexistentes (NaN) en los datasets!" y se muestra a cuantas filas se aplicó el preprocesado: "Valores rellenados con constante (0) — Total entrenamiento: 0, Total test: 207".
+- El botón "Crear modelo" se habilita de forma correcta.
 
 **Resultado real:** Caso de prueba exitoso (2026-11-29; Salim Melouka)
 
@@ -1254,7 +1272,10 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 
 **Resultado esperado:**
 
-- Al repetir la separación, se vuelven a detectar los valores inexistentes de la nueva partición y el botón "Crear modelo" vuelve a deshabilitarse hasta que se aplique nuevamente el preprocesado.
+- En el paso 4, tras aplicar el preprocesado, se muestra un mensaje de éxito que indica: "¡Ya no quedan valores inexistentes (NaN) en los datasets!" y se muestra a cuantas filas se aplicó el preprocesado: "Valores rellenados con la media — Total entrenamiento: 0, Total test: 207".
+- El botón "Crear modelo" queda habilitado.
+- Inmediatamente después de pulsar "Separar datos" con el nuevo porcentaje en el paso 5, el sistema invalida el preprocesado previo: se recalculan los valores inexistentes para la nueva partición: "Se han detectado valores inexistentes (NaN):
+Entrada 'total_bedrooms' (Test): 207 nulos" y el botón "Crear modelo" vuelve automáticamente al estado deshabilitado, exigiendo aplicar de nuevo una estrategia de limpieza antes de continuar.
 
 **Resultado real:** Caso de prueba exitoso (2026-11-29; Salim Melouka)
 
@@ -1274,13 +1295,15 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 2. Seleccionar `total_bedrooms` como entrada y `median_house_value` como salida, y pulsar "Confirmar selección".
 3. Introducir 20 en "Test (%)" y pulsar "Separar datos".
 4. Seleccionar la estrategia "Rellenar con un valor constante".
-5. Dejar el campo vacío y pulsar "Aplicar preprocesado".
-6. Intentar escribir `abc` en el campo de valor constante y pulsar "Aplicar preprocesado".
+5. Borrar el 0 del campo "Valor constante" para dejarlo vacío y pulsar "Aplicar preprocesado".
+6. Intentar escribir `abc` en el campo "Valor constante" y pulsar "Aplicar preprocesado".
 7. Escribir 100 y pulsar "Aplicar preprocesado".
 
 **Resultado esperado:**
 
-- En el paso de dejar vacío el campo de valor constante se muestra un mensaje de error indicando que el valor constante debe ser numérico, sin aplicar cambios y manteniendo "Crear modelo" deshabilitado. Al intentar escribir un valor no válido (en este caso `abc`), el campo no lo permite. Luego, tras corregir el valor a 100, el preprocesado se aplica con éxito.
+- Al pulsar con el campo vacío en el paso 5, aparece un aviso flotante en pantalla indicando el error y la solución: "Error: Se requiere un valor constante para esta estrategia. Solución: Escribe un número en el campo «Valor constante»." y el botón "Crear modelo" sigue deshabilitado.
+- Al intentar escribir letras como `abc` en el paso 6, el campo numérico restringe la entrada.
+- Tras corregir el valor introduciendo 100 en el paso 7, el sistema procesa la solicitud con éxito: "¡Ya no quedan valores inexistentes (NaN) en los datasets!", mostrando el mensaje de imputación: "Valores rellenados con constante (100.0) — Total entrenamiento: 0, Total test: 207" y habilitando el botón "Crear modelo".
 
 **Resultado real:** Caso de prueba exitoso (2026-11-29; Salim Melouka)
 
@@ -1292,12 +1315,11 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 
 **Precondiciones:** La aplicación está abierta y no hay ningún dataset cargado.
 
-**Datos de prueba:** Archivo temporal `todo_nulos.csv` (ver sección "Datos de prueba"), situado en la carpeta `data/` del proyecto; entrada: `"x"`, salida: `"y"`.
+**Datos de prueba:** Archivo temporal `todo_nulos.csv` (ver sección "Datos de prueba"), creado en la carpeta `data/` del proyecto en el paso 1; entrada: `x`; salida: `y`.
 
 **Pasos:**
 
-1. Abrir la carpeta `data/` del proyecto en el Explorador de archivos de Windows y activar en el menú "Vista" → "Mostrar" → "Extensiones de nombre de archivo". Hacer clic derecho en un hueco vacío → "Nuevo" → "Documento de texto" y abrirlo con doble clic.
-2. Escribir exactamente estas 6 líneas (la primera es el encabezado), guardar con Ctrl+S y cerrar el Bloc de notas:
+1. Abrir la carpeta `data/` del proyecto en el Explorador de archivos de Windows, activar en el menú "Vista" → "Mostrar" → "Extensiones de nombre de archivo", hacer clic derecho → "Nuevo" → "Documento de texto" y abrirlo con doble clic. Escribir exactamente estas 6 líneas, guardar con Ctrl+S y cerrar el Bloc de notas. Cambiar el nombre del archivo a `todo_nulos.csv` y, si Windows pregunta, pulsar "Sí".
    ```
    x,y
    ,1
@@ -1306,15 +1328,15 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
    ,4
    ,5
    ```
-3. Cambiar el nombre del archivo a `todo_nulos.csv` y pulsar Enter. Si Windows pregunta si se quiere cambiar la extensión, pulsar "Sí".
-4. Pulsar el botón "Seleccionar archivo", ir a `data/` y seleccionar `todo_nulos.csv`.
-5. Seleccionar `x` como entrada y `y` como salida, y pulsar "Confirmar selección".
-6. Introducir 20 en "Test (%)" y pulsar "Separar datos".
-7. Seleccionar la estrategia "Eliminar las filas que contengan valores inexistentes" y pulsar "Aplicar preprocesado".
+2. Pulsar el botón "Seleccionar archivo", ir a `data/` y seleccionar `todo_nulos.csv`.
+3. Seleccionar `x` como entrada y `y` como salida, y pulsar "Confirmar selección".
+4. Introducir 20 en "Test (%)" y pulsar "Separar datos".
+5. Seleccionar la estrategia "Eliminar las filas que contengan valores inexistentes" y pulsar "Aplicar preprocesado".
 
 **Resultado esperado:**
 
-- La interfaz muestra un mensaje de advertencia/error indicando que eliminar las filas dejaría vacío el conjunto de entrenamiento o de test. No se aplica el cambio, la aplicación sigue operativa y permite elegir otra estrategia (como rellenar con un valor constante).
+- Tras ejecutar el paso 5, la aplicación detecta que esta estrategia eliminaría todas las filas y muestra un mensaje de error explícito en la interfaz y una solución: "Error: La eliminación de filas dejaría vacío el conjunto de entrenamiento o el de test. Solución: Elige otra estrategia (rellenar con la media, la mediana o un valor constante) para no perder todas las filas."
+- No se aplican cambios destructivos sobre los datos, la aplicación permanece estable y permite al usuario cambiar de estrategia para resolver el caso.
 
 **Resultado real:** Caso de prueba exitoso (2026-11-29; Salim Melouka)
 
@@ -1339,7 +1361,10 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 
 **Resultado esperado:**
 
-- El sistema aplica la nueva estrategia sobre el conjunto separado original (recuperando las filas que habían sido descartadas en el paso 4), muestra el nuevo mensaje de éxito indicando los valores rellenados con la media y mantiene habilitado el botón "Crear modelo".
+- En el paso 5, se muestra el mensaje de éxito: "¡Ya no quedan valores inexistentes (NaN) en los datasets!
+" y uno indicando las filas eliminadas: "Filas eliminadas — Entrenamiento: 0, Test: 207".
+- Al cambiar de estrategia y pulsar "Aplicar preprocesado" en el paso 6, el sistema parte de nuevo de los datos separados originales y procesa la imputación por media, mostrando el mensaje: "Valores rellenados con la media — Total entrenamiento: 0, Total test: 207".
+- El botón "Crear modelo" se mantiene habilitado de manera correcta.
 
 **Resultado real:** Caso de prueba exitoso (2026-11-29; Salim Melouka)
 
@@ -1394,7 +1419,10 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 
 **Resultado esperado:**
 
-- Se muestra un mensaje de éxito indicando que el modelo se ha creado. El gráfico muestra los conjuntos diferenciados con su leyenda y ejes etiquetados como "Valor real" y "Valor predicho". La fórmula se muestra en el formato correcto con los nombres de las columnas y coeficientes redondeados, y se despliegan claramente las métricas $R^2$ y ECM diferenciadas por conjunto.
+- Después del paso 6, aparece el mensaje "Modelo creado correctamente.".
+- Aparece la fórmula `median_house_value = 43342.2840 * median_income + 1748.5735 * housing_median_age - 11029.7493`.
+- En la tabla de métricas aparecen: R² = 0.5128 (entrenamiento) y 0.4941 (test); ECM = 6,513,066,873.62 (entrenamiento) y 6,629,874,283.05 (test).
+- El gráfico tiene el eje horizontal "Valor real" y el vertical "Valor predicho", los puntos "Entrenamiento" y "Test" en colores distintos y la línea "Valor real = valor predicho" en la leyenda.
 
 **Resultado real:** Caso de prueba exitoso (2026-11-27; Laura Martin Salvador)
 
@@ -1423,7 +1451,10 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 
 **Resultado esperado:**
 
-- La interfaz actualiza de forma inmediata el gráfico de ajuste, la fórmula matemática y las métricas ($R^2$ y ECM), reflejando los resultados del nuevo modelo generado y descartando el anterior.
+- Después del paso 6, aparece la fórmula `median_house_value = 43342.2840 * median_income + 1748.5735 * housing_median_age - 11029.7493`.
+- Después del paso 10, la fórmula cambia a `median_house_value = 7.1240 * total_rooms + 188373.0867`.
+- Después del paso 10, la tabla de métricas cambia a: R² = 0.0180 (entrenamiento) y 0.0180 (test); ECM = 13,127,789,800.23 (entrenamiento) y 12,868,608,472.63 (test).
+- Después del paso 10, el gráfico cambia: el eje horizontal es `total_rooms`, el vertical `median_house_value` y en la leyenda aparece "Recta del modelo". Ya no se ve nada del modelo anterior.
 
 **Resultado real:** Caso de prueba exitoso (2026-11-27; Laura Martin Salvador)
 
@@ -1449,7 +1480,9 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 
 **Resultado esperado:**
 
-- La fórmula muestra los coeficientes negativos precedidos directamente del signo menos (ej. `"- <coef_n> * <entrada_n>"`), evitando por completo dobles signos como `"+ -"`.
+- Después del paso 6, aparece la fórmula `median_house_value = -0.1629 * total_rooms + 41970.7396 * median_income + 44747.0323`.
+- El coeficiente negativo aparece con un solo signo menos delante (`-0.1629`) y en ninguna parte de la fórmula aparece `+ -`.
+- En la tabla de métricas aparecen: R² = 0.4770 (entrenamiento) y 0.4588 (test); ECM = 6,991,326,571.52 (entrenamiento) y 7,091,376,214.42 (test).
 
 **Resultado real:** Caso de prueba exitoso (2026-11-27; Laura Martin Salvador)
 
@@ -1477,7 +1510,10 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 
 **Resultado esperado:**
 
-- Se muestra un mensaje de éxito indicando que el modelo se ha creado. El gráfico muestra la recta de ajuste junto con los puntos reales de entrenamiento y test diferenciados. La fórmula y las métricas se muestran correctamente diferenciadas por conjunto.
+- Después del paso 6, aparece el mensaje "Modelo creado correctamente.".
+- Aparece la fórmula `median_house_value = 41933.8494 * median_income + 44459.7292`.
+- En la tabla de métricas aparecen: R² = 0.4770 (entrenamiento) y 0.4589 (test); ECM = 6,991,447,170.18 (entrenamiento) y 7,091,157,771.77 (test).
+- El gráfico tiene el eje horizontal `median_income` y el vertical `median_house_value`, los puntos "Entrenamiento" y "Test" en colores distintos y la línea "Recta del modelo" en la leyenda.
 
 **Resultado real:** Caso de prueba exitoso (2026-11-27; Laura Martin Salvador)
 
@@ -1774,7 +1810,9 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 
 **Resultado esperado:**
 
-- Se generan tantos campos como variables de entrada tenga el modelo activo, etiquetados claramente con el nombre de cada columna. Al cambiar de modelo, los campos se regeneran adaptándose a las nuevas variables y se borra cualquier resultado de predicción previo.
+- En el paso 1, la sección "6. Predecir" no se muestra.
+- Después del paso 7, la sección "6. Predecir" muestra dos campos: `median_income` y `housing_median_age`.
+- Después del paso 10, aparece "Modelo cargado correctamente." y la sección "6. Predecir" muestra solo dos campos: `total_bedrooms` y `total_rooms`. Los campos `median_income` y `housing_median_age` ya no aparecen.
 
 **Resultado real:** Caso de prueba exitoso (2026-11-30; Ander Cotelo Castro)
 
@@ -1803,7 +1841,10 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 
 **Resultado esperado:**
 
-- La aplicación calcula el resultado con éxito en ambos casos (punto y coma), mostrando la salida en el formato `<salida> = <valor_predicho>`, redondeada con el mismo número de decimales que la fórmula del modelo.
+- En el paso 1, la sección "6. Predecir" no se muestra.
+- Después del paso 7, aparece la fórmula `median_house_value = 41933.8494 * median_income + 44459.7292` y la sección "6. Predecir" muestra el campo `median_income`.
+- Después del paso 9, aparece `median_house_value = 191228.2020`.
+- Después del paso 10, aparece el mismo resultado, `median_house_value = 191228.2020`, porque `3,5` se interpreta igual que `3.5`.
 
 **Resultado real:** Caso de prueba exitoso (2026-11-30; Ander Cotelo Castro)
 
@@ -1899,7 +1940,7 @@ Los archivos de datos válidos utilizados en la ejecución de este plan de prueb
 
 **Precondiciones:** La aplicación está abierta y no hay ningún dataset cargado.
 
-**Datos de prueba:** Archivo `housing.xlsx` (ver sección "Datos de prueba"), situado en la carpeta `data/` del proyecto. Archivo `vacio.xlsx` (ver sección "Datos de prueba"), situado en la carpeta `data/` del proyecto. Archivo `corrupto.db` (ver sección "Datos de prueba"), situado en la carpeta `data/` del proyecto.
+**Datos de prueba:** archivo `housing.xlsx` (ver sección "Datos de prueba"), situado en la carpeta `data/` del proyecto. Archivos `vacio.xlsx` y `corrupto.db` (ver sección "Datos de prueba"), creados en la carpeta `data/` del proyecto en los pasos 1 y 2.
 
 **Pasos:**
 1. Abrir Microsoft Excel, crear un libro en blanco y, sin escribir nada, guardarlo en la carpeta `data/` del proyecto con el nombre `vacio.xlsx`.
